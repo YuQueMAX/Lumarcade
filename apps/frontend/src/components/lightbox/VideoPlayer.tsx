@@ -1,6 +1,6 @@
 import type { MediaDiagnostics } from "@librephotos/api-client";
-import { ActionIcon, Alert, Button, Center, Code, Group, Loader, Stack, Text, Tooltip } from "@mantine/core";
-import { IconCopy as CopyIcon } from "@tabler/icons-react";
+import { ActionIcon, Alert, Button, Center, Code, Group, Loader, Menu, Stack, Text, Tooltip } from "@mantine/core";
+import { IconCopy as CopyIcon, IconGauge, IconPictureInPicture } from "@tabler/icons-react";
 import type { TFunction } from "i18next";
 import React, { memo, useCallback, useEffect, useEffectEvent, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -106,6 +106,62 @@ function diagnosticFactsOf(t: TFunction, diagnostics: MediaDiagnostics | undefin
  * the video. Reporting every failure as "unsupported or unavailable" is what
  * made issue #714 unsolvable from a bug report for years.
  */
+function PlaybackMenu({ videoRef }: Readonly<{ videoRef: React.RefObject<HTMLVideoElement | null> }>) {
+  const { t } = useTranslation();
+  return (
+    <Menu position="bottom-end" withinPortal>
+      <Menu.Target>
+        <ActionIcon
+          variant="light"
+          color="gray"
+          size="sm"
+          aria-label={t("lightbox.video.speed")}
+          style={{ position: "absolute", top: 8, right: 8, zIndex: 3 }}
+        >
+          <IconGauge size={16} />
+        </ActionIcon>
+      </Menu.Target>
+      <Menu.Dropdown>
+        {[0.5, 1, 1.5, 2].map(rate => (
+          <Menu.Item
+            key={rate}
+            onClick={() => {
+              if (videoRef.current) videoRef.current.playbackRate = rate;
+            }}
+          >
+            {rate === 1 ? t("lightbox.video.speednormal") : `${rate}×`}
+          </Menu.Item>
+        ))}
+        {document.pictureInPictureEnabled && (
+          <Menu.Item
+            leftSection={<IconPictureInPicture size={14} />}
+            onClick={() => void videoRef.current?.requestPictureInPicture()}
+          >
+            {t("lightbox.video.pip")}
+          </Menu.Item>
+        )}
+      </Menu.Dropdown>
+    </Menu>
+  );
+}
+
+function SeekHintOverlay({ hint }: Readonly<{ hint: { seconds: number } | "unavailable" | null }>) {
+  const { t } = useTranslation();
+  if (hint === null) return null;
+  return (
+    <Center style={{ position: "absolute", inset: 0, zIndex: 2, pointerEvents: "none" }}>
+      <Text
+        size="xl"
+        fw={600}
+        c="white"
+        style={{ background: "var(--app-scrim-black-65)", borderRadius: 8, padding: "8px 16px" }}
+      >
+        {hint === "unavailable" ? t("lightbox.video.seekunavailable") : formatSeekDistance(hint.seconds)}
+      </Text>
+    </Center>
+  );
+}
+
 export const VideoPlayer = memo(function VideoPlayer({
   url,
   fallbackUrl,
@@ -387,19 +443,9 @@ export const VideoPlayer = memo(function VideoPlayer({
           </Stack>
         </Center>
       )}
-      {seekHint !== null && (
-        <Center style={{ position: "absolute", inset: 0, zIndex: 2, pointerEvents: "none" }}>
-          <Text
-            size="xl"
-            fw={600}
-            c="white"
-            style={{ background: "var(--app-scrim-black-65)", borderRadius: 8, padding: "8px 16px" }}
-          >
-            {seekHint === "unavailable" ? t("lightbox.video.seekunavailable") : formatSeekDistance(seekHint.seconds)}
-          </Text>
-        </Center>
-      )}
+      <SeekHintOverlay hint={seekHint} />
       <VideoStartNote notice={videoStart.notice} onPlayFromStart={videoStart.playFromStart} />
+      {controls && !hasError && <PlaybackMenu videoRef={videoRef} />}
       {resumePlayback.resume && (
         <PlaybackResumeNote seconds={resumePlayback.resume.seconds} onContinue={resumePlayback.continueFrom} />
       )}

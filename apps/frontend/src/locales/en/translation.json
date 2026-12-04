@@ -1499,7 +1499,10 @@
     },
     "video": {
       "seekunavailable": "Seeking is not available while this video is being converted",
-      "converting": "Converting this video for your browser…"
+      "converting": "Converting this video for your browser…",
+      "speed": "Playback speed",
+      "speednormal": "Normal (1×)",
+      "pip": "Picture in picture"
     },
     "videostart": {
       "started": "Started at {{time}}, where the face was found",

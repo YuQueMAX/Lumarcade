@@ -1357,7 +1357,10 @@
     },
     "video": {
       "seekunavailable": "视频正在转码时无法拖动进度",
-      "converting": "正在为你的浏览器转换此视频…"
+      "converting": "正在为你的浏览器转换此视频…",
+      "speed": "播放速度",
+      "speednormal": "正常（1×）",
+      "pip": "画中画"
     },
     "videostart": {
       "started": "从 {{time}} 开始，即人脸被发现的位置",
