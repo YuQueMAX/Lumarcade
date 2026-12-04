@@ -111,6 +111,7 @@ NOT_PHOTO_SCOPED = {
     # write is scoped to their own row and another account's video answers 404
     # (api/tests/photos/test_playback_api.py).
     "api/photos/<uuid:photo_id>/playback/": "the requester's own playback row, never another's",
+    "api/photos/<uuid:photo_id>/cover/": "the owner's cover choice; another account's video is a 404",
     # The fork's own endpoints (1.6.0.51-1.6.0.60): each names no other user's
     # photo. A backup is instance-wide data behind IsAdminUser; a metadata
     # rescan is scoped to the requester's library; reveal/open act on a file

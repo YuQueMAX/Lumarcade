@@ -62,9 +62,26 @@ function readLanguageSources(): LanguageSources {
   };
 }
 
+function chinaTimeZone(): boolean {
+  try {
+    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    return /^Asia\/(Shanghai|Chongqing|Urumqi|Harbin)$/.test(zone);
+  } catch {
+    return false;
+  }
+}
+
 export const browserLanguageDetector: LanguageDetectorModule = {
   type: "languageDetector",
-  detect: () => detectLanguages(readLanguageSources()),
+  detect: () => {
+    const sources = readLanguageSources();
+    const detected = detectLanguages(sources);
+    const saved = sources.search || sources.cookie || sources.localStorage || sources.sessionStorage;
+    if (!saved && chinaTimeZone()) {
+      return ["zh_Hans", ...detected];
+    }
+    return detected;
+  },
   cacheUserLanguage: language => {
     if (language !== "cimode") writeStoredLanguage(language);
   },

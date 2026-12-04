@@ -19,9 +19,19 @@ type Props = {
   width: number;
   height: number;
   image_hash: string;
+  videoCoverSeconds?: number;
 } & Partial<DefaultProps>;
 
-export function Tile({ video = false, width, height, style, image_hash, className, alt = "" }: Props) {
+export function Tile({
+  video = false,
+  width,
+  height,
+  style,
+  image_hash,
+  className,
+  alt = "",
+  videoCoverSeconds = 0,
+}: Props) {
   const [videoFailed, setVideoFailed] = useState(false);
   const [focused, setFocused] = useState(false);
   const still = mediaUrl.squareThumbnail(image_hash);
@@ -74,11 +84,11 @@ export function Tile({ video = false, width, height, style, image_hash, classNam
     const element = node.current;
     if (!element) return;
     if (preview) {
-      previewPlay(element);
+      previewPlay(element, videoCoverSeconds);
     } else {
       previewStop(element);
     }
-  }, [preview]);
+  }, [preview, videoCoverSeconds]);
 
   if (showingVideo) {
     return (

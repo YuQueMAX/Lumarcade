@@ -81,6 +81,7 @@ from api.sharing.grants import (
     viewer_grant,
 )
 from api.sharing.indirect import indirect_grants
+from api.thumbnails.covers import cover_seconds_for
 from api.timeline.days import UNDATED_DAY_ID, taken_day_id
 from api.video import color, playback
 
@@ -130,6 +131,7 @@ class PhotoSummarySerializer(serializers.ModelSerializer):
     date = serializers.SerializerMethodField()
     birthTime = serializers.SerializerMethodField()
     video_length = serializers.SerializerMethodField()
+    video_cover_seconds = serializers.SerializerMethodField()
     # For an HDR badge on the tile. False for a video the scan has not probed
     # yet as well as for an SDR one: the backfill job fills the older ones in.
     is_hdr = serializers.SerializerMethodField()
@@ -161,6 +163,7 @@ class PhotoSummarySerializer(serializers.ModelSerializer):
             "aspectRatio",
             "type",
             "video_length",
+            "video_cover_seconds",
             "is_hdr",
             "animated_preview",
             "video_poster",
@@ -222,6 +225,9 @@ class PhotoSummarySerializer(serializers.ModelSerializer):
             return obj.video_length
         else:
             return ""
+
+    def get_video_cover_seconds(self, obj: Photo) -> float | None:
+        return cover_seconds_for(obj) if obj.video else None
 
     def get_is_hdr(self, obj: Photo) -> bool:
         return obj.video and obj.video_color_transfer in color.HDR_TRANSFERS
@@ -452,6 +458,7 @@ def with_photo_summary_relations(queryset: QuerySet[Photo]) -> QuerySet[Photo]:
             "owner",
             "video_length",
             "video_color_transfer",
+            "cover_seconds",
             "exif_gps_lat",
             "exif_gps_lon",
             "removed",
@@ -749,6 +756,7 @@ class PhotoSerializer(serializers.ModelSerializer):
     # What the video is, in the form the browser's canPlayType() takes, so the
     # frontend asks for a conversion only when this browser cannot play it.
     video_playback_type = serializers.SerializerMethodField()
+    video_cover_seconds = serializers.SerializerMethodField()
     # Whether exif_timestamp is a date the user set by hand, which overrides
     # the date rules until the user removes it (#2254, #2280).
     date_set_by_user = serializers.SerializerMethodField()
@@ -846,6 +854,7 @@ class PhotoSerializer(serializers.ModelSerializer):
             "video_codec",
             "embedded_media",
             "video_playback_type",
+            "video_cover_seconds",
             "file_variants",
             "stacks",
             "metadata",
@@ -930,6 +939,9 @@ class PhotoSerializer(serializers.ModelSerializer):
 
     def get_video_playback_type(self, obj: Photo) -> str | None:
         return playback.playback_type(obj)
+
+    def get_video_cover_seconds(self, obj: Photo) -> float | None:
+        return cover_seconds_for(obj) if obj.video else None
 
     def get_date_set_by_user(self, obj: Photo) -> bool:
         return obj.timestamp is not None

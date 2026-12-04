@@ -106,7 +106,7 @@ export function writeStored(key: StorageKey, value: unknown): void {
   listeners.get(key)?.forEach(listener => listener());
 }
 
-const LANGUAGE_STORAGE_KEY = "i18nextLng";
+const LANGUAGE_STORAGE_KEY = "i18nextLng.v2";
 
 export function readStoredLanguage(area: "local" | "session"): string | undefined {
   try {

@@ -4,20 +4,22 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 export const PREVIEW_INTENT_MS = 250;
 
-export const PREVIEW_SECONDS = 3;
+export const PREVIEW_SECONDS = 20;
 
 export const TOUCH_MOVE_TOLERANCE_PX = 12;
 
 let playing: HTMLVideoElement | null = null;
 
-export function previewPlay(element: HTMLVideoElement): void {
+export function previewPlay(element: HTMLVideoElement, startSeconds = 0): void {
   if (playing !== null && playing !== element) {
     previewStop(playing);
   }
   playing = element;
   element.muted = true;
-  if (element.currentTime !== 0) {
-    element.currentTime = 0;
+  const start = Math.max(0, startSeconds);
+  element.dataset.previewStart = String(start);
+  if (Math.abs(element.currentTime - start) > 0.1) {
+    element.currentTime = start;
   }
   void element.play().catch(() => {
     /* a play() the browser refuses is not a failed video */
@@ -28,8 +30,9 @@ export function previewStop(element?: HTMLVideoElement | null): void {
   const target = element ?? playing;
   if (target === null) return;
   target.pause();
-  if (target.currentTime !== 0) {
-    target.currentTime = 0;
+  const start = Number(target.dataset.previewStart ?? 0);
+  if (target.currentTime !== start) {
+    target.currentTime = start;
   }
   if (playing === target) {
     playing = null;
@@ -37,7 +40,8 @@ export function previewStop(element?: HTMLVideoElement | null): void {
 }
 
 export function previewTick(element: HTMLVideoElement): void {
-  if (element.currentTime >= PREVIEW_SECONDS) {
+  const start = Number(element.dataset.previewStart ?? 0);
+  if (element.currentTime >= start + PREVIEW_SECONDS) {
     previewStop(element);
   }
 }

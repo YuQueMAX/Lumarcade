@@ -15,6 +15,18 @@ export const PhotoPlaybackReport = z.object({
 });
 export type PhotoPlaybackReport = z.infer<typeof PhotoPlaybackReport>;
 
+/** The second of a video the user picked as its cover. */
+export const PhotoCoverReport = z.object({
+  seconds: z.number().min(0),
+});
+export type PhotoCoverReport = z.infer<typeof PhotoCoverReport>;
+
+/** The cover a video now has. */
+export const PhotoCoverPosition = z.object({
+  cover_seconds: z.number(),
+});
+export type PhotoCoverPosition = z.infer<typeof PhotoCoverPosition>;
+
 /** `GET /video/transcode-cache/`: what the cache of converted videos holds (1.6.0.39). */
 export const TranscodeCacheStats = z.object({
   enabled: z.boolean(),

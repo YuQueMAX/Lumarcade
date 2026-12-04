@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from "vitest";
+﻿import { afterEach, describe, expect, it } from "vitest";
 import { browserLanguageDetector, detectLanguages, type LanguageSources } from "./languageDetector";
 
 const none: LanguageSources = {
@@ -48,21 +48,21 @@ describe("detectLanguages", () => {
 
 describe("browserLanguageDetector", () => {
   afterEach(() => {
-    window.localStorage.removeItem("i18nextLng");
-    window.sessionStorage.removeItem("i18nextLng");
+    window.localStorage.removeItem("i18nextLng.v2");
+    window.sessionStorage.removeItem("i18nextLng.v2");
   });
 
   it("reads the saved language before the browser's", () => {
-    window.localStorage.setItem("i18nextLng", "pt_BR");
+    window.localStorage.setItem("i18nextLng.v2", "pt_BR");
     const detected = browserLanguageDetector.detect();
     expect(Array.isArray(detected) ? detected[0] : detected).toBe("pt_BR");
   });
 
-  it("saves the chosen language under i18nextLng, but not cimode", () => {
+  it("saves the chosen language under the versioned key, but not cimode", () => {
     browserLanguageDetector.cacheUserLanguage?.("de");
-    expect(window.localStorage.getItem("i18nextLng")).toBe("de");
+    expect(window.localStorage.getItem("i18nextLng.v2")).toBe("de");
     browserLanguageDetector.cacheUserLanguage?.("cimode");
-    expect(window.localStorage.getItem("i18nextLng")).toBe("de");
+    expect(window.localStorage.getItem("i18nextLng.v2")).toBe("de");
   });
 
   it("ends with the browser's languages and the page's lang attribute", () => {

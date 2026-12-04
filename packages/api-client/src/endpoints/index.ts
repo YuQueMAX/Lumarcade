@@ -761,6 +761,19 @@ export async function savePhotoPlayback(
   return parseResponse(S.PhotoPlaybackPosition, res, "save photo playback");
 }
 
+/** Pick the second of a video its cover frame comes from. */
+export async function savePhotoCover(
+  client: ApiClient,
+  photoId: string,
+  report: S.PhotoCoverReport
+): Promise<S.PhotoCoverPosition> {
+  const res = await client.request<unknown>(`/photos/${photoId}/cover/`, {
+    method: "PUT",
+    body: report,
+  });
+  return parseResponse(S.PhotoCoverPosition, res, "save photo cover");
+}
+
 /** Rename a tag. */
 export async function renameTag(client: ApiClient, tagId: number | string, name: string): Promise<S.Tag> {
   const res = await client.patch<unknown>(`/tags/${tagId}/`, { name });

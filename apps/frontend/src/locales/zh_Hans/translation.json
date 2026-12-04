@@ -3572,7 +3572,13 @@
       "archive": "归档照片",
       "unarchive": "取消归档照片",
       "trash": "移至回收站",
-      "restore": "从回收站恢复"
+      "restore": "从回收站恢复",
+      "changecover": "更换封面…"
+    },
+    "cover": {
+      "title": "视频封面",
+      "hint": "选一帧作为这个视频在图库里的封面。",
+      "save": "用这一帧"
     },
     "tiles": {
       "label": "照片操作",

@@ -7,6 +7,7 @@ from api.models import Photo, User
 from api.models.photo_edit import PhotoEdit
 from api.serializers.fields import loaded_count
 from api.serializers.sync import dominant_hex
+from api.thumbnails.covers import cover_seconds_for
 from api.video import color
 
 
@@ -71,6 +72,7 @@ class PhotoSimpleSerializer(serializers.ModelSerializer):
         help_text=THUMBNAIL_VERSION_HELP
     )
     video_length = serializers.SerializerMethodField()
+    video_cover_seconds = serializers.SerializerMethodField()
     is_hdr = serializers.SerializerMethodField()
     animated_preview = serializers.SerializerMethodField()
     video_poster = serializers.SerializerMethodField()
@@ -93,6 +95,7 @@ class PhotoSimpleSerializer(serializers.ModelSerializer):
             "thumbhash",
             "thumbnail_version",
             "video_length",
+            "video_cover_seconds",
             "is_hdr",
             "animated_preview",
             "video_poster",
@@ -124,6 +127,9 @@ class PhotoSimpleSerializer(serializers.ModelSerializer):
 
     def get_video_length(self, obj: Photo) -> str:
         return obj.video_length or ""
+
+    def get_video_cover_seconds(self, obj: Photo) -> float | None:
+        return cover_seconds_for(obj) if obj.video else None
 
     def get_is_hdr(self, obj: Photo) -> bool:
         return bool(obj.video and obj.video_color_transfer in color.HDR_TRANSFERS)

@@ -3850,7 +3850,13 @@
       "archive": "Archive photo",
       "unarchive": "Unarchive photo",
       "trash": "Move to trash",
-      "restore": "Restore from trash"
+      "restore": "Restore from trash",
+      "changecover": "Change cover…"
+    },
+    "cover": {
+      "title": "Video cover",
+      "hint": "Pick the frame the grid shows for this video.",
+      "save": "Use this frame"
     },
     "tiles": {
       "label": "Photo actions",

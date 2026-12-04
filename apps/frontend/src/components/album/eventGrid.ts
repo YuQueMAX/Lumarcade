@@ -20,6 +20,7 @@ export function eventGridPhoto(photo: PhotoSimple) {
     // Empty lets the tile show the page behind it, as other grids do without a colour
     dominantColor: photo.dominantColor ?? "",
     video_length: photo.video_length,
+    video_cover_seconds: photo.video_cover_seconds,
     is_hdr: photo.is_hdr ?? false,
     animated_preview: photo.animated_preview,
     video_poster: photo.video_poster,

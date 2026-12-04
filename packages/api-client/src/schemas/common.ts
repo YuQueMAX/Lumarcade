@@ -111,6 +111,9 @@ export const PigPhoto = z.object({
   aspectRatio: z.number(),
   type: z.enum(Media).default(Media.IMAGE),
   video_length: z.string().optional(),
+  // The second of the video its cover frame comes from; older backends omit it, and the tile then
+  // previews from the default position.
+  video_cover_seconds: z.number().nullable().optional(),
   // An HDR (PQ or HLG) video, for the badge on its tile. Absent from backends
   // that predate it, where no video is flagged.
   is_hdr: z.boolean().optional().default(false),

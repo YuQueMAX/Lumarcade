@@ -53,20 +53,25 @@ export function GridClip({ src, onFailed, playing }: GridClipProps) {
       preload="metadata"
       onCanPlay={() => setCanPlay(true)}
       onTimeUpdate={previewTimeUpdate}
+      onEnded={() => previewStop(node.current)}
       onError={onFailed}
       muted
-      loop
       playsInline
     />
   );
 }
 
+type PreviewClipProps = ClipProps &
+  Readonly<{
+    startSeconds?: number;
+  }>;
+
 /**
  * The clip over a still poster while the tile is previewed (#2026): mounted only then, so unmounting
- * it releases the player. It plays three seconds and then rests on its first frame until the
- * pointer leaves and comes back.
+ * it releases the player. It plays from the video's cover until the preview ends, then rests on that
+ * frame until the pointer leaves and comes back.
  */
-export function PreviewClip({ src, onFailed }: ClipProps) {
+export function PreviewClip({ src, onFailed, startSeconds = 0 }: PreviewClipProps) {
   const ref = useReleaseOnDetach();
   const node = useRef<HTMLVideoElement | null>(null);
   // The original may be a codec the browser cannot decode (HEVC from a phone): the conversion is
@@ -82,9 +87,9 @@ export function PreviewClip({ src, onFailed }: ClipProps) {
   useEffect(() => {
     const element = node.current;
     if (!element) return undefined;
-    previewPlay(element);
+    previewPlay(element, startSeconds);
     return () => previewStop(element);
-  }, [converting]);
+  }, [converting, startSeconds]);
 
   return (
     <video

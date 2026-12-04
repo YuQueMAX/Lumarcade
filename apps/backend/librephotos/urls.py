@@ -86,6 +86,7 @@ from api.views import (
     password_reset,
     person_groups,
     person_sharing,
+    photo_cover,
     photo_dates,
     photo_edits,
     photo_files,
@@ -792,6 +793,10 @@ urlpatterns = [
     path(
         "api/photos/<uuid:photo_id>/playback/",
         playback.PhotoPlaybackView.as_view(),
+    ),
+    path(
+        "api/photos/<uuid:photo_id>/cover/",
+        photo_cover.PhotoCoverView.as_view(),
     ),
     # The disk copy of converted videos (1.6.0.39): what it holds, and emptying it.
     # What is missing from a library, for the Organizing page (1.6.0.41).

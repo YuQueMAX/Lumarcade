@@ -43,6 +43,7 @@ import { FileActionItems } from "../photolist/FileActionItems";
 import { PhotoShareLinkModal } from "../sharing/PhotoShareLinkModal";
 import classes from "./PhotoActionTiles.module.css";
 import { fileNameOf } from "./photoPageText";
+import { VideoCoverModal } from "./VideoCoverModal";
 
 const TILE_ICON = 20;
 const TILE_STARS = starSymbols(TILE_ICON, "var(--mantine-color-dimmed)");
@@ -193,6 +194,7 @@ export function PhotoActionTiles({ photo, actions, onRotate, onCopy, onOpenViewe
   const [albumOpened, { open: openAlbum, close: closeAlbum }] = useDisclosure(false);
   const [moveOpened, { open: openMove, close: closeMove }] = useDisclosure(false);
   const [renameOpened, { open: openRename, close: closeRename }] = useDisclosure(false);
+  const [coverOpened, { open: openCover, close: closeCover }] = useDisclosure(false);
   const mainPath = photo.file_variants?.find(variant => variant.is_main)?.path ?? photo.image_path[0];
   const albumItem = { id: photo.id, image_hash: photo.image_hash, type: photo.video ? Media.VIDEO : Media.IMAGE };
 
@@ -233,6 +235,11 @@ export function PhotoActionTiles({ photo, actions, onRotate, onCopy, onOpenViewe
           {onRotate && (
             <Menu.Item leftSection={<IconRotateClockwise2 size={ICON_SIZE.menu} />} onClick={() => onRotate(90)}>
               {t("lightbox.toolbar.rotateCW")}
+            </Menu.Item>
+          )}
+          {photo.video && (
+            <Menu.Item leftSection={<IconPhotoEdit size={ICON_SIZE.menu} />} onClick={openCover}>
+              {t("photopage.actions.changecover")}
             </Menu.Item>
           )}
           <Menu.Item
@@ -293,6 +300,7 @@ export function PhotoActionTiles({ photo, actions, onRotate, onCopy, onOpenViewe
       {renameOpened && (
         <RenamePhotosModal opened onClose={closeRename} selection={{ image_hashes: [photo.image_hash] }} />
       )}
+      {photo.video && <VideoCoverModal photo={photo} opened={coverOpened} onClose={closeCover} />}
     </div>
   );
 }

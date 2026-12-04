@@ -183,6 +183,7 @@ export const Photo = z.object({
   // A video's duration in seconds, as a string like the grid's; and its codec as
   // ffprobe names it ("h264", "hevc"; "" when the probe could not tell).
   video_length: z.string().nullable().optional(),
+  video_cover_seconds: z.number().nullable().optional(),
   video_codec: z.string().nullable().optional(),
   embedded_media: z.object({ id: z.string(), type: z.enum(Media) }).array(),
   file_variants: FileVariant.array().nullable().optional(),

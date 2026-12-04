@@ -493,9 +493,9 @@ Seeking is unavailable while a video is still being converted for playback: the 
 
 ### Video covers
 
-A video's tile in the grid shows a frame from inside the video rather than its very first frame: a quarter of the way in, or its middle when the clip is shorter than six seconds, and never past the first ten minutes. The first frame is often a title card or a preview sheet shared by many files, which made those tiles look alike.
+A video's tile in the grid shows a frame from inside the video rather than its very first frame: a quarter of the way in, or its middle when the clip is shorter than six seconds, and never past the first ten minutes. The first frame is often a title card or a preview sheet shared by many files, which made those tiles look alike. On the video's page, **More** → **Change cover…** picks another frame from four points in the clip.
 
-On a computer, rest the pointer on a tile for a moment and the video plays its first three seconds, silently; moving away returns it to the cover. On a touch screen, press and hold a tile for about a quarter of a second for the same preview, and lift your finger to stop it. A long press previews instead of opening the video, so a tap still opens it.
+On a computer, rest the pointer on a tile for a moment and the video plays up to twenty seconds from its cover, silently; moving away returns it to the cover. On a touch screen, press and hold a tile for about a quarter of a second for the same preview, and lift your finger to stop it. A long press previews instead of opening the video, so a tap still opens it.
 
 ### Resuming a video {#resuming-a-video}
 

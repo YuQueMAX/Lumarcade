@@ -9033,6 +9033,65 @@
         }
       }
     },
+    "/api/photos/{photo_id}/cover/": {
+      "put": {
+        "operationId": "api_photos_cover_update",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "photo_id",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true
+          }
+        ],
+        "tags": [
+          "api"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PhotoCoverRequestRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/PhotoCoverRequestRequest"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/PhotoCoverRequestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "jwtAuth": []
+          },
+          {
+            "basicAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PhotoCoverResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
     "/api/photos/{photo_id}/edit/": {
       "get": {
         "operationId": "photo_edit_retrieve",
@@ -28960,6 +29019,12 @@
             "nullable": true,
             "readOnly": true
           },
+          "video_cover_seconds": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "readOnly": true
+          },
           "file_variants": {
             "type": "array",
             "items": {},
@@ -29093,6 +29158,7 @@
           "trashed_at",
           "video",
           "video_codec",
+          "video_cover_seconds",
           "video_length",
           "video_playback_type",
           "white_balance",
@@ -29108,6 +29174,31 @@
         },
         "required": [
           "image_hash"
+        ]
+      },
+      "PhotoCoverRequestRequest": {
+        "type": "object",
+        "properties": {
+          "seconds": {
+            "type": "number",
+            "format": "double",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "seconds"
+        ]
+      },
+      "PhotoCoverResponse": {
+        "type": "object",
+        "properties": {
+          "cover_seconds": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "required": [
+          "cover_seconds"
         ]
       },
       "PhotoDayCount": {
@@ -30358,6 +30449,12 @@
             "type": "string",
             "readOnly": true
           },
+          "video_cover_seconds": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "readOnly": true
+          },
           "is_hdr": {
             "type": "boolean",
             "readOnly": true
@@ -30394,6 +30491,7 @@
           "thumbhash",
           "thumbnail_version",
           "video",
+          "video_cover_seconds",
           "video_length",
           "video_poster"
         ]
@@ -30705,6 +30803,12 @@
             "type": "string",
             "readOnly": true
           },
+          "video_cover_seconds": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "readOnly": true
+          },
           "is_hdr": {
             "type": "boolean",
             "readOnly": true
@@ -30815,6 +30919,7 @@
           "trashed_at",
           "type",
           "url",
+          "video_cover_seconds",
           "video_length",
           "video_poster"
         ]

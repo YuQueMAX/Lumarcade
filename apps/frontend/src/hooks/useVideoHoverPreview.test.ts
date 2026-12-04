@@ -1,4 +1,4 @@
-/**
+﻿/**
  * The shared video preview (1.7.0.12): one clip at a time, three seconds, then the first frame.
  */
 import { describe, expect, it, vi } from "vitest";
@@ -37,7 +37,7 @@ describe("the shared video preview", () => {
     previewStop();
   });
 
-  it("plays three seconds and then returns to the first frame", () => {
+  it("plays its preview window and then returns to the first frame", () => {
     const element = clip();
     previewPlay(element);
 
