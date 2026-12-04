@@ -29,3 +29,24 @@ test.describe("the phone's optimised paths", () => {
     await expect(page.getByRole("button", { name: "Failed", exact: true })).toBeVisible();
   });
 });
+
+test.describe("pages that must open without a white screen", () => {
+  for (const [path, name] of [
+    ["/", "Photos"],
+    ["/album", "Albums"],
+    ["/album/persons", "People"],
+    ["/faces", "Faces"],
+    ["/search", "Explore"],
+    ["/library", "Library"],
+    ["/upload/backup", "Back up from the gallery"],
+    ["/vault", "Private space"],
+    ["/settings", "Settings"],
+  ] as const) {
+    test(`${name} opens with its heading`, async ({ page }) => {
+      await page.goto(path);
+
+      await expect(page.getByRole("heading", { name, exact: true }).first()).toBeVisible();
+      await expect(page.getByText("Something went wrong", { exact: false })).toHaveCount(0);
+    });
+  }
+});
