@@ -72,13 +72,7 @@ function SectionChips({ sections, active, onPick }: SectionLinksProps) {
   }, [active]);
 
   return (
-    <Box
-      component="nav"
-      aria-label={t("sectionnav.onthispage")}
-      className={classes.chipBar}
-      visibleFrom="sm"
-      hiddenFrom="lg"
-    >
+    <Box component="nav" aria-label={t("sectionnav.onthispage")} className={classes.chipBar} hiddenFrom="lg">
       <ScrollArea type="never" scrollbars="x" viewportRef={viewport} className={classes.chipScroll}>
         <Flex gap="xs" wrap="nowrap" w="max-content" pr="lg">
           {sections.map(({ id, label }) => (
