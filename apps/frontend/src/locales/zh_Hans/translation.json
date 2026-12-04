@@ -4673,6 +4673,9 @@
   },
   "vault": {
     "albumName": "相册名称",
+    "albumOptional": "相册（可选）",
+    "defaultAlbum": "私密空间",
+    "defaultAlbumHint": "不选就放进「私密空间」；还没有相册时会自动新建一个。",
     "changePassphrase": "修改口令",
     "createAlbum": "创建相册",
     "currentPassphrase": "当前口令",
