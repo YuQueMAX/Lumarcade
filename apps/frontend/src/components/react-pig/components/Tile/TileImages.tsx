@@ -54,6 +54,7 @@ export function TileImages({ placeholderSrc, urlFor, smallUrl, showFull, gridHei
 
   return (
     <>
+      {placeholderSrc === null && !shownAtOnce && <span className={styles.skeleton} aria-hidden />}
       {placeholderSrc !== null && !shownAtOnce && (
         <img className={styles.pigImg} src={placeholderSrc} width={width} height={height} alt="" />
       )}

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { queryClient } from "../../../api_client/api";
 import type { CompletePersonFaceList } from "../../../api_client/faces";
 import { fetchFaces, useFetchIncompleteFacesQuery } from "../../../api_client/faces";
+import { dedupeAdjacentFrames } from "../faceDedupe";
 import { isUnknownGroup, type FacesPersonOrder, type FacesRouteOrder, type FacesTab } from "../facesTab";
 import { orderPeople } from "../personOrder";
 
@@ -92,11 +93,20 @@ export function useFaceDataFetching(
       !isUnknownGroup(group) && (person === undefined || group.id === person);
     return {
       unknown: inferredFacesListUnfiltered.filter(isUnknownGroup),
-      inferred: orderPeople(inferredFacesListUnfiltered.filter(shown), personOrder),
-      labeled: orderPeople(labeledFacesListUnfiltered.filter(shown), personOrder),
+      inferred: orderPeople(inferredFacesListUnfiltered.filter(shown), personOrder).map(person => ({
+        ...person,
+        faces: dedupeAdjacentFrames(person.faces),
+      })),
+      labeled: orderPeople(labeledFacesListUnfiltered.filter(shown), personOrder).map(person => ({
+        ...person,
+        faces: dedupeAdjacentFrames(person.faces),
+      })),
       // The deleted faces of no one stay last, as the server sends them
       deleted: [
-        ...orderPeople(deletedFacesListUnfiltered.filter(shown), personOrder),
+        ...orderPeople(deletedFacesListUnfiltered.filter(shown), personOrder).map(person => ({
+          ...person,
+          faces: dedupeAdjacentFrames(person.faces),
+        })),
         ...deletedFacesListUnfiltered.filter(isUnknownGroup),
       ],
     };
