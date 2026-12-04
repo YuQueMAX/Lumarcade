@@ -16,6 +16,7 @@ import { mediaUrl } from "../../api_client/media/mediaUrl";
 import { useCurrentUserSelfDetailsQuery } from "../../api_client/user/hooks";
 import { PAGE_GUTTER_PX, TOP_MENU_HEIGHT } from "../../uiConstants";
 import { formatDateForPhotoGroups, type GroupNote } from "../../util/util";
+import { FeatureBoundary } from "../common/FeatureBoundary";
 import { whenIdle } from "../common/lazyWithPreload";
 import type { ListFailure } from "../common/useListFailure";
 import { useDemoSite } from "../demo/useDemoSite";
@@ -416,28 +417,30 @@ function PhotoListViewComponent({
         >
           <Box px={PAGE_GUTTER_PX} py={10} ref={gridRef} data-selecting={selectMode.selecting}>
             <FileSizeMarksContext value={sort !== undefined && isSizeSort(sort)}>
-              <Pig<PigPhoto>
-                ref={pigRef}
-                className={SCROLL_SCRUBBER_TARGET}
-                imageData={photos}
-                selectable={selectable && canSelect}
-                selectedItems={pigSelectedItems}
-                handleSelection={handleSelection}
-                handleClick={handleClick}
-                scaleOfImages={localImageScale}
-                groupByDate={isDateView}
-                getUrl={getTileUrl}
-                toprightoverlay={TopRightOverlay}
-                bottomleftoverlay={BottomLeftOverlay}
-                bottomrightoverlay={sizeBadge ? SizeOverlay : BottomRightOverlay}
-                numberOfItems={numberOfItems}
-                updateItems={updateItems ? throttledUpdateItems : noop}
-                updateGroups={updateGroups ? throttledUpdateGroups : noop}
-                bgColor="inherit"
-                textAlignment={localTextAlignment}
-                headerSize={localHeaderSize}
-                gridLayout={localGridLayout}
-              />
+              <FeatureBoundary name="photo grid" resetKeys={[photoset]}>
+                <Pig<PigPhoto>
+                  ref={pigRef}
+                  className={SCROLL_SCRUBBER_TARGET}
+                  imageData={photos}
+                  selectable={selectable && canSelect}
+                  selectedItems={pigSelectedItems}
+                  handleSelection={handleSelection}
+                  handleClick={handleClick}
+                  scaleOfImages={localImageScale}
+                  groupByDate={isDateView}
+                  getUrl={getTileUrl}
+                  toprightoverlay={TopRightOverlay}
+                  bottomleftoverlay={BottomLeftOverlay}
+                  bottomrightoverlay={sizeBadge ? SizeOverlay : BottomRightOverlay}
+                  numberOfItems={numberOfItems}
+                  updateItems={updateItems ? throttledUpdateItems : noop}
+                  updateGroups={updateGroups ? throttledUpdateGroups : noop}
+                  bgColor="inherit"
+                  textAlignment={localTextAlignment}
+                  headerSize={localHeaderSize}
+                  gridLayout={localGridLayout}
+                />
+              </FeatureBoundary>
             </FileSizeMarksContext>
           </Box>
         </ScrollScrubber>

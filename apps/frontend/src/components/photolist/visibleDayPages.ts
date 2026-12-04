@@ -1,7 +1,9 @@
 import type { PigPhoto } from "@librephotos/api-client";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { DATE_ALBUM_PAGE_SIZE } from "../../api_client/albums/hooks/useFetchDateAlbumsQuery";
 import type { PigVisibleGroup } from "./PhotoListView";
+
+export const DAY_PAGE_SETTLE_MS = 300;
 
 /** A page of a day in a paginated date list (`day`: the day's id). */
 export type DayPage = { day: number; page: number };
@@ -12,13 +14,17 @@ export type DayPage = { day: number; page: number };
  */
 export function dayPagesOnScreen(visibleGroups: PigVisibleGroup<PigPhoto>[]): DayPage[] {
   const pages: DayPage[] = [];
-  visibleGroups.forEach(group => {
-    group.items.forEach(item => {
-      if (!item.isTemp) return;
+  const seen = new Set<string>();
+  for (const group of visibleGroups) {
+    for (const item of group.items) {
+      if (!item.isTemp) continue;
       const page = Math.floor(parseInt(item.id, 10) / DATE_ALBUM_PAGE_SIZE) + 1;
-      if (!pages.some(known => known.day === group.id && known.page === page)) pages.push({ day: group.id, page });
-    });
-  });
+      const key = `${group.id}:${page}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      pages.push({ day: group.id, page });
+    }
+  }
   return pages;
 }
 
@@ -34,14 +40,19 @@ type Shown = { scope: string; pages: DayPage[] };
  */
 export function useDayPagesOnScreen(scope: string) {
   const [shown, setShown] = useState<Shown>({ scope, pages: [] });
+  const timer = useRef<number | undefined>(undefined);
   const updateGroups = useCallback(
     (visibleGroups: PigVisibleGroup<PigPhoto>[]) => {
       const pages = dayPagesOnScreen(visibleGroups);
-      setShown(previous =>
-        previous.scope === scope && samePages(previous.pages, pages) ? previous : { scope, pages }
-      );
+      window.clearTimeout(timer.current);
+      timer.current = window.setTimeout(() => {
+        setShown(previous =>
+          previous.scope === scope && samePages(previous.pages, pages) ? previous : { scope, pages }
+        );
+      }, DAY_PAGE_SETTLE_MS);
     },
     [scope]
   );
+  useEffect(() => () => window.clearTimeout(timer.current), []);
   return { pages: shown.scope === scope ? shown.pages : [], updateGroups };
 }

@@ -79,6 +79,7 @@ export function TileImages({ placeholderSrc, urlFor, smallUrl, showFull, gridHei
           width={width}
           height={height}
           alt=""
+          decoding="async"
           onLoad={onLoad}
         />
       )}

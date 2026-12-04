@@ -23,6 +23,8 @@ import {
 /** A day's request options: the list's filters, the day and the photo order (#2712). */
 type DayRequest = AlbumDateListOptions & { album_date_id: number; order: PhotoOrder };
 
+export const MAX_DAY_PAGE_REQUESTS = 16;
+
 /**
  * The `after` of page `page` of a day: null for the first, the previous page's `next` when that page
  * is loaded and current, else the day's layout. Undefined for a page past the end of the day.
@@ -128,7 +130,9 @@ export const useDateAlbumDayPages = (listOptions: AlbumDateListOptions, queryOpt
   const queryClient = useQueryClient();
   const enabled = !queryOptions?.skip && photoOrder.ready;
   useQueries({
-    queries: pages.map(({ day, page }) => ({ ...dayPageQuery({ ...options, album_date_id: day }, page), enabled })),
+    queries: pages
+      .slice(0, MAX_DAY_PAGE_REQUESTS)
+      .map(({ day, page }) => ({ ...dayPageQuery({ ...options, album_date_id: day }, page), enabled })),
   });
   return useCallback(
     (visibleGroups: PigVisibleGroup<PigPhoto>[]) => {

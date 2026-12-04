@@ -8,7 +8,7 @@ import { createRoot } from "react-dom/client";
 import { beforeAll, describe, expect, it } from "vitest";
 import { tempPigPhoto } from "../../util/util";
 import type { PigVisibleGroup } from "./PhotoListView";
-import { dayPagesOnScreen, useDayPagesOnScreen, type DayPage } from "./visibleDayPages";
+import { dayPagesOnScreen, DAY_PAGE_SETTLE_MS, useDayPagesOnScreen, type DayPage } from "./visibleDayPages";
 
 const loaded = (id: string): PigPhoto => ({ ...tempPigPhoto(id), image_hash: `hash-${id}`, isTemp: false });
 const day = (id: number, items: PigPhoto[]): PigVisibleGroup<PigPhoto> => ({ id, date: null, items });
@@ -52,6 +52,7 @@ describe("useDayPagesOnScreen", () => {
     const root = createRoot(document.createElement("div"));
     await act(async () => root.render(<List scope="all" />));
     await act(async () => report([day(5, [tempPigPhoto("0")])]));
+    await act(async () => new Promise(resolve => setTimeout(resolve, DAY_PAGE_SETTLE_MS + 30)));
     expect(seen).toEqual([{ day: 5, page: 1 }]);
 
     await act(async () => root.render(<List scope="videos" />));
