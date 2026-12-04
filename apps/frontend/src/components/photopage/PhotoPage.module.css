@@ -82,10 +82,11 @@
 @media (max-width: 47.99em) {
   .layout {
     padding-top: 0;
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
   }
 
   .mat {
-    --page-media-max-height: 75vh;
+    --page-media-max-height: calc(100dvh - var(--app-shell-header-offset, 0px) - 8px);
 
     margin-inline: -10px;
     padding: 0;

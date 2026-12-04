@@ -27,6 +27,7 @@ const stubs = vi.hoisted(() => {
 
 vi.mock("../../api_client/photos/hooks", () => ({
   useSetOutOfLibraryMutation: () => ({ mutate: () => {} }),
+  useSetPhotoCoverMutation: () => ({ mutate: () => {} }),
 }));
 vi.mock("../editor/engine/canEdit", () => ({ canEdit: () => true }));
 vi.mock("../editor/LazyPhotoEditor", () => ({

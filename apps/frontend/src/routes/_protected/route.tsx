@@ -27,6 +27,7 @@ function AppShellProtected() {
   // never a loading state of its own (#2238).
   const { data: isAuthenticated } = useIsAuthenticatedQuery();
   const location = useLocation();
+  const onPhotoPage = location.pathname.startsWith("/photo/");
   // Keep the query string too, so the login can return to exactly this view.
   const { pathname, search } = window.location;
 
@@ -56,7 +57,7 @@ function AppShellProtected() {
                 <AppShell
                   header={{ height: TOP_MENU_HEIGHT }}
                   navbar={{ width: LEFT_MENU_WIDTH, breakpoint: "sm", collapsed: { mobile: true, desktop: false } }}
-                  footer={{ height: { base: FOOTER_HEIGHT, sm: 0 } }}
+                  footer={{ height: onPhotoPage ? 0 : { base: FOOTER_HEIGHT, sm: 0 } }}
                   transitionDuration={0}
                   classNames={{ header: shellClasses.chrome, navbar: shellClasses.chrome, main: shellClasses.main }}
                 >
@@ -77,9 +78,11 @@ function AppShellProtected() {
                   </AppShell.Main>
                   {/* The footer is the phone navigation. A 0px footer on desktop still
                       drew a 1px border and left its links in the tab order. */}
-                  <AppShell.Footer hiddenFrom="sm">
-                    <FooterMenu />
-                  </AppShell.Footer>
+                  {!onPhotoPage && (
+                    <AppShell.Footer hiddenFrom="sm">
+                      <FooterMenu />
+                    </AppShell.Footer>
+                  )}
                 </AppShell>
               </KeyboardShortcuts>
             </UploadDropTarget>
