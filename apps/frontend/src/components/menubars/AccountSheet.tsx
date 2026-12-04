@@ -17,6 +17,7 @@ import {
 import { useNavigate } from "@tanstack/react-router";
 import React from "react";
 import { useTranslation } from "react-i18next";
+import { useFetchImageTagQuery } from "../../api_client/server";
 import { BottomSheet } from "../common/BottomSheet";
 import { UserAvatar, userDisplayName } from "../common/UserAvatar";
 import classes from "./AccountSheet.module.css";
@@ -44,6 +45,8 @@ export function AccountSheet({ opened, onClose, user, imports, onLogout }: Props
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { colorScheme, setColorScheme } = useMantineColorScheme();
+  const imageTag = useFetchImageTagQuery();
+  const version = imageTag.data?.image_tag;
   const go = (to: string) => () => {
     onClose();
     void navigate({ to });
@@ -112,6 +115,11 @@ export function AccountSheet({ opened, onClose, user, imports, onLogout }: Props
           {t("topmenu.logout")}
         </UnstyledButton>
       </div>
+      {version && (
+        <Text size="xs" c="dimmed" ta="center" py="sm">
+          {t("version", { version })}
+        </Text>
+      )}
     </BottomSheet>
   );
 }

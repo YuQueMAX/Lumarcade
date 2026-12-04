@@ -20,6 +20,10 @@ vi.mock("@tanstack/react-router", () => ({
   useNavigate: () => vi.fn<(options: { to: string }) => void>(),
 }));
 vi.mock("../../api_client/auth", () => ({ useLogoutMutation: () => ({ mutate: stubs.logout }) }));
+vi.mock("../../api_client/server", async importOriginal => ({
+  ...(await importOriginal<typeof import("../../api_client/server")>()),
+  useFetchImageTagQuery: () => ({ data: { image_tag: "1.7.0.23" }, isPending: false }),
+}));
 vi.mock("../../api_client/user/hooks/useCurrentUserSelfDetailsQuery", () => ({
   useCurrentUserSelfDetailsQuery: () => ({ data: { username: "admin", is_superuser: false } }),
 }));
