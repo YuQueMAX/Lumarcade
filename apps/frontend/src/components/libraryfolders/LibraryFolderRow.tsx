@@ -1,5 +1,6 @@
 import type { LibraryFolderEntry } from "@librephotos/api-client";
 import { ActionIcon, Badge, Group, Menu, Stack, Text } from "@mantine/core";
+import { useMediaQuery } from "@mantine/hooks";
 import {
   IconDotsVertical,
   IconFolder,
@@ -66,6 +67,9 @@ function Subtitle({ folder, leftOutCount }: Readonly<{ folder: LibraryFolderEntr
 
 export function LibraryFolderRow({ folder, leftOutCount, onRemove, onLeaveOut }: Props) {
   const { t } = useTranslation();
+  const narrow = useMediaQuery("(max-width: 48em)");
+  const folderName = folder.path.split(/[\\/]/).filter(Boolean).pop();
+  const shownPath = narrow && folderName ? folderName : folder.path;
   const FolderIcon = folder.available ? IconFolder : IconFolderOff;
   return (
     <Panel px="sm" py="xs">
@@ -73,8 +77,8 @@ export function LibraryFolderRow({ folder, leftOutCount, onRemove, onLeaveOut }:
         <FolderIcon size={ICON_SIZE.toolbar} stroke={1.5} className={classes.icon} aria-hidden />
         <Stack gap={0} flex={1} miw={0}>
           <Group gap="xs" wrap="wrap">
-            <Text size="sm" ff="monospace" className={classes.path}>
-              {folder.path}
+            <Text size="sm" ff="monospace" className={classes.path} title={folder.path}>
+              {shownPath}
             </Text>
             <KindBadge folder={folder} />
           </Group>

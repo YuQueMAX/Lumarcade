@@ -31,7 +31,9 @@ export function LibraryHealthBanner() {
       onClose={() => setDismissed(() => true)}
     >
       <Stack gap="xs">
-        <Text size="sm">{t("libraryhealth.undatedtext")}</Text>
+        <Text size="sm" visibleFrom="sm">
+          {t("libraryhealth.undatedtext")}
+        </Text>
         <Group>
           <Button
             size="xs"
