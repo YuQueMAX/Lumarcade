@@ -3573,6 +3573,11 @@
       "description": "The person may have been deleted or merged into someone else.",
       "action": "Show all people"
     },
+    "personnophotos": {
+      "title": "No photos of this person yet",
+      "description": "Give a face group a name on the Faces page, or scan faces and then label the group.",
+      "action": "Open Faces"
+    },
     "tagnotfound": {
       "title": "Tag not found",
       "description": "It may have been deleted or merged into another tag."

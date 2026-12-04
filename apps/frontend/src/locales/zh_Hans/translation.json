@@ -3348,6 +3348,11 @@
       "description": "该人物可能已被删除，或已合并到其他人物中。",
       "action": "显示所有人物"
     },
+    "personnophotos": {
+      "title": "这位人物还没有照片",
+      "description": "在「人脸」页给一组人脸命名，或先扫描人脸再给分组命名。",
+      "action": "打开人脸"
+    },
     "tagnotfound": {
       "title": "未找到标签",
       "description": "该标签可能已被删除，或已合并到其他标签中。"

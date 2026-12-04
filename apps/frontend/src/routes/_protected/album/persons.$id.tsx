@@ -4,7 +4,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { useDateAlbumDayPages, useFetchDateAlbumsQuery, useFetchPersonQuery } from "../../../api_client/albums/hooks";
-import { personNotFoundState } from "../../../components/album/albumNotFound";
+import { personNotFoundState, personWithoutPhotosState } from "../../../components/album/albumNotFound";
 import { PersonBirthDateModal } from "../../../components/album/PersonBirthDateModal";
 import { PersonHeaderAvatar } from "../../../components/album/PersonHeaderAvatar";
 import { PersonHeaderMenu } from "../../../components/album/PersonHeaderMenu";
@@ -79,7 +79,13 @@ function AlbumPersonGallery(): React.JSX.Element {
         // New photos of a shared person wait for review (#668)
         banner={person ? <PersonShareReviewBanner person={person} /> : undefined}
         error={photosFailure ?? personFailure}
-        emptyStateConfig={notFound ? personNotFoundState(t, <User size={40} />) : undefined}
+        emptyStateConfig={
+          notFound
+            ? personNotFoundState(t, <User size={40} />)
+            : person && !isLoading && photosFlat.length === 0
+              ? personWithoutPhotosState(t, <User size={40} />)
+              : undefined
+        }
         photoset={groups}
         idx2hash={photosFlat}
         updateGroups={getAlbums}

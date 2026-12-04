@@ -32,3 +32,13 @@ export function personNotFoundState(t: TFunction, icon: ReactNode): EmptyStateCo
     actionLink: "/album/persons",
   };
 }
+
+export function personWithoutPhotosState(t: TFunction, icon: ReactNode): EmptyStateConfig {
+  return {
+    icon,
+    title: t("emptystate.personnophotos.title"),
+    description: t("emptystate.personnophotos.description"),
+    actionLabel: t("emptystate.personnophotos.action"),
+    actionLink: "/faces",
+  };
+}
