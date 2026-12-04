@@ -32,7 +32,7 @@ export function TopMenu(): React.ReactNode {
         <SpotlightTrigger />
         {/* display: flex on the wrappers, so each tile is centred itself rather
             than sitting on a text baseline (the avatar sat 3px higher). */}
-        <Group wrap="nowrap" gap="xs">
+        <Group wrap="nowrap" gap="xs" ml="auto">
           <DemoBadge />
           <Box visibleFrom="sm" display="flex">
             <ColorModeSwitch />

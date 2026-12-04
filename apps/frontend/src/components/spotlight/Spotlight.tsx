@@ -1,4 +1,5 @@
 import { Button, CloseButton, Group, Kbd, Modal, Stack, Text, UnstyledButton } from "@mantine/core";
+import { useMediaQuery } from "@mantine/hooks";
 import { Spotlight as MantineSpotlight, spotlight } from "@mantine/spotlight";
 import { IconSearch } from "@tabler/icons-react";
 import { useNavigate, useRouterState } from "@tanstack/react-router";
@@ -32,10 +33,27 @@ export function SpotlightTrigger({ className }: SpotlightTriggerProps) {
   const navigate = useNavigate();
   const [isMac, setIsMac] = useState(false);
   const term = useShownSearchTerm();
+  const pathname = useRouterState({ select: state => state.location.pathname });
+  const isPhone = useMediaQuery("(max-width: 36em)");
+  const compact = isPhone && pathname !== "/" && !pathname.startsWith("/search");
 
   useEffect(() => {
     setIsMac(/(Mac|iPhone|iPod|iPad)/i.test(navigator.userAgent));
   }, []);
+
+  if (compact) {
+    return (
+      <div className={classes.compact}>
+        <UnstyledButton
+          className={classes.compactButton}
+          aria-label={t("search.search")}
+          onClick={() => spotlight.open()}
+        >
+          <IconSearch size={18} stroke={1.75} />
+        </UnstyledButton>
+      </div>
+    );
+  }
 
   // On a search page the field shows the words searched for, with a button that clears them, as
   // Google Photos keeps the query in its search field.

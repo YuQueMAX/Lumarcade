@@ -310,7 +310,7 @@ function TimestampPhotos() {
 
   return (
     <PhotoListView
-      title={t("photos.items")}
+      title={t("sidemenu.photos")}
       banner={memoriesStrip}
       loading={loading}
       photoset={sorted ? flatList : groups}

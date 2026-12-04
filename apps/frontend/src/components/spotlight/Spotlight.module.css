@@ -43,6 +43,33 @@
   flex: 1;
 }
 
+/* A phone on a page other than the timeline: the field folds into its icon, so the page starts
+   higher and the header keeps its room for the back button and the actions. */
+.compact {
+  display: flex;
+  flex: 0 0 auto;
+}
+
+.compactButton {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background-color: light-dark(var(--mantine-color-white), var(--mantine-color-dark-6));
+  color: var(--mantine-color-dimmed);
+
+  &:hover {
+    background-color: light-dark(var(--mantine-color-gray-1), var(--mantine-color-dark-5));
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--mantine-primary-color-filled);
+    outline-offset: 2px;
+  }
+}
+
 /* The palette: rounded like the app's menus; the selected row a neutral fill instead of a solid
    blue bar, and matched letters in bold instead of yellow marks. */
 .palette {

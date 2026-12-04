@@ -34,7 +34,7 @@ function useStandalone(): boolean {
   return standalone;
 }
 
-export function PhoneNotices() {
+export function PhoneNotices({ pathname = window.location.pathname }: Readonly<{ pathname?: string }>) {
   const { t } = useTranslation();
   const isPhone = useMediaQuery("(max-width: 36em)");
   const standalone = useStandalone();
@@ -45,7 +45,7 @@ export function PhoneNotices() {
   // The browser says offline, and the one request every page makes failed as well: then it is
   // offline. Either half alone is not enough (1.6.0.72).
   const offline = !online && settings.isError;
-  const showInstall = isPhone && !standalone && !dismissed;
+  const showInstall = isPhone && !standalone && !dismissed && pathname === "/";
 
   if (!offline && !showInstall) {
     return null;

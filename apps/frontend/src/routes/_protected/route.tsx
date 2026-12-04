@@ -1,5 +1,5 @@
 import { AppShell } from "@mantine/core";
-import { createFileRoute, Navigate, Outlet } from "@tanstack/react-router";
+import { createFileRoute, Navigate, Outlet, useLocation } from "@tanstack/react-router";
 import React from "react";
 import { useIsAuthenticatedQuery } from "../../api_client/auth";
 import { PhoneNotices } from "../../components/common/PhoneNotices";
@@ -26,6 +26,7 @@ function AppShellProtected() {
   // A cookie read, known on the first render: the first paint is the app shell or the redirect,
   // never a loading state of its own (#2238).
   const { data: isAuthenticated } = useIsAuthenticatedQuery();
+  const location = useLocation();
   // Keep the query string too, so the login can return to exactly this view.
   const { pathname, search } = window.location;
 
@@ -66,7 +67,7 @@ function AppShellProtected() {
                     <SideMenuNarrow />
                   </AppShell.Navbar>
                   <AppShell.Main>
-                    <PhoneNotices />
+                    <PhoneNotices pathname={location.pathname} />
                     {/* A disk that is unplugged, over every page: the scan skips that folder and
                         keeps its photos, and this says so instead of leaving a silent gap. */}
                     <LibraryOfflineBanner />
