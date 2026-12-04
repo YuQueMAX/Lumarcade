@@ -28477,6 +28477,10 @@
             "format": "double",
             "readOnly": true
           },
+          "crop_height": {
+            "type": "integer",
+            "readOnly": true
+          },
           "video_time": {
             "type": "number",
             "format": "double",
@@ -28484,6 +28488,7 @@
           }
         },
         "required": [
+          "crop_height",
           "face_url",
           "id",
           "image",

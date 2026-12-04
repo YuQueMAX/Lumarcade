@@ -95,11 +95,11 @@ export function useFaceDataFetching(
       unknown: inferredFacesListUnfiltered.filter(isUnknownGroup),
       inferred: orderPeople(inferredFacesListUnfiltered.filter(shown), personOrder).map(person => ({
         ...person,
-        faces: dedupeAdjacentFrames(person.faces),
+        faces: dedupeAdjacentFrames(person.faces.filter(face => (face.crop_height ?? 100) >= 24)),
       })),
       labeled: orderPeople(labeledFacesListUnfiltered.filter(shown), personOrder).map(person => ({
         ...person,
-        faces: dedupeAdjacentFrames(person.faces),
+        faces: dedupeAdjacentFrames(person.faces.filter(face => (face.crop_height ?? 100) >= 24)),
       })),
       // The deleted faces of no one stay last, as the server sends them
       deleted: [

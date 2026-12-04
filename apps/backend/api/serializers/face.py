@@ -10,6 +10,7 @@ class PersonFaceListSerializer(serializers.ModelSerializer):
     face_url = serializers.SerializerMethodField()
     person_label_probability = serializers.SerializerMethodField()
     photo_image_hash = serializers.SerializerMethodField()
+    crop_height = serializers.SerializerMethodField()
 
     class Meta:
         model = Face
@@ -21,6 +22,7 @@ class PersonFaceListSerializer(serializers.ModelSerializer):
             "photo_image_hash",
             "timestamp",
             "person_label_probability",
+            "crop_height",
             # The second of the video the face was found at; null for a photo's
             # faces and a video's first frame (#2762).
             "video_time",
@@ -39,6 +41,9 @@ class PersonFaceListSerializer(serializers.ModelSerializer):
 
     def get_photo_image_hash(self, obj: Face) -> str | None:
         return obj.photo.image_hash if obj.photo else None
+
+    def get_crop_height(self, obj: Face) -> int:
+        return obj.location_bottom - obj.location_top
 
 
 # A person's kind: KindEnum in the schema (ENUM_NAME_OVERRIDES), so the name stays

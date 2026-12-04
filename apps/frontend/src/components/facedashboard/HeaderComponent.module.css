@@ -95,10 +95,12 @@
   }
 }
 
-/* "Add a name" on a cluster nobody has named: a dimmed placeholder, its pencil always shown */
+/* "Add a name" on a cluster nobody has named: the group's main action, not a dimmed hint */
 .placeholder {
-  color: var(--mantine-color-dimmed);
-  font-weight: 500;
+  padding-inline: 10px;
+  color: var(--mantine-primary-color-filled);
+  font-weight: 600;
+  background-color: var(--mantine-primary-color-light);
 
   .pencil {
     opacity: 1;

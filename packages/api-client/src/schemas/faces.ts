@@ -15,6 +15,7 @@ export const PersonFace = z.looseObject({
   photo: z.string().nullable().optional(),
   photo_image_hash: z.string().nullable().optional(),
   person_label_probability: z.number().nullable().optional(),
+  crop_height: z.number().optional(),
   person: z.number().nullable().optional(),
   person_name: z.string().nullable().optional(),
   timestamp: z.string().nullable().optional(),
