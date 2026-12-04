@@ -63,7 +63,7 @@ function buttonNamed(label: string): HTMLButtonElement {
 
 const leaveDialog = () =>
   [...document.body.querySelectorAll('[role="dialog"]')].find(dialog =>
-    dialog.textContent?.includes("Leave without saving?")
+    dialog.textContent?.includes(i18n.t("settings.leavewithoutsaving.title"))
   ) ?? null;
 
 /** The timeline, then photo `a`'s page, so Back has somewhere to go. */
@@ -114,7 +114,7 @@ describe("photo page with an unsaved edit", () => {
 
     await vi.waitFor(() => expect(leaveDialog()).not.toBeNull());
     expect(router.state.location.pathname).toBe("/photo/a");
-    await act(async () => buttonNamed("Stay on page").click());
+    await act(async () => buttonNamed(i18n.t("settings.leavewithoutsaving.stay")).click());
     await vi.waitFor(() => expect(leaveDialog()).toBeNull());
     expect(router.state.location.pathname).toBe("/photo/a");
     expect(document.body.querySelector('[data-testid="draft"]')?.textContent).toBe("A long caption");
@@ -126,7 +126,7 @@ describe("photo page with an unsaved edit", () => {
 
     await act(async () => router.history.back());
     await vi.waitFor(() => expect(leaveDialog()).not.toBeNull());
-    await act(async () => buttonNamed("Leave without saving").click());
+    await act(async () => buttonNamed(i18n.t("settings.leavewithoutsaving.leave")).click());
 
     await vi.waitFor(() => expect(router.state.location.pathname).toBe("/photos"));
   });

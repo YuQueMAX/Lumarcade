@@ -1,6 +1,7 @@
 import type { Job } from "@librephotos/api-client";
 import {
   Anchor,
+  Button,
   Center,
   Flex,
   Group,
@@ -28,6 +29,7 @@ import { CancelJobButton } from "./CancelJobButton";
 import { JobActionsMenu } from "./JobActionsMenu";
 import classes from "./JobList.module.css";
 import { JobListProgress } from "./JobListProgress";
+import { jobOutcome } from "./jobStatus";
 import { JobStatusChip } from "./JobStatusChip";
 import { jobTypeLabel } from "./jobTypeLabel";
 import { RemoveFinishedJobsButton } from "./RemoveFinishedJobsButton";
@@ -83,12 +85,25 @@ export function JobList({ variant = "admin" }: IJobList) {
 
   // The query keeps the previous page while the next one loads, so the page count stays put.
   const jobCount = jobs?.count ?? 0;
+  const [filter, setFilter] = useState<"all" | "open" | "failed">("all");
+  const results = jobs?.results ?? [];
+  const openCount = results.filter(job => !job.finished).length;
+  const failedCount = results.filter(
+    job => jobOutcome(job) === "failed" || jobOutcome(job) === "partial_failure"
+  ).length;
+  const shownJobs = results.filter(job =>
+    filter === "open"
+      ? !job.finished
+      : filter === "failed"
+        ? jobOutcome(job) === "failed" || jobOutcome(job) === "partial_failure"
+        : true
+  );
 
   const emptyState = isLoading ? (
     <Loader size="sm" />
   ) : (
     <Text size="sm" c="dimmed">
-      {t("joblist.empty")}
+      {results.length > 0 ? t("joblist.nomatch") : t("joblist.empty")}
     </Text>
   );
 
@@ -107,9 +122,28 @@ export function JobList({ variant = "admin" }: IJobList) {
           <RemoveFinishedJobsButton />
         </Flex>
       )}
+      <Group justify="space-between" mb="xs" wrap="wrap">
+        <Text size="xs" c="dimmed">
+          {t("joblist.summary", { open: openCount, failed: failedCount, done: results.length - openCount })}
+        </Text>
+        <Group gap={4}>
+          {(["all", "open", "failed"] as const).map(value => (
+            <Button
+              key={value}
+              size="compact-xs"
+              variant={filter === value ? "light" : "default"}
+              onClick={() => setFilter(value)}
+            >
+              {t(
+                value === "all" ? "joblist.filterall" : value === "open" ? "joblist.filteropen" : "joblist.filterfailed"
+              )}
+            </Button>
+          ))}
+        </Group>
+      </Group>
       {compact ? (
         <Stack gap={0}>
-          {jobs?.results.map(job => (
+          {shownJobs.map(job => (
             <Group
               key={job.job_id}
               wrap="nowrap"
@@ -151,7 +185,7 @@ export function JobList({ variant = "admin" }: IJobList) {
             </Group>
           ))}
           {listFailure && <ErrorState failure={listFailure} compact />}
-          {(isLoading || jobs?.results.length === 0) && <Center py="md">{emptyState}</Center>}
+          {(isLoading || (shownJobs.length === 0 && !listFailure)) && <Center py="md">{emptyState}</Center>}
         </Stack>
       ) : (
         /* Scrolls sideways on a phone instead of clipping the menu at the card edge */
@@ -169,7 +203,7 @@ export function JobList({ variant = "admin" }: IJobList) {
               </Table.Tr>
             </Table.Thead>
             <Table.Tbody>
-              {jobs?.results.map(job => (
+              {shownJobs.map(job => (
                 <Table.Tr
                   key={job.job_id}
                   className={classes.row}
@@ -217,7 +251,7 @@ export function JobList({ variant = "admin" }: IJobList) {
                   </Table.Td>
                 </Table.Tr>
               )}
-              {(isLoading || jobs?.results.length === 0) && (
+              {(isLoading || (shownJobs.length === 0 && !listFailure)) && (
                 <Table.Tr>
                   <Table.Td colSpan={COLUMNS}>
                     <Center py="md">{emptyState}</Center>

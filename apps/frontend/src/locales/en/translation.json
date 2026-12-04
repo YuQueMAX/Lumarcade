@@ -2201,6 +2201,11 @@
     "running": "running",
     "waiting": "waiting",
     "failed": "Failed",
+    "summary": "{{open}} open · {{failed}} failed · {{done}} done",
+    "filterall": "All",
+    "filteropen": "Open",
+    "filterfailed": "Failed",
+    "nomatch": "No job on this page matches the filter.",
     "partialfailure": "Completed with {{errorCount}} of {{total}} item(s) failed",
     "partialfailurebadge": "Partial failure",
     "faileditems": "Failed items",
@@ -2521,7 +2526,8 @@
     "photos": "Photos",
     "viewstatistics": "View statistics",
     "days": "days",
-    "faces": "faces"
+    "faces": "faces",
+    "unnamedfaces": "unnamed faces"
   },
   "statistics": {
     "title": "Statistics",
@@ -3867,7 +3873,8 @@
       "albumhint": "Add to album",
       "edit": "Edit",
       "download": "Download",
-      "more": "More"
+      "more": "More",
+      "details": "Details"
     },
     "more": {
       "copy": "Copy image"

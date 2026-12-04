@@ -20,6 +20,7 @@ import { PageBody } from "../PageBody";
 import { OwnerPhotoDetails } from "./OwnerPhotoDetails";
 import { PhotoActionTiles } from "./PhotoActionTiles";
 import { PhotoMat } from "./PhotoMat";
+import { PhotoMobileBar } from "./PhotoMobileBar";
 import classes from "./PhotoPage.module.css";
 import { PhotoPageDraftsGuard } from "./PhotoPageDraftsGuard";
 import { PhotoPageHeader } from "./PhotoPageHeader";
@@ -70,7 +71,7 @@ function PhotoPageContent({ photo }: Readonly<{ photo: Photo }>) {
             faceDrawing={faceDrawing}
             onOpenViewer={openViewer}
           />
-          <div className={classes.column}>
+          <div className={classes.column} id="photo-details">
             <PhotoPageHeader photo={photo} isOwner={isOwner} />
             {isOwner ? (
               <>
@@ -94,6 +95,7 @@ function PhotoPageContent({ photo }: Readonly<{ photo: Photo }>) {
             )}
           </div>
         </div>
+        {isOwner && <PhotoMobileBar photo={photo} actions={actions} />}
         {isOwner && (
           <ModalPersonEdit
             isOpen={!!faceDrawing.drawnBox}

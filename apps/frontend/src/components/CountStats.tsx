@@ -41,6 +41,7 @@ export function CountStats() {
   const { data: countStats = COUNT_STATS_DEFAULTS } = useFetchCountStatsQuery();
   const photos = useTimelinePhotoCount(countStats.num_photos);
   const places = countStats.num_places;
+  const unnamedFaces = countStats.num_people === 0 && countStats.num_faces > 0;
 
   return (
     <SimpleGrid cols={{ base: 2, sm: places === undefined ? 3 : 4 }} spacing="xs">
@@ -65,7 +66,8 @@ export function CountStats() {
               value={<StatCount value={countStats.num_people} withTooltip={false} />}
               detail={
                 <>
-                  / <StatCount value={countStats.num_faces} withTooltip={false} /> {t("countstats.faces")}
+                  / <StatCount value={countStats.num_faces} withTooltip={false} />{" "}
+                  {t(unnamedFaces ? "countstats.unnamedfaces" : "countstats.faces")}
                 </>
               }
             />

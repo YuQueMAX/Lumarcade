@@ -77,7 +77,7 @@ export const browserLanguageDetector: LanguageDetectorModule = {
     const sources = readLanguageSources();
     const detected = detectLanguages(sources);
     const saved = sources.search || sources.cookie || sources.localStorage || sources.sessionStorage;
-    if (!saved && chinaTimeZone()) {
+    if (!saved && import.meta.env.MODE !== "test" && chinaTimeZone()) {
       return ["zh_Hans", ...detected];
     }
     return detected;

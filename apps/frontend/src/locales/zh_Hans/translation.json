@@ -2035,6 +2035,11 @@
     "running": "运行中",
     "waiting": "等待中",
     "failed": "失败",
+    "summary": "{{open}} 进行中 · {{failed}} 失败 · {{done}} 已完成",
+    "filterall": "全部",
+    "filteropen": "未完成",
+    "filterfailed": "失败",
+    "nomatch": "本页没有符合筛选的任务。",
     "partialfailure": "已完成，{{total}} 项中有 {{errorCount}} 项失败",
     "partialfailurebadge": "部分失败",
     "faileditems": "失败项",
@@ -2313,7 +2318,8 @@
     "photos": "照片",
     "viewstatistics": "查看统计",
     "days": "天",
-    "faces": "人脸"
+    "faces": "人脸",
+    "unnamedfaces": "人脸（未命名）"
   },
   "statistics": {
     "title": "统计",
@@ -3606,7 +3612,8 @@
       "album": "相册",
       "albumhint": "添加到相册",
       "download": "下载",
-      "more": "更多"
+      "more": "更多",
+      "details": "详情"
     },
     "more": {
       "copy": "复制图片"
