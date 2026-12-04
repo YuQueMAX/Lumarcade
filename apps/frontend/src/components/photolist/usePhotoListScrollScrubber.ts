@@ -28,10 +28,13 @@ export const usePhotoListScrollScrubber = (isLoading: boolean, pigRef: RefObject
   const gridHeight = useRef(200);
 
   useEffect(() => {
-    if (!isLoading && pigRef.current) {
-      setDataForScrollIndicator(getScrollPositions(pigRef.current));
-      gridHeight.current = pigRef.current.totalHeight;
-    }
+    const pig = pigRef.current;
+    if (isLoading || !pig) return undefined;
+    const timer = window.setTimeout(() => {
+      setDataForScrollIndicator(getScrollPositions(pig));
+      gridHeight.current = pig.totalHeight;
+    }, 200);
+    return () => window.clearTimeout(timer);
     // Pig exposes its layout through the imperative handle; re-read it whenever
     // the height it reports on this render differs. getScrollPositions only
     // reads that ref.
