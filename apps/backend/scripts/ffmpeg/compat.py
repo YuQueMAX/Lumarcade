@@ -572,14 +572,16 @@ def with_editlist_retry(args: list[str], output: Path) -> str:
     return video_shape(output)
 
 
-def thumbnail_args(source: Path, output: Path, transfer: str | None) -> list[str]:
+def thumbnail_args(
+    source: Path, output: Path, transfer: str | None, seconds: float = 0.0
+) -> list[str]:
     args = [
         "-y",
         *ffmpeg_budget.thumbnail_threads(),
+        "-ss",
+        f"{seconds:.3f}",
         "-i",
         str(source),
-        "-ss",
-        "00:00:00.000",
         "-vframes",
         "1",
         *NO_METADATA,

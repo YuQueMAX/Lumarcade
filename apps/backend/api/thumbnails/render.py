@@ -28,6 +28,7 @@ from api.photos.media_files import is_raw
 from api.runtime import binaries, sidecars
 from api.runtime.features import feature_enabled
 from api.thumbnails import thumbhash
+from api.thumbnails.covers import cover_seconds_for
 from api.video import color
 from api.video.ffmpeg_budget import thumbnail_threads
 from api.video.no_metadata import NO_METADATA
@@ -538,19 +539,15 @@ def create_thumbnail_for_video(
     input_path: str,
     output_path: str,
     hash: str,
-    file_type: str,
     transfer: str | None = None,
+    seconds: float = 0.0,
 ) -> None:
-    output = _media_path(output_path, hash, file_type)
+    output = _media_path(output_path, hash, ".webp")
     command = [
         "-y",
         *thumbnail_threads(),
-        # Before ``-i``, not after: ffmpeg then seeks by the container's index instead of decoding
-        # the file up to the timestamp. On a 16 GB 4K clip the old order took minutes per video
-        # (the slowest in one library was 55), and a large share of a scan's time with it
-        # (2026-12-03). The frame grabbed is the same one either way.
         "-ss",
-        "00:00:00.000",
+        f"{seconds:.3f}",
         "-i",
         input_path,
         "-vframes",
@@ -786,15 +783,15 @@ def _create_missing_static_thumbnails(thumbnail: Thumbnail) -> None:
 
 
 def _create_missing_video_thumbnails(thumbnail: Thumbnail, extension: str) -> str:
-    """A video's big thumbnail (its first frame) and its squares, those missing."""
+    """A video's big thumbnail (its cover frame) and its squares, those missing."""
     photo = thumbnail.photo
     if not does_static_thumbnail_exist("thumbnails_big", photo.image_hash):
         create_thumbnail_for_video(
             input_path=thumbnail.main_file_path(),
             output_path="thumbnails_big",
             hash=photo.image_hash,
-            file_type=".webp",
             transfer=photo.video_color_transfer,
+            seconds=cover_seconds_for(photo),
         )
     return _create_video_squares(thumbnail, extension)
 

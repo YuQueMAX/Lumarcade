@@ -413,6 +413,7 @@ class Photo(SyncedModel):
     video_pixel_format = models.CharField(max_length=32, blank=True, null=True)
     video_color_transfer = models.CharField(max_length=32, blank=True, null=True)
     video_container = models.CharField(max_length=64, blank=True, null=True)
+    cover_seconds = models.FloatField(blank=True, null=True)
     # "equirectangular" for a 360° photo sphere, NULL for a flat photo (#483).
     # Read at scan time (api.metadata.projection); on the photo rather than
     # PhotoMetadata so the grid's tile badge costs no join.

@@ -87,7 +87,7 @@ class ReRaisedErrorsAreLoggedOnceTest(TestCase):
             self.assertRaises(OSError),
         ):
             render.create_thumbnail_for_video(
-                "/data/photos/a.mp4", "thumbnails_big", "abc", ".webp"
+                "/data/photos/a.mp4", "thumbnails_big", "abc"
             )
 
     def test_a_failed_animated_thumbnail_is_left_to_its_caller(self) -> None:

@@ -2,17 +2,14 @@ import { useReducedMotion } from "@mantine/hooks";
 import type React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-/** How long the pointer rests before a clip starts, so passing over a row loads nothing. */
 export const PREVIEW_INTENT_MS = 250;
 
-/** How much of a video a preview plays before it returns to the first frame. */
 export const PREVIEW_SECONDS = 3;
 
-// At most one clip plays at a time: a second one stops the first, so moving along a row does not
-// leave several decoders running (and several soundless clips racing each other).
+export const TOUCH_MOVE_TOLERANCE_PX = 12;
+
 let playing: HTMLVideoElement | null = null;
 
-/** Start `element` from its first frame, stopping whatever was previewing before it. */
 export function previewPlay(element: HTMLVideoElement): void {
   if (playing !== null && playing !== element) {
     previewStop(playing);
@@ -27,7 +24,6 @@ export function previewPlay(element: HTMLVideoElement): void {
   });
 }
 
-/** Pause and return to the first frame, so the tile shows the still it showed before. */
 export function previewStop(element?: HTMLVideoElement | null): void {
   const target = element ?? playing;
   if (target === null) return;
@@ -40,23 +36,38 @@ export function previewStop(element?: HTMLVideoElement | null): void {
   }
 }
 
-/** Call from `timeupdate`: the preview's three seconds are up. */
 export function previewTick(element: HTMLVideoElement): void {
   if (element.currentTime >= PREVIEW_SECONDS) {
     previewStop(element);
   }
 }
 
-/** `previewTick` as a handler, so a clip can spread it. */
 export function previewTimeUpdate(event: React.SyntheticEvent<HTMLVideoElement>): void {
   previewTick(event.currentTarget);
 }
 
 type PreviewHandlers = Required<
-  Pick<React.DOMAttributes<HTMLElement>, "onPointerEnter" | "onPointerLeave" | "onFocus" | "onBlur">
+  Pick<
+    React.DOMAttributes<HTMLElement>,
+    | "onPointerEnter"
+    | "onPointerLeave"
+    | "onFocus"
+    | "onBlur"
+    | "onPointerDown"
+    | "onPointerUp"
+    | "onPointerCancel"
+    | "onPointerMove"
+    | "onContextMenu"
+    | "onClickCapture"
+  >
 >;
 
-// A tap focuses the button too; only keyboard focus starts a preview, as hover does for a mouse.
+type TouchStart = {
+  x: number;
+  y: number;
+  previewing: boolean;
+};
+
 function isKeyboardFocus(target: EventTarget): boolean {
   try {
     return target instanceof Element && target.matches(":focus-visible");
@@ -65,16 +76,16 @@ function isKeyboardFocus(target: EventTarget): boolean {
   }
 }
 
-/**
- * Whether a video should preview: after the pointer rests on it for `PREVIEW_INTENT_MS`, or while
- * it has keyboard focus, until the pointer leaves or focus moves out. Touch never previews (a tap
- * opens the lightbox), and neither does anything with `prefers-reduced-motion`.
- */
-export function useHoverPreview(enabled: boolean): { previewing: boolean; handlers: PreviewHandlers } {
+export function useHoverPreview(enabled: boolean): {
+  previewing: boolean;
+  handlers: PreviewHandlers;
+} {
   const reducedMotion = useReducedMotion();
   const active = enabled && !reducedMotion;
   const [previewing, setPreviewing] = useState(false);
   const timer = useRef<number | undefined>(undefined);
+  const touch = useRef<TouchStart | null>(null);
+  const suppressClick = useRef(false);
 
   const start = useCallback(() => {
     window.clearTimeout(timer.current);
@@ -83,6 +94,18 @@ export function useHoverPreview(enabled: boolean): { previewing: boolean; handle
   const stop = useCallback(() => {
     window.clearTimeout(timer.current);
     setPreviewing(false);
+  }, []);
+
+  const endTouch = useCallback((event: React.PointerEvent<HTMLElement>, suppress: boolean) => {
+    if (event.pointerType !== "touch") return;
+    const started = touch.current?.previewing ?? false;
+    window.clearTimeout(timer.current);
+    touch.current = null;
+    if (!started) return;
+    setPreviewing(false);
+    if (suppress) {
+      suppressClick.current = true;
+    }
   }, []);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
@@ -100,6 +123,44 @@ export function useHoverPreview(enabled: boolean): { previewing: boolean; handle
     },
     onBlur: event => {
       if (!(event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget))) stop();
+    },
+    onPointerDown: event => {
+      if (!active || event.pointerType !== "touch") return;
+      suppressClick.current = false;
+      touch.current = { x: event.clientX, y: event.clientY, previewing: false };
+      window.clearTimeout(timer.current);
+      timer.current = window.setTimeout(() => {
+        if (touch.current === null) return;
+        touch.current.previewing = true;
+        setPreviewing(true);
+      }, PREVIEW_INTENT_MS);
+    },
+    onPointerMove: event => {
+      const touchStart = touch.current;
+      if (!touchStart || event.pointerType !== "touch") return;
+      if (Math.hypot(event.clientX - touchStart.x, event.clientY - touchStart.y) <= TOUCH_MOVE_TOLERANCE_PX) {
+        return;
+      }
+      window.clearTimeout(timer.current);
+      touch.current = null;
+      setPreviewing(false);
+    },
+    onPointerUp: event => {
+      endTouch(event, true);
+    },
+    onPointerCancel: event => {
+      endTouch(event, false);
+    },
+    onContextMenu: event => {
+      if (touch.current?.previewing) {
+        event.preventDefault();
+      }
+    },
+    onClickCapture: event => {
+      if (!suppressClick.current) return;
+      suppressClick.current = false;
+      event.preventDefault();
+      event.stopPropagation();
     },
   };
 
