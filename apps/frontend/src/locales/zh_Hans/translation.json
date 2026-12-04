@@ -1294,11 +1294,28 @@
       "close": "关闭（Esc）",
       "slideshow": "幻灯片播放",
       "stopslideshow": "停止幻灯片播放",
+      "walldisplay": "电视墙展示",
       "livetext": "选择照片中的文字（T）",
       "livetextoff": "停止选择文字（T）",
       "copy": "复制到剪贴板",
       "previous": "上一张",
       "next": "下一张"
+    },
+    "walldisplay": {
+      "title": "电视墙展示",
+      "keepawake": "保持屏幕常亮",
+      "keepawakedesc": "播放幻灯片时让屏幕保持点亮，睡眠时段内也不熄灭，以便按时唤醒。",
+      "sleep": "按计划休眠",
+      "sleepdesc": "在这两个时间之间屏幕会变黑并暂停幻灯片；点按屏幕可唤醒。",
+      "sleepfrom": "休眠开始",
+      "wakeat": "唤醒时间",
+      "sleepoff": "两个时间相同，屏幕不会休眠。",
+      "wake": "唤醒屏幕并停止幻灯片",
+      "sleepinghint": "正在休眠，{{time}} 唤醒 · 点击或轻触唤醒",
+      "burnin": "防烧屏",
+      "burnindesc": "让照片缓慢漂移几个像素，避免屏幕静止的部分出现残影。",
+      "hidecursor": "隐藏光标",
+      "hidecursordesc": "播放幻灯片时，指针几秒不动就自动隐藏。"
     },
     "panorama": {
       "toggle": "360° 视图（V）",
@@ -1335,7 +1352,8 @@
       "rotateCW": "顺时针旋转 90°",
       "rotateCCW": "逆时针旋转 90°",
       "restorePhoto": "恢复照片（D）",
-      "moreActions": "更多操作"
+      "moreActions": "更多操作",
+      "findSimilar": "查找相似照片"
     },
     "video": {
       "seekunavailable": "视频正在转码时无法拖动进度",
