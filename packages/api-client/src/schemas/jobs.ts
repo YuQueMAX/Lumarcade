@@ -84,6 +84,8 @@ export type JobListParams = {
    * global list; everyone else is already scoped server-side.
    */
   mine?: boolean;
+  status?: "open" | "failed" | "finished";
+  jobType?: number;
 };
 
 /** What a view that starts a job answers (`api.jobs.start.start_jobs`): the job's id, and every step's. */

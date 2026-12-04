@@ -16,7 +16,7 @@ import {
 } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
 import { Link, useNavigate } from "@tanstack/react-router";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useJobsQuery } from "../../api_client/jobs/hooks";
 import { parseInstant } from "../../util/dateUtils";
@@ -74,10 +74,17 @@ export function JobList({ variant = "admin" }: IJobList) {
   const compact = useMediaQuery(`(max-width: ${theme.breakpoints.sm})`);
   const [activePage, setActivePage] = useState(1);
   const [pageSize] = useState(10);
+  const [filter, setFilter] = useState<"all" | "open" | "failed">("all");
   const mine = variant === "mine";
   const detailRoute = DETAIL_ROUTE[variant];
+  useEffect(() => setActivePage(1), [filter]);
 
-  const jobsQuery = useJobsQuery({ page: activePage, pageSize, mine });
+  const jobsQuery = useJobsQuery({
+    page: activePage,
+    pageSize,
+    mine,
+    status: filter === "all" ? undefined : filter,
+  });
   const { data: jobs, isLoading } = jobsQuery;
   const listFailure = useListFailure(jobsQuery);
   // Remove finished jobs can empty the last page: its next poll answers 404.
@@ -85,19 +92,12 @@ export function JobList({ variant = "admin" }: IJobList) {
 
   // The query keeps the previous page while the next one loads, so the page count stays put.
   const jobCount = jobs?.count ?? 0;
-  const [filter, setFilter] = useState<"all" | "open" | "failed">("all");
   const results = jobs?.results ?? [];
   const openCount = results.filter(job => !job.finished).length;
   const failedCount = results.filter(
     job => jobOutcome(job) === "failed" || jobOutcome(job) === "partial_failure"
   ).length;
-  const shownJobs = results.filter(job =>
-    filter === "open"
-      ? !job.finished
-      : filter === "failed"
-        ? jobOutcome(job) === "failed" || jobOutcome(job) === "partial_failure"
-        : true
-  );
+  const shownJobs = results;
 
   const emptyState = isLoading ? (
     <Loader size="sm" />

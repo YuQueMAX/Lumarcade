@@ -12,7 +12,12 @@ export const useJobsQuery = (params: JobListParams, options: UseJobsQueryOptions
   useQuery({
     queryKey: jobKeys.list(params),
     // `mine` is sent only when narrowing, so the admin list's request is unchanged.
-    queryFn: () => endpoints.fetchJobs(apiClient, params.page ?? 0, params.pageSize ?? 10, { mine: params.mine }),
+    queryFn: () =>
+      endpoints.fetchJobs(apiClient, params.page ?? 0, params.pageSize ?? 10, {
+        mine: params.mine,
+        status: params.status,
+        jobType: params.jobType,
+      }),
     // Fast only while a job on this page is unfinished; the idle cadence picks up new jobs.
     refetchInterval: pollWhile<JobsResponse>(page => page.results.some(job => !job.finished)),
     enabled: options.enabled ?? true,

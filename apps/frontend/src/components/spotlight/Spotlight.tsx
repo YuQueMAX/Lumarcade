@@ -1,16 +1,17 @@
 import { Button, CloseButton, Group, Kbd, Modal, Stack, Text, UnstyledButton } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
 import { Spotlight as MantineSpotlight, spotlight } from "@mantine/spotlight";
-import { IconSearch } from "@tabler/icons-react";
+import { IconHistory, IconSearch } from "@tabler/icons-react";
 import { useNavigate, useRouterState } from "@tanstack/react-router";
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDeleteMissingPhotosMutation } from "../../api_client/photos/hooks";
 import { useFetchCountStatsQuery } from "../../api_client/stats/hooks";
 import { notification } from "../../service/notifications";
+import { useRecentSearches } from "../search/useRecentSearches";
 import { MissingPhotosConfirmText } from "../settings/MissingPhotosBadge";
 import classes from "./Spotlight.module.css";
-import { AVATAR_SIZE, useSpotlightActions } from "./useSpotlightActions";
+import { AVATAR_SIZE, useSpotlightActions, type SpotlightActionGroup } from "./useSpotlightActions";
 
 type SpotlightTriggerProps = {
   className?: string;
@@ -118,8 +119,47 @@ export function ConfirmDeleteMissingPhotosModal({ opened, onClose }: { opened: b
 
 export function SpotlightProvider() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const { actions, filterOptions, deleteMissingConfirm } = useSpotlightActions(query);
+  const { searches, remember } = useRecentSearches();
+  const recent = useMemo<SpotlightActionGroup[]>(() => {
+    if (query.trim() || searches.length === 0) return [];
+    return [
+      {
+        group: t("spotlight.groups.recent"),
+        actions: searches.map(term => ({
+          id: `recent-${term}`,
+          label: term,
+          leftSection: <IconHistory size={18} />,
+          onClick: () => {
+            remember(term);
+            void navigate({ to: `/search/${encodeURIComponent(term)}` });
+          },
+        })),
+      },
+    ];
+  }, [query, searches, remember, navigate, t]);
+  const withRecent = useMemo(
+    () => [
+      ...recent,
+      ...actions.map(group => ({
+        ...group,
+        actions: group.actions.map(action =>
+          action.id.startsWith("search-")
+            ? {
+                ...action,
+                onClick: () => {
+                  remember(action.label ?? query);
+                  action.onClick();
+                },
+              }
+            : action
+        ),
+      })),
+    ],
+    [actions, recent, remember, query]
+  );
 
   const handleQueryChange = useCallback(
     (newQuery: string) => {
@@ -132,7 +172,7 @@ export function SpotlightProvider() {
   return (
     <>
       <MantineSpotlight
-        actions={actions}
+        actions={withRecent}
         query={query}
         onQueryChange={handleQueryChange}
         nothingFound={t("spotlight.nothingFound")}

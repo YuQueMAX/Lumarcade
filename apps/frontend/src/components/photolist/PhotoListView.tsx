@@ -333,6 +333,13 @@ function PhotoListViewComponent({
   // While selecting, the selection bar takes the header's place (Google Photos, Immich): the
   // title and toolbar come back when select mode ends.
   const showsSelectionBar = !isLoading && canSelect && getNumPhotos() > 0 && selectMode.selecting;
+  useEffect(() => {
+    if (!selectMode.selecting) return undefined;
+    document.body.dataset.selecting = "true";
+    return () => {
+      delete document.body.dataset.selecting;
+    };
+  }, [selectMode.selecting]);
 
   return (
     <RemoveScroll enabled={lightbox.lightboxOpen}>

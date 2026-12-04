@@ -1796,6 +1796,7 @@
     "searchFor": "搜索“{{query}}”",
     "groups": {
       "search": "搜索结果",
+      "recent": "最近搜索",
       "navigation": "导航",
       "actions": "操作",
       "quickActions": "快捷操作"
@@ -2313,6 +2314,30 @@
     "publicGalleryNamesMore_other": "{{names}} 以及另外 {{count}} 位",
     "publicGalleryConfirmNote": "这些照片通过每位用户自己的链接本来就是公开的。用户可随时在设置中退出图库。",
     "publicGalleryConfirmButton": "开放图库"
+  },
+  "backup": {
+    "title": "从相册备份",
+    "subtitle": "在这台手机上选照片，只上传新的",
+    "hint": "选择要备份的照片。每张都会先和库比对，库里已有的不会重复上传。",
+    "choose": "选择照片",
+    "checking": "正在检查第 {{done}} / {{total}} 张…",
+    "summary": "{{total}} 张里有 {{fresh}} 张是新的（{{size}} MB）；{{existing}} 张库里已有。",
+    "nonew": "{{total}} 张库里都已有，没有要上传的。",
+    "unreadable_one": "{{count}} 个文件读不出来，已跳过。",
+    "unreadable_other": "{{count}} 个文件读不出来，已跳过。",
+    "upload": "上传 {{count}} 张新的",
+    "again": "重新选择",
+    "album": "加入相册",
+    "noalbum": "不加入相册",
+    "folder": "上传到文件夹（可选）",
+    "uploaded": "已上传 {{done}} / {{total}} 张。",
+    "uploadedSome": "已上传 {{done}} / {{total}} 张；{{failed}} 张失败。",
+    "retryfailed": "重试失败的",
+    "openphotos": "打开图库",
+    "choosefolder": "上传文件夹",
+    "capturehint": "在手机上打开相机，拍完直接进入上传队列。",
+    "capturephoto": "拍照",
+    "capturevideo": "录像"
   },
   "countstats": {
     "photos": "照片",

@@ -114,6 +114,16 @@ export function BackupPageContent() {
                   color={failed > 0 ? "orange" : undefined}
                 />
                 <Group mt="md">
+                  {failed > 0 && (
+                    <Button
+                      variant="light"
+                      onClick={() =>
+                        queue.retry(queue.items.filter(item => item.status === "error").map(item => item.id))
+                      }
+                    >
+                      {t("backup.retryfailed")}
+                    </Button>
+                  )}
                   <Button component={Link} to="/photos" variant="light">
                     {t("backup.openphotos")}
                   </Button>

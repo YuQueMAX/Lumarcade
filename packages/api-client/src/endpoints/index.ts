@@ -1131,9 +1131,15 @@ export async function fetchJobs(
   client: ApiClient,
   page = 1,
   pageSize = 20,
-  options: { mine?: boolean } = {}
+  options: { mine?: boolean; status?: "open" | "failed" | "finished"; jobType?: number } = {}
 ): Promise<S.JobsResponse> {
-  const query = buildQuery({ page, page_size: pageSize, mine: options.mine ? "true" : undefined });
+  const query = buildQuery({
+    page,
+    page_size: pageSize,
+    mine: options.mine ? "true" : undefined,
+    status: options.status,
+    job_type: options.jobType,
+  });
   const res = await client.get<unknown>(`/jobs/${query}`);
   return parseResponse(S.JobsResponse, res, "jobs");
 }

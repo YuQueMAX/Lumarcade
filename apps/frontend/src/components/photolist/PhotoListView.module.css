@@ -12,3 +12,7 @@
   padding: 0;
   background-color: var(--mantine-color-body);
 }
+
+:global(body[data-selecting]) footer {
+  display: none;
+}

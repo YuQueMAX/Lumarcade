@@ -23,6 +23,18 @@
   .albumLead {
     flex-basis: 100%;
   }
+
+  .bar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 200;
+    margin: 0;
+    padding-bottom: calc(4px + env(safe-area-inset-bottom, 0px));
+    border-radius: 0;
+    box-shadow: 0 -2px 12px light-dark(var(--mantine-color-gray-4), var(--mantine-color-black));
+  }
 }
 
 /* The selection's actions keep their size. */

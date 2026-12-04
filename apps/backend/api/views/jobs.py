@@ -66,6 +66,21 @@ class LongRunningJobViewSet(
         qs = with_job_relations(LongRunningJob.objects.all()).order_by("-started_at")
         user = request_user(self.request)
         own_jobs = qs.owned_by(user)
+        query = parse_query(self.request, JobListQuery)
+        status = query.get("status")
+        job_type = query.get("job_type")
+        if status == "open":
+            own_jobs = own_jobs.filter(finished=False)
+            qs = qs.filter(finished=False)
+        elif status == "failed":
+            own_jobs = own_jobs.filter(finished=True, failed=True)
+            qs = qs.filter(finished=True, failed=True)
+        elif status == "finished":
+            own_jobs = own_jobs.filter(finished=True)
+            qs = qs.filter(finished=True)
+        if job_type is not None:
+            own_jobs = own_jobs.filter(job_type=job_type)
+            qs = qs.filter(job_type=job_type)
 
         if not (user.is_staff or user.is_superuser):
             # Non-staff are always confined to their own jobs. ?mine is not read
@@ -77,7 +92,7 @@ class LongRunningJobViewSet(
         # Staff see everything by default. The per-user jobs view (#1909) is the
         # same list narrowed to the caller, which staff opt into explicitly so
         # that "My Jobs" means the same thing for every role.
-        if parse_query(self.request, JobListQuery)["mine"]:
+        if query["mine"]:
             return own_jobs
         return qs
 

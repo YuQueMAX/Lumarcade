@@ -48,7 +48,7 @@ export type SpotlightAction = Omit<SpotlightActionData, "onClick"> & {
 };
 
 /** A group of actions, as Mantine's SpotlightActionGroupData holds them. */
-type SpotlightActionGroup = { group: string; actions: SpotlightAction[] };
+export type SpotlightActionGroup = { group: string; actions: SpotlightAction[] };
 
 function getFaceUrl(faceUrl: string | undefined): string | undefined {
   if (!faceUrl) return undefined;

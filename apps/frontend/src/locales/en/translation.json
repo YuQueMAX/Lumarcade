@@ -54,6 +54,7 @@
     "folder": "Upload folder (optional)",
     "uploaded": "Uploaded {{done}} of {{total}}.",
     "uploadedSome": "Uploaded {{done}} of {{total}}; {{failed}} failed.",
+    "retryfailed": "Retry the failed ones",
     "openphotos": "Open the library",
     "choosefolder": "Upload a folder",
     "capturehint": "On a phone, these open the camera and send what you take straight into the upload.",
@@ -1965,6 +1966,7 @@
     "searchFor": "Search for \"{{query}}\"",
     "groups": {
       "search": "Search results",
+      "recent": "Recent searches",
       "navigation": "Navigation",
       "actions": "Actions",
       "quickActions": "Quick actions"

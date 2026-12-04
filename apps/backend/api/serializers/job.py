@@ -103,6 +103,15 @@ class JobListQuery(serializers.Serializer[None]):
         true_values={"true"},
         help_text="true narrows a staff member's list to their own jobs",
     )
+    status = serializers.ChoiceField(
+        choices=("open", "failed", "finished"),
+        required=False,
+        help_text="open: not finished; failed: finished with a failure; finished: every finished job",
+    )
+    job_type = serializers.IntegerField(
+        required=False,
+        help_text="Only jobs of this type",
+    )
 
 
 class GenerateOcrRequest(serializers.Serializer[None]):
