@@ -5258,6 +5258,11 @@
     "undatedtitle_other": "{{count}} files have no capture time",
     "undatedtext": "They sit in the timeline's undated group. Reading the files again fills in the dates and positions their metadata holds; dates, places and captions you set by hand stay.",
     "readmetadata": "Read the metadata",
+    "unnamedfaces": {
+      "title": "Faces without a name",
+      "text": "{{count}} faces are not assigned to anyone yet. Name a group on the Faces page to turn them into people.",
+      "action": "Open Faces"
+    },
     "cardtitle": "Library check-up",
     "carddescription": "What is still waiting for a decision, and the page that takes each one.",
     "rowundated": "Without a capture time",

@@ -36,6 +36,7 @@ import { ProcessingStatusCard } from "./ProcessingStatusCard";
 import { SaveChangesDialog } from "./SaveChangesDialog";
 import { ScanLibraryRow } from "./ScanLibraryRow";
 import { SettingsCard } from "./SettingsCard";
+import { UnnamedFacesCard } from "./UnnamedFacesCard";
 import { useUserSettingsDraft } from "./useUserSettingsDraft";
 
 export function Library() {
@@ -110,6 +111,7 @@ export function Library() {
       <Stack>
         <LibraryHealthBanner />
         <CountStats />
+        <UnnamedFacesCard faces={countStats.num_faces} people={countStats.num_people} />
         <LibraryFoldersCard user={userSelfDetails} isAdmin={isAdmin} />
         {/* Database backups (1.6.0.60): rendered for staff only, inside the card */}
         <DatabaseBackupCard />

@@ -2315,6 +2315,13 @@
     "publicGalleryConfirmNote": "这些照片通过每位用户自己的链接本来就是公开的。用户可随时在设置中退出图库。",
     "publicGalleryConfirmButton": "开放图库"
   },
+  "libraryhealth": {
+    "unnamedfaces": {
+      "title": "还没有名字的人脸",
+      "text": "有 {{count}} 张人脸还没有归到任何人物。到「人脸」页给一组脸命名，就能变成人物。",
+      "action": "打开人脸"
+    }
+  },
   "backup": {
     "title": "从相册备份",
     "subtitle": "在这台手机上选照片，只上传新的",
