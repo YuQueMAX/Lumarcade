@@ -796,7 +796,7 @@
     "userCount_one": "{{count}} 位用户",
     "userCount_other": "{{count}} 位用户",
     "itemCount": "{{photos}} 张照片，{{albums}} 个相册",
-    "noPublicUsers": "没有公开照片的用户",
+    "noPublicUsers": "还没有公开照片",
     "nothingSharedWithYou": "还没有人与你分享任何内容",
     "nothingSharedByYou": "你还没有分享任何内容",
     "photosYouShared": "你分享的照片",

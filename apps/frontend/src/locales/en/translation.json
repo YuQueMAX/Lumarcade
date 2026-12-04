@@ -905,7 +905,7 @@
     "userCount_one": "{{count}} user",
     "userCount_other": "{{count}} users",
     "itemCount": "{{photos}} photos, {{albums}} albums",
-    "noPublicUsers": "No users with public photos",
+    "noPublicUsers": "No public photos yet",
     "nothingSharedWithYou": "No one has shared anything with you yet",
     "nothingSharedByYou": "You haven't shared anything yet",
     "photosYouShared": "Photos you shared",
