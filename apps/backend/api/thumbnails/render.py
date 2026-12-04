@@ -678,7 +678,7 @@ def create_video_posters(thumbnail: Thumbnail) -> None:
     photo_hash = thumbnail.photo.image_hash
     missing = [
         output_path
-        for output_path in ANIMATED_THUMBNAIL_DIRS
+        for output_path in (*ANIMATED_THUMBNAIL_DIRS, GRID_SQUARE_DIR)
         if not does_static_thumbnail_exist(output_path, photo_hash)
     ]
     if missing:
