@@ -119,7 +119,7 @@ describe("FooterMenu log out", () => {
 });
 
 describe("the phone bar (1.6.0.26)", () => {
-  it("keeps three sections plus the account, and reaches the private space from the sheet", async () => {
+  it("keeps four sections plus the account, and reaches sharing and the private space from the sheet", async () => {
     stubs.queue = queue(false);
     await act(async () => {
       root.render(
@@ -130,15 +130,18 @@ describe("the phone bar (1.6.0.26)", () => {
     });
     // The bar's three sections are links; the account button closes it.
     expect(container.querySelectorAll("a")).toHaveLength(3);
+    expect(container.textContent).toContain(i18n.t("sidemenu.videos"));
     expect(container.querySelector('button[aria-label="Account menu"]')).not.toBeNull();
     const privateSpace = i18n.t("sidemenu.privatespace");
+    const sharing = i18n.t("sidemenu.sharing");
     expect(container.textContent).not.toContain(privateSpace);
 
-    // The sheet keeps both rare destinations.
+    // The sheet keeps the rare destinations.
     await act(async () =>
       defined(container.querySelector<HTMLButtonElement>('button[aria-label="Account menu"]')).click()
     );
     expect(document.body.textContent).toContain(privateSpace);
+    expect(document.body.textContent).toContain(sharing);
     expect(document.body.textContent).toContain(i18n.t("photos.deleted"));
   });
 });

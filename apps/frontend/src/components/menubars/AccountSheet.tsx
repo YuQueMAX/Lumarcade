@@ -13,6 +13,7 @@ import {
   IconSettings,
   IconTrash,
   IconUser,
+  IconUsers,
 } from "@tabler/icons-react";
 import { useNavigate } from "@tanstack/react-router";
 import React from "react";
@@ -58,6 +59,7 @@ export function AccountSheet({ opened, onClose, user, imports, onLogout }: Props
     { icon: IconUser, label: t("topmenu.profile"), onClick: go("/profile") },
     { icon: IconSettings, label: t("topmenu.settings"), onClick: go("/settings") },
     { icon: IconListDetails, label: t("topmenu.jobs"), onClick: go("/jobs") },
+    { icon: IconUsers, label: t("sidemenu.sharing"), onClick: go("/sharing") },
     // Rare destinations the phone's bottom bar leaves out (1.6.0.26).
     { icon: IconArrowsShuffle, label: t("sidemenu.roam"), onClick: go("/roam") },
     { icon: IconLock, label: t("sidemenu.privatespace"), onClick: go("/vault") },

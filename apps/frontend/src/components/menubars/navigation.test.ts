@@ -17,7 +17,8 @@ describe("isNavItemActive", () => {
     const photos = item("/");
     expect(isNavItemActive(photos, "/")).toBe(true);
     expect(isNavItemActive(photos, "/favorites")).toBe(true);
-    expect(isNavItemActive(photos, "/videos")).toBe(true);
+    expect(isNavItemActive(photos, "/videos")).toBe(false);
+    expect(isNavItemActive(item("/videos"), "/videos")).toBe(true);
     expect(isNavItemActive(photos, "/screenshots")).toBe(true);
     expect(isNavItemActive(photos, "/documents")).toBe(true);
     expect(isNavItemActive(photos, "/noalbum")).toBe(true);
@@ -51,13 +52,15 @@ describe("isNavItemActive", () => {
     expect(links.some(link => link.startsWith("/organizing"))).toBe(false);
   });
 
-  it("gives the phone its three sections, and leaves Trash and the private space to the account sheet", () => {
-    // 1.6.0.26: the bar had five tabs plus the account button on a 390px phone.
+  it("gives the phone its four sections, and leaves sharing, Trash and the private space to the account sheet", () => {
+    // 1.6.0.26 kept the bar at three sections; videos joined it in 1.7.0.25.
     const items = getNavigationItems(t, true);
-    expect(phoneNavigationItems(items).map(entry => entry.link)).toEqual(["/", "/album", "/sharing"]);
+    expect(phoneNavigationItems(items).map(entry => entry.link)).toEqual(["/", "/videos", "/album"]);
+    expect(items.find(entry => entry.link === "/sharing")?.phone).toBe(false);
     expect(items.find(entry => entry.link === "/vault")?.phone).toBe(false);
     expect(items.find(entry => entry.link === "/deleted")?.phone).toBe(false);
     // The desktop sidebar still lists both: `phone` is about the bar only.
     expect(items.map(entry => entry.link)).toContain("/vault");
+    expect(items.map(entry => entry.link)).toContain("/sharing");
   });
 });

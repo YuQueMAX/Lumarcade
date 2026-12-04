@@ -7,6 +7,7 @@ import {
   IconPhoto as Photo,
   IconTrash as Trash,
   IconUsers as Users,
+  IconVideo as Video,
 } from "@tabler/icons-react";
 import type { TFunction } from "i18next";
 
@@ -60,7 +61,6 @@ export function getNavigationItems(t: TFunction<"translation", undefined>, isAut
         "/",
         "/photos",
         "/favorites",
-        "/videos",
         "/recent",
         "/hidden",
         "/archived",
@@ -72,6 +72,13 @@ export function getNavigationItems(t: TFunction<"translation", undefined>, isAut
         "/memories",
         "/organizing",
       ],
+    },
+    {
+      label: t("sidemenu.videos"),
+      link: "/videos",
+      icon: Video,
+      color: "brand",
+      activePrefixes: ["/videos"],
     },
     // The face dashboard belongs to People, which is under Albums
     { label: t("sidemenu.albums"), link: "/album", icon: Album, activePrefixes: ["/album", "/faces"] },
@@ -89,6 +96,7 @@ export function getNavigationItems(t: TFunction<"translation", undefined>, isAut
       display: isAuthenticated,
       icon: Users,
       color: "red",
+      phone: false,
     },
     { label: t("photos.deleted"), link: TRASH_LINK, icon: Trash, color: "gray", phone: false },
     {
