@@ -53,6 +53,15 @@
   margin-top: 4px;
 }
 
+/* The page's one h1 takes the app's serif (--app-serif in colors.css): a plate on a gallery wall
+   rather than a dashboard heading. A serif at 26px carries too much at 700, so it drops to 600; the
+   nested headers under a page (a photo list in a tab) keep the sans face, so only the page's own
+   name is set in it. */
+.title.serifTitle {
+  font-family: var(--app-serif);
+  font-weight: 600;
+}
+
 .loader {
   margin-left: 8px;
   vertical-align: middle;

@@ -357,19 +357,19 @@ describe("react-pig container width", () => {
   it("lays the grid out again when its container narrows without a window resize", async () => {
     const tileWidths = renderTiles();
     // Two 1.5 tiles do not fill a row (above 800px wide it needs an aspect ratio of 5.9), so the
-    // row is (width - the 4px gap) / 5.9 tall.
-    expect(tileWidths()[0]).toBeCloseTo(253.22);
+    // row is (width - the 3px gap) / 5.9 tall.
+    expect(tileWidths()[0]).toBeCloseTo(253.47);
 
     await resizeContainer(900);
 
-    expect(tileWidths()[0]).toBeCloseTo(227.8);
+    expect(tileWidths()[0]).toBeCloseTo(228.05);
   });
 
   it("keeps the layout while the container is hidden (0px wide) and stops observing on unmount", async () => {
     const tileWidths = renderTiles();
 
     await resizeContainer(0);
-    expect(tileWidths()[0]).toBeCloseTo(253.22);
+    expect(tileWidths()[0]).toBeCloseTo(253.47);
 
     act(() => defined(root).unmount());
     root = null;

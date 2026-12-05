@@ -97,14 +97,14 @@ function noClick() {}
 function Pig<T extends ImageItem>(
   {
     imageData,
-    gridGap = 4,
+    gridGap = 3,
     getUrl: propGetUrl = null,
     primaryImageBufferHeight = 2500,
     secondaryImageBufferHeight = 100,
     sortByDate: propSortByDate = false,
     groupByDate = false,
-    groupGapSm = 28,
-    groupGapLg = 36,
+    groupGapSm = 40,
+    groupGapLg = 40,
     breakpoint = 800,
     sortFunc = null,
     bgColor = "inherit",

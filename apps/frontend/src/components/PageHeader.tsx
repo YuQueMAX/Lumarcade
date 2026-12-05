@@ -73,7 +73,11 @@ export function PageHeader({
           order={titleOrder}
           size="h2"
           ta="left"
-          className={clsx(classes.title, size === "collection" && classes.collectionTitle)}
+          className={clsx(
+            classes.title,
+            size === "collection" && classes.collectionTitle,
+            titleOrder === 1 && classes.serifTitle
+          )}
         >
           {title}
           {loading ? <Loader size={18} className={classes.loader} /> : null}

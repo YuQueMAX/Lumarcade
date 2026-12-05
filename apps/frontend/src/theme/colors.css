@@ -120,6 +120,31 @@
 }
 
 /*
+ * The system's transparency and contrast settings, answered once for every glass surface. Blur is
+ * decoration over a photo library, and a person who asked the system for less of it should get an
+ * opaque shell with the same layout: the page's own surface, no blur, and a stronger edge to keep
+ * the regions apart. Chromium is the only engine that reports reduced transparency today, which is
+ * what this app is served to; other browsers never match the query and keep the glass.
+ */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --app-glass-bg: var(--mantine-color-body);
+    --app-glass-side: var(--mantine-color-body);
+    --app-dialog-bg: var(--mantine-color-body);
+    --app-glass-blur: none;
+    --app-dialog-blur: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --app-glass-edge: light-dark(rgba(0, 0, 0, 0.45), rgba(255, 255, 255, 0.38));
+    --app-surface-1: light-dark(rgba(20, 20, 30, 0.06), rgba(255, 255, 255, 0.05));
+    --app-surface-2: light-dark(rgba(20, 20, 30, 0.1), rgba(255, 255, 255, 0.09));
+  }
+}
+
+/*
  * light-dark() in a production build. Vite minifies CSS with Lightning CSS, which rewrites
  * light-dark(A, B) into two variables that only a literal `color-scheme` declaration sets. Mantine
  * declares color-scheme through var(--mantine-color-scheme), which Lightning CSS cannot follow, so
