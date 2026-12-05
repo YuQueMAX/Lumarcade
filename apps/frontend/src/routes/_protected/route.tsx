@@ -16,7 +16,7 @@ import { SpotlightProvider } from "../../components/spotlight";
 import { SupportProvider } from "../../components/support/SupportProvider";
 import { UploadDropTarget, UploadProgressCard, UploadProvider } from "../../components/upload";
 import { WhatsNewProvider } from "../../components/whatsnew/WhatsNewProvider";
-import { FOOTER_HEIGHT, LEFT_MENU_WIDTH, TOP_MENU_HEIGHT } from "../../uiConstants";
+import { FOOTER_HEIGHT, LEFT_MENU_WIDTH, RAIL_MENU_WIDTH, TOP_MENU_HEIGHT } from "../../uiConstants";
 
 export const Route = createFileRoute("/_protected")({
   component: AppShellProtected,
@@ -56,7 +56,11 @@ function AppShellProtected() {
               <KeyboardShortcuts>
                 <AppShell
                   header={{ height: TOP_MENU_HEIGHT }}
-                  navbar={{ width: LEFT_MENU_WIDTH, breakpoint: "sm", collapsed: { mobile: true, desktop: false } }}
+                  navbar={{
+                    width: { base: RAIL_MENU_WIDTH, md: LEFT_MENU_WIDTH },
+                    breakpoint: "sm",
+                    collapsed: { mobile: true, desktop: false },
+                  }}
                   footer={{ height: onPhotoPage ? 0 : { base: FOOTER_HEIGHT, sm: 0 } }}
                   transitionDuration={0}
                   classNames={{ header: shellClasses.chrome, navbar: shellClasses.chrome, main: shellClasses.main }}

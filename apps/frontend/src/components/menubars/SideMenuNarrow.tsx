@@ -63,6 +63,8 @@ export function SideMenuNarrow(): React.JSX.Element {
         className={classes.link}
         data-active={isItemActive}
         aria-current={isItemActive ? "page" : undefined}
+        aria-label={item.label}
+        title={item.label}
         href={item.link}
         key={item.label}
         onClick={event => {
@@ -83,7 +85,7 @@ export function SideMenuNarrow(): React.JSX.Element {
         <Text className={classes.link_text} size="sm">
           {item.label}
         </Text>
-        {item.submenu && <ChevronRight size={16} />}
+        {item.submenu && <ChevronRight size={16} className={classes.chevron} />}
       </a>
     );
 

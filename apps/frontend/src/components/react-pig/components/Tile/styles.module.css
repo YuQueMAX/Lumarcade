@@ -77,9 +77,10 @@
   transform: none;
 }
 
-/* A tile at rest has no border, only a faint inner edge; pointed at, it takes an inner glow in the
-   primary blue and a veil that keeps its corner marks readable. Both are drawn inside the tile
-   (it clips its own outside), above the photo layers and below the marks (z-index 2). */
+/* A tile at rest has no border, only a faint inner edge; pointed at, it takes a neutral inner ring
+   and a veil that keeps its corner marks readable. Both are drawn inside the tile (it clips its own
+   outside), above the photo layers and below the marks (z-index 2), so a video's duration and the
+   check stay legible over the veil instead of dimming with the photo. */
 .pigTile::after {
   content: "";
   position: absolute;

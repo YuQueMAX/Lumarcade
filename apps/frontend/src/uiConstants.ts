@@ -1,5 +1,8 @@
 export const TOP_MENU_HEIGHT = 55; // don't change this
 export const LEFT_MENU_WIDTH = 200; // don't change this
+/** The sidebar's icon rail, from the theme's md breakpoint (62em) down to the phone footer's sm
+ * (48em): the navigation keeps its icons and gives a narrow window back 136px of photo. */
+export const RAIL_MENU_WIDTH = 64;
 export const FOOTER_HEIGHT = 64;
 export const SUPPORT_LINK = "https://github.com/sponsors/derneuere";
 export const PAYPAL_DONATE_LINK = "https://www.paypal.com/donate/?hosted_button_id=5JWVM2UR4LM96";

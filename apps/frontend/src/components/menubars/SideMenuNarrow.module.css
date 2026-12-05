@@ -209,3 +209,34 @@
     text-decoration: underline;
   }
 }
+
+/*
+ * The icon rail, from the theme's md (62em) down to the phone footer's sm: the same rows with their
+ * labels hidden, so the navigation keeps its icons and a narrow window gives its width back to the
+ * photos. The label is still the link's accessible name (aria-label in SideMenuNarrow.tsx), and the
+ * title shows it to a pointer; everything that is text first (storage, the cleanup card, the version
+ * line, the pinned and recent groups) steps aside, since it has no icon-only form worth reading.
+ */
+@media (min-width: 48em) and (max-width: 61.99em) {
+  .link {
+    justify-content: center;
+    padding: 0;
+    margin-inline: 8px;
+  }
+
+  .link_icon {
+    margin-right: 0;
+  }
+
+  .link_text,
+  .chevron,
+  .group,
+  .group_label,
+  .customize,
+  .pin_state,
+  .cleanup,
+  .storage,
+  .footer_line {
+    display: none;
+  }
+}
