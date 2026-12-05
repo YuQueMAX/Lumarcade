@@ -14,9 +14,9 @@ export const DARK_SCALE: MantineColorsTuple = [
   "#37373d",
   "#2a2a2f",
   "#1f1f23",
-  "#121214",
-  "#0d0d0f",
-  "#08080a",
+  "#0b0b0d",
+  "#09090b",
+  "#060608",
 ];
 
 /**

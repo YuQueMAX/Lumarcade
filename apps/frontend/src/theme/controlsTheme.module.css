@@ -47,6 +47,13 @@ input:not(:checked):not(:disabled) + .switchTrack {
   --input-bg: light-dark(var(--mantine-color-gray-0), var(--mantine-color-dark-6));
 }
 
+/* The primary action: a faint top-lit gradient and a hairline highlight, not a flat block. */
+[data-mantine-color-scheme]
+  .button:where([data-variant="filled"], :not([data-variant])):not(:disabled):not([data-disabled]) {
+  background-image: var(--app-btn-sheen);
+  box-shadow: var(--app-btn-hi);
+}
+
 /*
  * A disabled button keeps its shape: the outline of its variant and only fainter text, instead of
  * a pale grey block that read like a missing element.

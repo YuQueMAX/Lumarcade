@@ -65,6 +65,56 @@
   --app-support-hover: color-mix(in srgb, var(--mantine-color-pink-9) 88%, black);
   --app-rewind-highlight: var(--mantine-color-yellow-4);
   --app-rewind-people: var(--mantine-color-pink-9);
+
+  /* The shell's materials: glass for the sidebar, top bar, date bar and dialogs, a hairline of light
+     on the edge instead of a border, and quiet surfaces that separate regions by tint alone. */
+  --app-surface-1: light-dark(rgba(20, 20, 30, 0.03), rgba(255, 255, 255, 0.025));
+  --app-surface-2: light-dark(rgba(20, 20, 30, 0.05), rgba(255, 255, 255, 0.05));
+  --app-surface-3: light-dark(rgba(20, 20, 30, 0.08), rgba(255, 255, 255, 0.14));
+  --app-glass-bg: light-dark(rgba(255, 255, 255, 0.55), rgba(20, 20, 24, 0.42));
+  --app-glass-side: light-dark(rgba(255, 255, 255, 0.62), rgba(18, 18, 22, 0.58));
+  --app-glass-blur: blur(24px) saturate(150%);
+  --app-glass-edge: light-dark(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.07));
+  --app-glass-hi: inset 0 1px 0 light-dark(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.06));
+  --app-dialog-bg: light-dark(rgba(255, 255, 255, 0.78), rgba(24, 24, 28, 0.78));
+  --app-dialog-blur: blur(40px) saturate(160%);
+  --app-dialog-sheen: linear-gradient(
+    165deg,
+    light-dark(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.07)),
+    transparent 38%
+  );
+
+  /* A tile at rest has no border, only the faintest inner edge; pointed at, it takes an inner glow in
+     the primary blue (inset: a tile clips its own outside) and a veil that keeps its marks readable. */
+  --app-tile-inset: inset 0 0 0 1px light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.35));
+  --app-tile-glow:
+    inset 0 0 0 1px light-dark(rgba(43, 116, 238, 0.7), rgba(150, 190, 255, 0.65)),
+    inset 0 0 22px light-dark(rgba(43, 116, 238, 0.22), rgba(124, 172, 248, 0.28));
+  --app-tile-veil: linear-gradient(180deg, rgba(0, 0, 0, 0.38), transparent 34%, transparent 62%, rgba(0, 0, 0, 0.45));
+
+  /* Warm accent: only as a hover tint on destructive-ish text, never a fill. */
+  --app-warm: light-dark(#b5601f, #e8a06a);
+  --app-warm-wash: light-dark(rgba(181, 96, 31, 0.1), rgba(232, 160, 106, 0.12));
+  --app-danger-wash: light-dark(rgba(196, 47, 58, 0.08), rgba(244, 121, 127, 0.12));
+
+  --app-hit: 40px;
+  --app-serif: Georgia, "Noto Serif SC", "Songti SC", STSong, SimSun, serif;
+  --app-btn-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 100%);
+  --app-btn-hi: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  --app-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --app-dur: 180ms;
+}
+
+@media (max-width: 40em) {
+  :root {
+    --app-hit: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --app-dur: 0ms;
+  }
 }
 
 /*

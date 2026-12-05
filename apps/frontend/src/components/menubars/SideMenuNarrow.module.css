@@ -25,7 +25,7 @@
 .link {
   display: flex;
   align-items: center;
-  min-height: 40px;
+  min-height: var(--app-hit);
   margin: 2px var(--mantine-spacing-xs);
   text-decoration: none;
   font-weight: 500;
@@ -34,15 +34,16 @@
   /* A row, not a pill (1.6.0.34): the app's cards and tiles sit at 8-16px corners, and a 999px
      pill among them read as a different family. */
   border-radius: var(--mantine-radius-md);
-  color: light-dark(var(--mantine-color-gray-8), var(--mantine-color-dark-0));
+  color: var(--mantine-color-dimmed);
   background-color: transparent;
   &[data-active="true"] {
     font-weight: 600;
-    color: var(--mantine-primary-color-light-color);
-    background-color: var(--mantine-primary-color-light);
+    color: var(--mantine-color-text);
+    background-color: var(--app-surface-3);
   }
   &:not([data-hover="no"], [data-active="true"]):hover {
-    background-color: light-dark(var(--mantine-color-gray-1), var(--mantine-color-dark-6));
+    color: var(--mantine-color-text);
+    background-color: var(--app-surface-2);
   }
   .nav-item-link-action {
     margin-right: var(--mantine-spacing-sm);
@@ -57,7 +58,7 @@
 }
 
 .link[data-active="true"] .link_icon {
-  color: inherit;
+  color: var(--mantine-primary-color-light-color);
 }
 
 .link_text {
@@ -80,7 +81,7 @@
   margin: 0 var(--mantine-spacing-xs) var(--mantine-spacing-xs);
   padding: var(--mantine-spacing-sm) var(--mantine-spacing-md);
   border-radius: var(--mantine-radius-lg);
-  background-color: light-dark(var(--mantine-color-white), var(--mantine-color-dark-6));
+  background-color: var(--app-surface-1);
 }
 
 .storage_title {
@@ -105,9 +106,9 @@
   /* A nudge, not a warning (1.6.0.34): the yellow fill read as an alert next to the storage card,
      so it is the same quiet surface as that card, with the count in the accent. */
   color: var(--mantine-color-text);
-  background-color: light-dark(var(--mantine-color-white), var(--mantine-color-dark-6));
+  background-color: var(--app-surface-1);
   &:hover {
-    background-color: light-dark(var(--mantine-color-gray-1), var(--mantine-color-dark-5));
+    background-color: var(--app-surface-2);
   }
 }
 

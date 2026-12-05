@@ -77,6 +77,45 @@
   transform: none;
 }
 
+/* A tile at rest has no border, only a faint inner edge; pointed at, it takes an inner glow in the
+   primary blue and a veil that keeps its corner marks readable. Both are drawn inside the tile
+   (it clips its own outside), above the photo layers and below the marks (z-index 2). */
+.pigTile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: var(--app-tile-inset);
+  transition: box-shadow var(--app-dur) var(--app-ease);
+}
+
+.pigBtn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: var(--app-tile-veil);
+  opacity: 0;
+  transition: opacity var(--app-dur) var(--app-ease);
+}
+
+@media (hover: hover) {
+  .pigTile:hover::after {
+    box-shadow: var(--app-tile-glow);
+  }
+
+  .pigTile:hover .pigBtn::before {
+    opacity: 1;
+  }
+}
+
+.pigTile:has(.checkbox:checked)::after {
+  box-shadow: inset 0 0 0 2px var(--mantine-primary-color-filled);
+}
+
 .pigImg {
   position: absolute;
   top: 0;
@@ -292,6 +331,7 @@
    an inline SVG leaves below itself. */
 .overlaysTopRight {
   position: absolute;
+  z-index: 2;
   top: 5px;
   right: 5px;
   display: flex;
@@ -305,12 +345,14 @@
 
 .overlaysBottomLeft {
   position: absolute;
+  z-index: 2;
   bottom: 0px;
   left: 0px;
 }
 
 .overlaysBottomRight {
   position: absolute;
+  z-index: 2;
   bottom: 0px;
   right: 0px;
 }

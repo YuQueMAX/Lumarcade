@@ -4,8 +4,17 @@
  * page), the page itself one step up with a rounded corner, and no hairlines between them.
  */
 .chrome {
-  background-color: light-dark(var(--mantine-color-gray-0), var(--mantine-color-dark-8));
+  background-color: var(--app-glass-side);
+  -webkit-backdrop-filter: var(--app-glass-blur);
+  backdrop-filter: var(--app-glass-blur);
   border-color: transparent;
+  box-shadow: var(--app-glass-hi);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .chrome {
+    background-color: light-dark(var(--mantine-color-gray-0), var(--mantine-color-dark-8));
+  }
 }
 
 /* Under the content's rounded corner the chrome's colour shows. */

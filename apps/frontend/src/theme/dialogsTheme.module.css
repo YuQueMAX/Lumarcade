@@ -1,7 +1,32 @@
 /* Dialogs (App.tsx's Modal defaults): a hairline edge in the dark scheme, where the dialog's surface
    is close to the dimmed page behind it. Full-screen modals (the photo viewer) are left alone. */
 .content:not([data-full-screen]) {
-  border: 1px solid light-dark(transparent, var(--app-scrim-white-8));
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  background-color: var(--app-dialog-bg);
+  -webkit-backdrop-filter: var(--app-dialog-blur);
+  backdrop-filter: var(--app-dialog-blur);
+  box-shadow:
+    inset 0 0 0 1px var(--app-glass-edge),
+    var(--app-glass-hi);
+}
+
+/* A soft sheen from the top-left corner, under the dialog's text. */
+.content:not([data-full-screen])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--app-dialog-sheen);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .content:not([data-full-screen]) {
+    background-color: var(--mantine-color-body);
+  }
 }
 
 /* On a phone a dialog is a bottom sheet, like the account menu: full width at the bottom of the
