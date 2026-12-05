@@ -84,12 +84,14 @@
     transparent 38%
   );
 
-  /* A tile at rest has no border, only the faintest inner edge; pointed at, it takes an inner glow in
-     the primary blue (inset: a tile clips its own outside) and a veil that keeps its marks readable. */
+  /* A tile at rest has no border, only the faintest inner edge. Pointed at, it takes a neutral inner
+     ring and a veil that keeps its marks readable: not the accent, because a photo already carries
+     every colour and the accent is reserved for primary actions and the selected state, which draws
+     its own ring in the primary colour. */
   --app-tile-inset: inset 0 0 0 1px light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.35));
   --app-tile-glow:
-    inset 0 0 0 1px light-dark(rgba(43, 116, 238, 0.7), rgba(150, 190, 255, 0.65)),
-    inset 0 0 22px light-dark(rgba(43, 116, 238, 0.22), rgba(124, 172, 248, 0.28));
+    inset 0 0 0 1px light-dark(rgba(0, 0, 0, 0.5), rgba(255, 255, 255, 0.6)),
+    inset 0 0 0 3px light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.12));
   --app-tile-veil: linear-gradient(180deg, rgba(0, 0, 0, 0.38), transparent 34%, transparent 62%, rgba(0, 0, 0, 0.45));
 
   /* Warm accent: only as a hover tint on destructive-ish text, never a fill. */

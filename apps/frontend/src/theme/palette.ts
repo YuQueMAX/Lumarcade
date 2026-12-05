@@ -20,21 +20,25 @@ export const DARK_SCALE: MantineColorsTuple = [
 ];
 
 /**
- * The app's accent, used as the primary colour. Stock Mantine blue put white text on #228be6
- * (3.6:1) and, in the dark scheme, on #4dabf7 (2.5:1). Light buttons fill with 6 (#1a66d2, 5.4:1
- * with white); dark ones with 2, a pastel that takes dark text (12:1), as Immich's does.
+ * The app's accent, used as the primary colour and nowhere else: primary buttons and the icon of a
+ * selected nav item. An indigo ramp rather than Mantine's blue, because photos carry every hue and a
+ * mid-blue collides with skies and water. Two contrasts hold this ramp together, both measured
+ * against the WCAG table (4.5:1 for text under 18pt): white on 6 is 5.06:1 for the light scheme's
+ * filled primary, and 9 on 2 is 7.14:1 for the dark scheme's, which puts dark text on the pastel
+ * (cssVariables.ts sets --mantine-primary-color-contrast per scheme). The anchor in 6 is 4.68:1 on
+ * the light page.
  */
 export const BRAND_SCALE: MantineColorsTuple = [
-  "#eaf2fe",
-  "#d4e4fd",
-  "#a8c7fa",
-  "#7cacf8",
-  "#4c8df6",
-  "#2b74ee",
-  "#1a66d2",
-  "#1557b5",
-  "#114894",
-  "#0b3670",
+  "#f0f2ff",
+  "#e0e4ff",
+  "#c6ceff",
+  "#a8b4fe",
+  "#8a96ff",
+  "#7581f2",
+  "#5a63d2",
+  "#4b54bd",
+  "#3c449b",
+  "#2e3478",
 ];
 
 /** Secondary text in the light scheme: Mantine's gray 6 is 3.2:1 on the page, this is 5.5:1. */

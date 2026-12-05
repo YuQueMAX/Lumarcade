@@ -116,7 +116,7 @@ function PlaybackMenu({ videoRef }: Readonly<{ videoRef: React.RefObject<HTMLVid
           color="gray"
           size="sm"
           aria-label={t("lightbox.video.speed")}
-          style={{ position: "absolute", top: 8, right: 8, zIndex: 3 }}
+          className={classes.speed}
         >
           <IconGauge size={16} />
         </ActionIcon>

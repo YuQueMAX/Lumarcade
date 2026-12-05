@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { mediaUrl } from "../../api_client/media/mediaUrl";
 import { useSetPhotoCoverMutation } from "../../api_client/photos/hooks";
 import { formatVideoTime } from "../../util/dateUtils";
+import classes from "./VideoCoverModal.module.css";
 
 const FRACTIONS = [0.25, 0.4, 0.55, 0.7];
 
@@ -53,7 +54,7 @@ export function VideoCoverModal({ photo, opened, onClose }: Props) {
           preload="metadata"
           muted
           playsInline
-          style={{ width: "100%", background: "black" }}
+          className={classes.video}
           onLoadedMetadata={() => {
             if (video.current) video.current.currentTime = seconds;
           }}

@@ -6,3 +6,10 @@
   object-fit: contain;
   border-radius: 8px;
 }
+
+.speed {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 3;
+}
