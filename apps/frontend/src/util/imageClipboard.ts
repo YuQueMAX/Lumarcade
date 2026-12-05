@@ -22,7 +22,7 @@ import { fetchMedia } from "../api_client/media/mediaUrl";
 /**
  * Whether this page can put images on the clipboard at all.
  *
- * `navigator.clipboard` exists only in secure contexts, so a LibrePhotos
+ * `navigator.clipboard` exists only in secure contexts, so a Lumarcade
  * instance served over plain HTTP on a LAN has no image clipboard, and the UI
  * should hide the action rather than fail on every click.
  */

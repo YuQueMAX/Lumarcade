@@ -1,6 +1,6 @@
 """Tags, search embeddings and query embeddings: OpenCLIP ViT-B/32.
 
-LibrePhotos runs one image-text model, so one sidecar serves all of it: the
+Lumarcade runs one image-text model, so one sidecar serves all of it: the
 image tower tags a photo and gives its semantic-search embedding in the same
 run (``/generate-tags`` with ``with_embedding``), re-embeds photos in batches
 (``/clip-embeddings``, optionally with their tags) and the text tower turns a

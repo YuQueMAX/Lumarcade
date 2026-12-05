@@ -1,4 +1,4 @@
-"""An incremental scan does not read a photo again for LibrePhotos' own write (#2296).
+"""An incremental scan does not read a photo again for Lumarcade's own write (#2296).
 
 The scan records the modification times of each media file it reads and of
 its sidecars (``api.photos.indexed_mtimes``); a write-back that landed updates
@@ -116,7 +116,7 @@ class OwnWriteScanTest(RealExifToolTestCase):
 
         self.assertEqual(indexed_mtimes.observe(path), self.record_of(path))
 
-    # ---- LibrePhotos' own writes ---------------------------------------------
+    # ---- Lumarcade's own writes ---------------------------------------------
 
     def test_a_rating_write_is_not_a_change(self):
         for mode in MODES:
@@ -130,7 +130,7 @@ class OwnWriteScanTest(RealExifToolTestCase):
                 self.assertWritesLanded()
                 # A media-file write moves the original's modification time,
                 # so a backup tool sees the change (no -P); only the scan
-                # knows it was LibrePhotos'.
+                # knows it was Lumarcade's.
                 self.assertEqual(
                     mode == MEDIA_FILE, before != os.stat(path).st_mtime_ns
                 )
@@ -184,7 +184,7 @@ class OwnWriteScanTest(RealExifToolTestCase):
                 self.assertIn(path, self.selected(path))
 
     def test_a_sidecar_shared_by_two_files_of_the_photo_is_not_a_change(self):
-        # IMG.xmp, the name LibrePhotos wrote up to 1.3.0, describes IMG.jpg
+        # IMG.xmp, the name Lumarcade wrote up to 1.3.0, describes IMG.jpg
         # and IMG.png alike, so the write changes what both of them recorded.
         user = create_test_user(save_metadata_to_disk=SIDECAR)
         jpeg = self.make_image(".jpg", "pair")

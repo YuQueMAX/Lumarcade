@@ -151,7 +151,7 @@ def _move_legacy_key(path: str, legacy_path: str, legacy_key: str) -> str:
     if stored != legacy_key:
         # Some other process stored a different key in the meantime. Every
         # process checks the old file before generating one, so this needs
-        # something outside LibrePhotos writing the file; keep the old copy.
+        # something outside Lumarcade writing the file; keep the old copy.
         _warn_both_present(path, legacy_path)
         return stored
     if not _remove_legacy_key(path, legacy_path):
@@ -166,7 +166,7 @@ def _move_legacy_key(path: str, legacy_path: str, legacy_key: str) -> str:
 
 def _warn_both_present(path: str, legacy_path: str) -> None:
     defer_warning(
-        f"Both {path} and {legacy_path} exist; LibrePhotos uses {path}. The old "
+        f"Both {path} and {legacy_path} exist; Lumarcade uses {path}. The old "
         "file in the log folder holds a different, unused key and is left "
         "untouched: delete it, since anyone who gets a copy of the log folder "
         "could use it."

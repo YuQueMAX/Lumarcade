@@ -18,7 +18,7 @@ class TrayLanguageTest(SimpleTestCase):
         os.environ["LIBREPHOTOS_TRAY_LANGUAGE"] = "zh"
         try:
             self.assertEqual(tray_language(), "zh")
-            self.assertEqual(menu_text("Quit LibrePhotos"), "退出 LibrePhotos")
+            self.assertEqual(menu_text("Quit Lumarcade"), "退出 Lumarcade")
             self.assertEqual(menu_text("Back up database"), "备份数据库")
             self.assertEqual(menu_text("Database backed up"), "数据库已备份")
             self.assertEqual(menu_text("Backup failed"), "备份失败")
@@ -38,7 +38,7 @@ class TrayLanguageTest(SimpleTestCase):
 
         os.environ["LIBREPHOTOS_TRAY_LANGUAGE"] = "en"
         try:
-            self.assertEqual(menu_text("Quit LibrePhotos"), "Quit LibrePhotos")
+            self.assertEqual(menu_text("Quit Lumarcade"), "Quit Lumarcade")
             self.assertEqual(status_text("Starting..."), "Starting...")
             # A status it has no translation for is passed through, never dropped.
             self.assertEqual(status_text("Something new"), "Something new")

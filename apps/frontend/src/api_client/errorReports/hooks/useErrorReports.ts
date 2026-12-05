@@ -56,7 +56,7 @@ export const useDeleteAllErrorReportsMutation = () => {
 };
 
 /** The file name Download saves a report under (errorreports.email_body names it too). */
-const errorReportFileName = (reportId: number) => `librephotos-error-report-${reportId}.json`;
+const errorReportFileName = (reportId: number) => `lumarcade-error-report-${reportId}.json`;
 
 /** Download: save one report's event, exactly as it would be sent, as a JSON file. */
 export async function saveErrorReportFile(reportId: number): Promise<void> {

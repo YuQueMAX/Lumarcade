@@ -55,7 +55,7 @@ def make_certificate(directory: Path, days: int) -> tuple[Path, Path]:
     key_path = directory / "self-signed.key"
 
     key = ec.generate_private_key(ec.SECP256R1())
-    subject = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "LibrePhotos")])
+    subject = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "Lumarcade")])
     entries: list[x509.GeneralName] = []
     for name in _addresses():
         try:

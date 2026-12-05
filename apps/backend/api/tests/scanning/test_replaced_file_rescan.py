@@ -310,7 +310,7 @@ def _run_now(func, *args):
 
 
 class MetadataWriteIsNotAReplacementTest(ReplacedFileTestCase):
-    """With save_metadata_to_disk=MEDIA_FILE, LibrePhotos rewrites the original
+    """With save_metadata_to_disk=MEDIA_FILE, Lumarcade rewrites the original
     on every rating or face-tag change. The bytes change but the picture does
     not, so the next scan must re-key the File and nothing else."""
 

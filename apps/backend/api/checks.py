@@ -39,7 +39,7 @@ def check_default_db_password(
     return [
         checks.Warning(
             "DB_PASS is not set, so the database password falls back to the "
-            "built-in default shared by every LibrePhotos install.",
+            "built-in default shared by every Lumarcade install.",
             hint=(
                 "Set DB_PASS (dbPass in librephotos.env) to the password of your "
                 "PostgreSQL user. The fallback is kept only so existing installs "
@@ -105,7 +105,7 @@ def check_squashed_migration_history(
             continue
         errors.append(
             checks.Error(
-                f"The database '{alias}' was created by a LibrePhotos release "
+                f"The database '{alias}' was created by a Lumarcade release "
                 f"older than {FIRST_RELEASE_WITH_ALL_SQUASHED_MIGRATIONS}: its "
                 f"newest applied migration is api.{max(done)}, and "
                 f"{len(replaced - done)} of the migrations this release "
@@ -210,7 +210,7 @@ def _newer_database_error(alias: str, unknown: list[tuple[str, str]]) -> CheckMe
             f"the newest {newest}"
         )
     return checks.Error(
-        f"The database '{alias}' was last used by a newer LibrePhotos release "
+        f"The database '{alias}' was last used by a newer Lumarcade release "
         f"({what}). Running this older release on it could damage it.",
         hint=(
             "Start the newer release again, or restore the backup made before "

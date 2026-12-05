@@ -415,7 +415,7 @@ class FinishUpdateTest(SimpleTestCase):
             patch("ctypes.windll.user32.MessageBoxW") as box,
         ):
             standalone._tell("x")
-        box.assert_called_once_with(None, "x", "LibrePhotos", 0x10)
+        box.assert_called_once_with(None, "x", "Lumarcade", 0x10)
 
 
 class StandaloneHookTest(SimpleTestCase):

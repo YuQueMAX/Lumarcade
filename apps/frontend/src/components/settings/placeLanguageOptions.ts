@@ -32,7 +32,7 @@ export function placeLanguageName(t: TFunction, code: string): string {
 
 /**
  * The place-name language options (#2745): the provider's default first (what happens today), then
- * the admin's interface language, then every language LibrePhotos has, each with its code. A code
+ * the admin's interface language, then every language Lumarcade has, each with its code. A code
  * no language has (a list such as "de,en", a stored value, one being typed) is offered under Other codes.
  */
 export function placeLanguageOptions(

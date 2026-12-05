@@ -38,18 +38,18 @@ def tr(english: str, chinese: str) -> str:
 
 # The menu items and statuses the tray shows, both spellings.
 MENU = {
-    "Open LibrePhotos": "打开 LibrePhotos",
+    "Open Lumarcade": "打开 Lumarcade",
     "Check for updates": "检查更新",
     "Open data folder": "打开数据文件夹",
     "Open logs": "打开日志",
-    "Quit LibrePhotos": "退出 LibrePhotos",
+    "Quit Lumarcade": "退出 Lumarcade",
     # 1.6.0.20 LAN sharing
     "LAN address: ": "局域网地址：",
     "Copy LAN address": "复制局域网地址",
     "Open on this phone/device": "在本机/其他设备打开",
     "Firewall help": "防火墙帮助",
-    "Start LibrePhotos when Windows starts": "开机自启 LibrePhotos",
-    "Stop starting LibrePhotos when Windows starts": "取消开机自启 LibrePhotos",
+    "Start Lumarcade when Windows starts": "开机自启 Lumarcade",
+    "Stop starting Lumarcade when Windows starts": "取消开机自启 Lumarcade",
     # 1.6.0.29: the one-click database backup
     "Back up database": "备份数据库",
     "Database backed up": "数据库已备份",
@@ -63,7 +63,7 @@ _STATUS_PREFIXES = (
     ("Starting...", "正在启动…"),
     ("Setting up the database", "正在初始化数据库"),
     ("Updating the database", "正在更新数据库"),
-    ("Waiting for LibrePhotos to finish starting...", "等待 LibrePhotos 启动完成…"),
+    ("Waiting for Lumarcade to finish starting...", "等待 Lumarcade 启动完成…"),
     ("Running at ", "运行中："),
 )
 

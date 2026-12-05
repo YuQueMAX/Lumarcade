@@ -1,4 +1,4 @@
-"""The daily check for a newer LibrePhotos release (#2311).
+"""The daily check for a newer Lumarcade release (#2311).
 
 Once a day (a django-q schedule, ``start_cleaning_service``) the backend asks
 GitHub for the repository's releases: one plain, unauthenticated GET, with no

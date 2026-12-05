@@ -17,7 +17,7 @@ the labels are the same, numbers included:
   subtree stability is summed in single precision, as the original's
   ``cdef float`` does.
 
-Not ported, because LibrePhotos never asks for them: other metrics and
+Not ported, because Lumarcade never asks for them: other metrics and
 algorithms, ``alpha``, ``leaf`` selection, ``allow_single_cluster``,
 ``max_cluster_size``, membership probabilities, outlier scores and
 prediction data. Like the original, it refuses fewer than two (finite) rows.
@@ -502,7 +502,7 @@ def hdbscan_labels(
 
 
 class HDBSCAN:
-    """``hdbscan.HDBSCAN`` with the parameters LibrePhotos sets."""
+    """``hdbscan.HDBSCAN`` with the parameters Lumarcade sets."""
 
     def __init__(
         self,

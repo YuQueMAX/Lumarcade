@@ -48,7 +48,7 @@ describe("originalZoomPlan", () => {
     expect(plan({}, { original_mime_type: "image/bmp" })).toEqual({ kind: "preview", reason: "other" });
   });
 
-  it("stays on the preview of a photo turned in LibrePhotos, which the file does not show", () => {
+  it("stays on the preview of a photo turned in Lumarcade, which the file does not show", () => {
     expect(plan({}, { local_orientation: 6 })).toEqual({ kind: "preview", reason: "rotated" });
     expect(plan({ rotatedHere: true })).toEqual({ kind: "preview", reason: "rotated" });
   });

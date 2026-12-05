@@ -58,7 +58,7 @@ class WriteOption(Enum):
     """An ExifTool option a write may ask for; nothing else reaches its command line.
 
     The writer's ExifTool keeps a module loaded by an earlier command
-    (``MWG``) for the commands after it. That changes no write LibrePhotos
+    (``MWG``) for the commands after it. That changes no write Lumarcade
     makes: they name the group of every tag, except ``Rating``, which lands
     in the same groups either way.
     """

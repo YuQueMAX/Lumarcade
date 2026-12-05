@@ -141,7 +141,7 @@ class ErrorReportDownloadView(APIView):
             content_type="application/json",
         )
         response["Content-Disposition"] = (
-            f'attachment; filename="librephotos-error-report-{report.id}.json"'
+            f'attachment; filename="lumarcade-error-report-{report.id}.json"'
         )
         return response
 

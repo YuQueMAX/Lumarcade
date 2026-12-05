@@ -30,7 +30,7 @@ class MetadataFileMissingError(MetadataReadError):
 def get_sidecar_files_in_priority_order(media_file: str) -> list[str]:
     """Every name an XMP sidecar of *media_file* may have, best first.
 
-    ``IMG.xmp`` (LibrePhotos' old name, Lightroom's) before ``IMG.jpg.xmp``
+    ``IMG.xmp`` (Lumarcade's old name, Lightroom's) before ``IMG.jpg.xmp``
     (digiKam, darktable, Immich), each in lower and upper case. Most of them
     do not exist; ``existing_sidecars`` returns the ones that do.
     """

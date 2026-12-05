@@ -105,7 +105,7 @@ class RecordedGroupTest(SimpleTestCase):
 
     @patch(OBSERVE, return_value=RECORD)
     def test_a_recorded_sidecar_the_scan_never_attached_is_skipped(self, _observe):
-        # LibrePhotos wrote the sidecar after the last scan: no File row has
+        # Lumarcade wrote the sidecar after the last scan: no File row has
         # its path, the record of its media file names it.
         self.assertFalse(self.needs_processing(["/p/a.jpg", "/p/a.jpg.xmp"]))
 

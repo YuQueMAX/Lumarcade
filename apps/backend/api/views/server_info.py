@@ -50,7 +50,7 @@ class ApiHelpView(APIView):
             base = ""
 
         data: dict[str, Any] = {
-            "about": "LibrePhotos API Help",
+            "about": "Lumarcade API Help",
             "authentication": {
                 "default_authentication_classes": [
                     "rest_framework_simplejwt.authentication.JWTAuthentication",

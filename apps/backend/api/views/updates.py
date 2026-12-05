@@ -4,7 +4,7 @@ and the Windows app's built-in updater (#2788): ``api.updates.install``.
 Admins only: the version a server runs tells anyone scanning for unpatched
 instances what to try, and only an admin can update. The status is the stored
 result of the daily check; nothing here asks GitHub. Installing downloads
-the newest release from GitHub's release page of LibrePhotos/librephotos.
+the newest release from GitHub's release page of Lumarcade/librephotos.
 """
 
 from drf_spectacular.utils import extend_schema
@@ -34,14 +34,14 @@ from api.updates.install import Installer, InstallError, installer, running_job
 INSTALL_ERRORS = {
     "update_in_progress": "Another release is being downloaded.",
     "update_not_ready": "The update has not been downloaded yet.",
-    "restart_failed": "LibrePhotos could not start the new release.",
+    "restart_failed": "Lumarcade could not start the new release.",
     "data_in_program_folder": "The data folder is inside the program folder,"
     " which an update replaces.",
     "library_in_program_folder": "A photo folder is inside the program folder,"
     " which an update replaces.",
-    "read_only": "LibrePhotos cannot write next to its program folder.",
-    "already_installed": "LibrePhotos already runs from the installed version.",
-    "not_a_release": "Only a release of LibrePhotos can move to the installed version.",
+    "read_only": "Lumarcade cannot write next to its program folder.",
+    "already_installed": "Lumarcade already runs from the installed version.",
+    "not_a_release": "Only a release of Lumarcade can move to the installed version.",
 }
 
 
@@ -53,7 +53,7 @@ def _updater() -> Installer:
     current = installer()
     if current is None:
         raise Conflict(
-            "This LibrePhotos cannot update itself; follow the update steps in"
+            "This Lumarcade cannot update itself; follow the update steps in"
             " the documentation.",
             code="not_supported",
         )
@@ -115,7 +115,7 @@ class InstallUpdateView(APIView):
         current = update_status()
         if not current["update_available"] or current["latest"] != version:
             raise Conflict(
-                "That release is not the newest one for this LibrePhotos.",
+                "That release is not the newest one for this Lumarcade.",
                 code="not_the_newest_release",
             )
         try:
@@ -127,7 +127,7 @@ class InstallUpdateView(APIView):
 
 class RestartToUpdateView(APIView):
     """**Restart to update** in the Windows app, once the update is ready:
-    LibrePhotos quits, and the new release replaces the program folder and
+    Lumarcade quits, and the new release replaces the program folder and
     starts (the old one stays as ``librephotos-old``). 409 ``job_running``
     while a job runs, unless ``force``."""
 

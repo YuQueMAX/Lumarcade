@@ -36,7 +36,7 @@ describe("writeDestination", () => {
     expect(writeDestination("date", "MEDIA_FILE")).toBe("file");
   });
 
-  it("keeps everything in LibrePhotos while Off", () => {
+  it("keeps everything in Lumarcade while Off", () => {
     expect(writeDestination("date", "OFF")).toBe("none");
   });
 

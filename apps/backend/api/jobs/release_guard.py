@@ -38,7 +38,7 @@ class ReleaseGuard:
         if unknown and not self._newer:
             app_label, name = max(unknown, key=lambda key: key[1])
             logger.warning(
-                "A newer LibrePhotos release migrated the database (%s.%s), so "
+                "A newer Lumarcade release migrated the database (%s.%s), so "
                 "these workers take no more tasks and leave them to that release",
                 app_label,
                 name,

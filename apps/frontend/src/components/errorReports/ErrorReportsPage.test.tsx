@@ -107,11 +107,11 @@ describe("ErrorReportsPage", () => {
     const url = new URL(href);
     expect(url.protocol).toBe("mailto:");
     expect(url.pathname).toBe(REPORT_EMAIL);
-    expect(url.searchParams.get("subject")).toBe(`LibrePhotos error report: ${REPORT.title}`);
+    expect(url.searchParams.get("subject")).toBe(`Lumarcade error report: ${REPORT.title}`);
     const body = defined(url.searchParams.get("body"));
     expect(body).toContain("Release: 2026w44");
     expect(body).toContain("Times: 3");
-    expect(body).toContain("librephotos-error-report-7.json");
+    expect(body).toContain("lumarcade-error-report-7.json");
     expect(container.textContent).toContain(i18n.t("errorreports.email_hint"));
   });
 

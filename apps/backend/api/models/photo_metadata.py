@@ -430,7 +430,7 @@ class PhotoMetadata(models.Model):
         SIDECAR = "sidecar", "XMP Sidecar"
         # User manually edited
         USER_EDIT = "user_edit", "User Edit"
-        # Computed by LibrePhotos (AI, geocoding, etc.)
+        # Computed by Lumarcade (AI, geocoding, etc.)
         COMPUTED = "computed", "Computed"
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
@@ -594,7 +594,7 @@ class PhotoMetadata(models.Model):
         """Update ``photo`` and its PhotoMetadata from the values read from its
         file (``api.metadata.photo_reader.read_file_values``).
 
-        A value the user can edit in LibrePhotos is taken from the file only
+        A value the user can edit in Lumarcade is taken from the file only
         where the file changed since the last read, whether or not edits are
         written to files: a keyword the file did not give before becomes a
         tag (#2770), so a tag the user removed is not brought back by a
@@ -665,7 +665,7 @@ class PhotoMetadata(models.Model):
 
         ``file_rating`` is the rating the file had at the last read: while the
         file still says the same, the photo keeps the rating it has, which the
-        user may have set in LibrePhotos since. A row without one (a first
+        user may have set in Lumarcade since. A row without one (a first
         scan, or one from before #2771) takes the file's rating unless the
         user edited the rating after the latest restore from file. A file
         without a rating changes nothing.

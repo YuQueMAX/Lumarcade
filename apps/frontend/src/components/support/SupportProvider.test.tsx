@@ -150,7 +150,7 @@ afterEach(() => {
 });
 
 describe("the thank-you dialog", () => {
-  it("shows an admin what LibrePhotos did and what the cloud would cost", async () => {
+  it("shows an admin what Lumarcade did and what the cloud would cost", async () => {
     await render(admin());
     const open = defined(dialog(), "the dialog");
     expect(open.textContent).toContain("Your library is ready");

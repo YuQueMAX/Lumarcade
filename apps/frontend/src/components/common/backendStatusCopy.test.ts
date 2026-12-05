@@ -26,7 +26,7 @@ describe("supportDetails", () => {
     });
     expect(text).toBe(
       [
-        "LibrePhotos status: failed",
+        "Lumarcade status: failed",
         "Reason code: E001",
         "Version: 1.4.0",
         "Address: https://photos.example.com",

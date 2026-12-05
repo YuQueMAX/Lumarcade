@@ -64,10 +64,10 @@ Name: "en"; MessagesFile: "compiler:Default.isl"
 [CustomMessages]
 en.AutostartTask=Start Lumarcade when I sign in to Windows
 en.StartNow=Start Lumarcade now
-en.Running=Lumarcade is running. Quit it first: right-click its icon in the notification area (bottom right) and choose Quit LibrePhotos. Then run Setup again.
-en.UninstallRunning=Lumarcade is running. Quit it first: right-click its icon in the notification area (bottom right) and choose Quit LibrePhotos. Then uninstall it again.
+en.Running=Lumarcade is running. Quit it first: right-click its icon in the notification area (bottom right) and choose Quit Lumarcade. Then run Setup again.
+en.UninstallRunning=Lumarcade is running. Quit it first: right-click its icon in the notification area (bottom right) and choose Quit Lumarcade. Then uninstall it again.
 en.KeepFailed=Setup could not rename %1 to keep it as the previous release. Close the programs that use files in it and run Setup again.
-en.DeleteData=Also delete your Lumarcade library in %1?%n%nThat is the database (users, albums, people, settings), the thumbnails, the machine learning models and the logs. Your photos in your own folders are not touched.%n%nChoose No to keep it: installing LibrePhotos again picks it up where you left off.
+en.DeleteData=Also delete your Lumarcade library in %1?%n%nThat is the database (users, albums, people, settings), the thumbnails, the machine learning models and the logs. Your photos in your own folders are not touched.%n%nChoose No to keep it: installing Lumarcade again picks it up where you left off.
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
@@ -77,8 +77,8 @@ Name: "autostart"; Description: "{cm:AutostartTask}"; Flags: unchecked
 Source: "{#DistDir}\*"; DestDir: "{app}\librephotos"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{autoprograms}\Lumarcade"; Filename: "{#ProgramExe}"; Parameters: "{code:LaunchParameters}"; WorkingDir: "{app}"; Comment: "Start LibrePhotos"
-Name: "{autodesktop}\Lumarcade"; Filename: "{#ProgramExe}"; Parameters: "{code:LaunchParameters}"; WorkingDir: "{app}"; Comment: "Start LibrePhotos"; Tasks: desktopicon
+Name: "{autoprograms}\Lumarcade"; Filename: "{#ProgramExe}"; Parameters: "{code:LaunchParameters}"; WorkingDir: "{app}"; Comment: "Start Lumarcade"
+Name: "{autodesktop}\Lumarcade"; Filename: "{#ProgramExe}"; Parameters: "{code:LaunchParameters}"; WorkingDir: "{app}"; Comment: "Start Lumarcade"; Tasks: desktopicon
 
 [Registry]
 Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "Lumarcade"; ValueData: """{#ProgramExe}"" {code:AutostartParameters}"; Flags: uninsdeletevalue; Tasks: autostart
@@ -180,7 +180,7 @@ begin
       Pid := Process.ProcessId;
       if (Folder = '') or (Pos(Prefix, Path) = 1) then
       begin
-        Log('LibrePhotos runs: process ' + IntToStr(Pid) + ' ' + Path);
+        Log('Lumarcade runs: process ' + IntToStr(Pid) + ' ' + Path);
         Result := True;
       end;
     end;

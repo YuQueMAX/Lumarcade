@@ -145,7 +145,7 @@ def _time_zone_problem(value: object) -> str | None:
 def _exif_problems(rule: Rule) -> Problems:
     if rule.get("exif_tag") in DATE_TAG_NAMES:
         return {}
-    return {"exif_tag": "Pick one of the date tags LibrePhotos can read."}
+    return {"exif_tag": "Pick one of the date tags Lumarcade can read."}
 
 
 def _path_problems(rule: Rule) -> Problems:
@@ -231,7 +231,7 @@ def _condition_exif_problem(value: object) -> str | None:
         return "Must be <tag>//<text>."
     tag, text = value.split(_CONDITION_SEPARATOR, maxsplit=1)
     if tag not in CONDITION_TAGS:
-        return f"LibrePhotos cannot check the tag {tag!r} in a condition."
+        return f"Lumarcade cannot check the tag {tag!r} in a condition."
     return _text_problem(text)
 
 

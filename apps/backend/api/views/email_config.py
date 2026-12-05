@@ -84,8 +84,8 @@ class EmailTestView(APIView):
 
         try:
             send_mail(
-                "LibrePhotos test email",
-                "This is a test message from LibrePhotos. If you received it, your "
+                "Lumarcade test email",
+                "This is a test message from Lumarcade. If you received it, your "
                 "email configuration is working.",
                 config.effective_from_email,
                 [recipient],

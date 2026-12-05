@@ -20,7 +20,7 @@ from django.db import models
 
 
 class PhotoLicense(models.TextChoices):
-    """The licenses LibrePhotos knows, by an SPDX-like id."""
+    """The licenses Lumarcade knows, by an SPDX-like id."""
 
     ALL_RIGHTS_RESERVED = "all-rights-reserved", "All rights reserved"
     CC_BY = "cc-by-4.0", "CC BY 4.0"

@@ -4,7 +4,7 @@ Reported symptom: opening a video from the "Photos" tab plays the audio but
 shows nothing but a black/transparent overlay.  The browser cannot decode the
 original container/codec, so it renders no picture.
 
-The only mitigation LibrePhotos ships for this is the per-user setting
+The only mitigation Lumarcade ships for this is the per-user setting
 "Always transcode videos" (``User.transcode_videos``, exposed in the settings
 UI as ``settings.transcodevideo``).  When it is on, the backend is supposed to
 pipe the original through ffmpeg and hand the browser a plain H.264/MP4

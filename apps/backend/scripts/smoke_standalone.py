@@ -218,7 +218,7 @@ def wait_until[T](
         if result:
             return result
         if still_running is not None and not still_running():
-            raise SmokeError(f"LibrePhotos exited while waiting for {what}")
+            raise SmokeError(f"Lumarcade exited while waiting for {what}")
         if time.monotonic() >= deadline:
             raise SmokeError(f"timed out after {timeout:.0f} s waiting for {what}")
         time.sleep(POLL_SECONDS)

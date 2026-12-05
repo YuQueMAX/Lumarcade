@@ -1,4 +1,4 @@
-"""How a rescan merges the file with edits made in LibrePhotos, read with
+"""How a rescan merges the file with edits made in Lumarcade, read with
 real ExifTool through the exif service, as a scan reads them (the rules are
 in ``test_rescan_merge``).
 

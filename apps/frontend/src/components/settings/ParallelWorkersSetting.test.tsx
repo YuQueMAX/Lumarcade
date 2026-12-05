@@ -121,7 +121,7 @@ describe("ParallelWorkersSetting", () => {
     });
     const container = await render();
     const text = container.textContent ?? "";
-    expect(text).toContain("Even one worker needs about 2.1 GB, and 1.2 GB are free for LibrePhotos.");
+    expect(text).toContain("Even one worker needs about 2.1 GB, and 1.2 GB are free for Lumarcade.");
     expect(text).toContain("WORKER_CONCURRENCY sets 3 workers");
   });
 

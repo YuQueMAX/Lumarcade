@@ -102,8 +102,8 @@ describe("UpdateCheckSetting", () => {
   });
 
   it.each([
-    [{ status: "failed", error: "timeout" }, "failed (timeout). LibrePhotos tries again tomorrow."],
-    [{ status: "off", enabled: false }, "Off. LibrePhotos does not contact github.com."],
+    [{ status: "failed", error: "timeout" }, "failed (timeout). Lumarcade tries again tomorrow."],
+    [{ status: "off", enabled: false }, "Off. Lumarcade does not contact github.com."],
     [{ status: "development", current: "dev" }, "Development build (commit abc1234)"],
     [{ status: "local", current: "1.6.0.30" }, "Local build (1.6.0.30): official updates are off"],
     [{ status: "not_checked", checked_at: null }, "Not checked yet."],

@@ -136,7 +136,7 @@ describe("WhatsNewCard", () => {
   it("shows the after-update steps and highlights once, without the admin-only ones", async () => {
     await render(testUser());
     const shown = defined(card(), "the card");
-    expect(shown.getAttribute("aria-label")).toBe("What's new in LibrePhotos 1.4.0");
+    expect(shown.getAttribute("aria-label")).toBe("What's new in Lumarcade 1.4.0");
     expect(shown.textContent).toContain("After the update");
     const titles = [...shown.querySelectorAll("li p:first-child")].map(item => item.textContent);
     expect(titles).toEqual(["Title of rescan", "Title of edits", "Title of many"]);

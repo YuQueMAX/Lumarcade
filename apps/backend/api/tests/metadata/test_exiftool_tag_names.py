@@ -52,7 +52,7 @@ def make_jpeg(directory, name="test.jpg"):
 
 @unittest.skipUnless(EXIFTOOL, "exiftool binary not available")
 class ExifToolTagNameTest(SimpleTestCase):
-    """The date tags LibrePhotos reads and writes, against the real binary.
+    """The date tags Lumarcade reads and writes, against the real binary.
 
     Whether every tag a write path emits is one ExifTool knows *and* stores in
     the file it is aimed at is checked by ``WriteTargetGuardTest`` in
@@ -144,7 +144,7 @@ def _known_names(group):
 
 @unittest.skipUnless(EXIFTOOL, "exiftool binary not available")
 class ExifToolReadTagNameTest(SimpleTestCase):
-    """Every tag name LibrePhotos reads must be one ExifTool knows.
+    """Every tag name Lumarcade reads must be one ExifTool knows.
 
     Reading an unknown name is not an error: ExifTool just returns nothing.
     ``Tags.ISO`` was ``"EXIF:ISOSpeedRatings"`` and ``Tags.FOCAL_LENGTH_35MM``
@@ -183,7 +183,7 @@ class ExifToolReadTagNameTest(SimpleTestCase):
 
 @unittest.skipUnless(EXIFTOOL and FFMPEG, "exiftool or ffmpeg not available")
 class VideoTagReadTest(SimpleTestCase):
-    """Every tag LibrePhotos reads from videos returns a value from a video
+    """Every tag Lumarcade reads from videos returns a value from a video
     that has it (#2268).
 
     A name ExifTool knows can still read nothing: ``Tags.ROTATION`` was

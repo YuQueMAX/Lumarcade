@@ -190,7 +190,7 @@ class AnswerTest(SimpleTestCase):
                 self.assertEqual(result.content_type, "text/html; charset=utf-8")
                 self.assertEqual(result.headers["Retry-After"], "10")
                 self.assertIn("Content-Security-Policy", result.headers)
-                self.assertIn(b"LibrePhotos is updating", result.body)
+                self.assertIn(b"Lumarcade is updating", result.body)
 
 
 class VersionTest(SimpleTestCase):
@@ -209,19 +209,19 @@ class PageTest(SimpleTestCase):
 
     def test_each_phase_has_its_title_and_tab(self):
         cases = {
-            (UPDATING,): ("LibrePhotos is updating", "Updating · LibrePhotos"),
-            (STARTING,): ("LibrePhotos is starting", "Starting · LibrePhotos"),
+            (UPDATING,): ("Lumarcade is updating", "Updating · Lumarcade"),
+            (STARTING,): ("Lumarcade is starting", "Starting · Lumarcade"),
             (FAILED, "E001"): (
-                "This LibrePhotos is too old to update in one step",
-                "Update failed · LibrePhotos",
+                "This Lumarcade is too old to update in one step",
+                "Update failed · Lumarcade",
             ),
             (FAILED, "E002"): (
-                "This database belongs to a newer LibrePhotos",
-                "Update failed · LibrePhotos",
+                "This database belongs to a newer Lumarcade",
+                "Update failed · Lumarcade",
             ),
             (FAILED, "unknown"): (
                 "The update could not finish",
-                "Update failed · LibrePhotos",
+                "Update failed · Lumarcade",
             ),
         }
         for args, (title, tab) in cases.items():
@@ -336,14 +336,14 @@ class ServerTest(SimpleTestCase):
         status, headers, body = request(self.port, "GET", "/api/healthz/ready/?x=1")
         self.assertEqual(status, 503)
         self.assertEqual(headers["Retry-After"], "10")
-        self.assertEqual(headers["Server"], "LibrePhotos")
+        self.assertEqual(headers["Server"], "Lumarcade")
         self.assertEqual(json.loads(body), {"status": UPDATING, "version": "1.4.0"})
 
         self.holder.set(FAILED, "E002")
         _, _, body = request(self.port, "GET", "/api/albums/")
         self.assertEqual(json.loads(body)["reason_code"], "E002")
         _, headers, body = request(self.port, "GET", "/")
-        self.assertIn(b"This database belongs to a newer LibrePhotos", body)
+        self.assertIn(b"This database belongs to a newer Lumarcade", body)
         self.assertEqual(headers["Content-Length"], str(len(body)))
 
     def test_head_has_no_body(self):
@@ -460,7 +460,7 @@ class StandaloneStartupPageTest(SimpleTestCase):
         startup.set_phase(UPDATING)
         status, _, body = request(port, "GET", "/")
         self.assertEqual(status, 503)
-        self.assertIn(b"LibrePhotos is updating", body)
+        self.assertIn(b"Lumarcade is updating", body)
         startup.close_page()
         self.assertIsNone(startup.page)
         self.assertIsNone(bind_error("127.0.0.1", port))

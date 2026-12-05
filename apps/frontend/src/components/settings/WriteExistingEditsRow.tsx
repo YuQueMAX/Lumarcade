@@ -59,7 +59,7 @@ function RunningLine({ job }: Readonly<{ job: Job }>) {
 
 /**
  * "Write existing edits to files" under the write choice in Metadata Options (#2287): "Write edits to
- * files" only writes edits made after it was turned on, and this writes the ones LibrePhotos already
+ * files" only writes edits made after it was turned on, and this writes the ones Lumarcade already
  * holds, as a job. It follows the saved setting, so it waits while the choice has an unsaved change.
  */
 export function WriteExistingEditsRow({ saved, edited }: Props) {

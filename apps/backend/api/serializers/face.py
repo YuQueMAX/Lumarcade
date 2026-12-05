@@ -299,7 +299,7 @@ class SetFacePersonLabelResponse(serializers.Serializer[None]):
     write_error = serializers.CharField(
         allow_null=True,
         help_text=(
-            "Why the edit, saved in LibrePhotos, was not written to the file or "
+            "Why the edit, saved in Lumarcade, was not written to the file or "
             "its sidecar; null when it was written or writing is off (#2294)"
         ),
     )
@@ -321,7 +321,7 @@ class RestoreFacesResponse(serializers.Serializer[None]):
     write_error = serializers.CharField(
         allow_null=True,
         help_text=(
-            "Why the edit, saved in LibrePhotos, was not written to the file or "
+            "Why the edit, saved in Lumarcade, was not written to the file or "
             "its sidecar; null when it was written or writing is off (#2294)"
         ),
     )
@@ -372,7 +372,7 @@ class AddFaceResponse(serializers.Serializer[None]):
     write_error = serializers.CharField(
         allow_null=True,
         help_text=(
-            "Why the edit, saved in LibrePhotos, was not written to the file or "
+            "Why the edit, saved in Lumarcade, was not written to the file or "
             "its sidecar; null when it was written or writing is off (#2294)"
         ),
     )

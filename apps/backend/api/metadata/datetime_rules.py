@@ -672,7 +672,7 @@ def _check_gps_ok(lat: float | None, lon: float | None) -> bool:
 DEFAULT_RULES_PARAMS: list[dict[str, Any]] = [
     {
         "id": 16,
-        "name": f"Local time from {Tags.DATE_CREATED} tag (set by LibrePhotos or other photo managers)",
+        "name": f"Local time from {Tags.DATE_CREATED} tag (set by Lumarcade or other photo managers)",
         "rule_type": RuleTypes.EXIF,
         "exif_tag": Tags.DATE_CREATED,
     },

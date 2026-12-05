@@ -1,4 +1,4 @@
-/* LibrePhotos service worker (1.6.0.42).
+/* Lumarcade service worker (1.6.0.42).
  *
  * Two jobs, both deliberately small:
  *
@@ -7,7 +7,7 @@
  *    app itself: every request goes to the network, so a new build shows up on
  *    the next load instead of being pinned by a stale cache.
  *
- *  - Receive what the phone shares into it ("Share → LibrePhotos"). The share
+ *  - Receive what the phone shares into it ("Share → Lumarcade"). The share
  *    sheet can only POST, so the worker keeps the posted files in a cache and
  *    answers with a redirect to the upload page, which reads them back.
  */

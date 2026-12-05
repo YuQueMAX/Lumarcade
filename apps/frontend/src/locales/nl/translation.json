@@ -23,7 +23,7 @@
     "email": "E-mailadres",
     "emailplaceholder": "E-mailadres",
     "language": "Kies een taal",
-    "languagedescription": "Benoemt ook de dingen die LibrePhotos in je foto's vindt, waar een vertaling bestaat. Zoeken vindt dingen nog steeds op hun Engelse naam.",
+    "languagedescription": "Benoemt ook de dingen die Lumarcade in je foto's vindt, waar een vertaling bestaat. Zoeken vindt dingen nog steeds op hun Engelse naam.",
     "german": "Duits",
     "english": "Engels",
     "catalan": "Catalaans",
@@ -113,7 +113,7 @@
     "rescanphotosdescription": "Alle bestanden opnieuw scannen",
     "missingphotos": "Ontbrekende foto's",
     "missingphotosbutton": "Ontbrekende foto's verwijderen",
-    "missingphotosdescription": "Bij elke scan controleert LibrePhotos of de bestanden nog op dezelfde plek staan of zijn verplaatst. Ontbrekende bestanden worden als zodanig gemarkeerd.",
+    "missingphotosdescription": "Bij elke scan controleert Lumarcade of de bestanden nog op dezelfde plek staan of zijn verplaatst. Ontbrekende bestanden worden als zodanig gemarkeerd.",
     "eventsalbums": "Gebeurtenisalbums",
     "eventalbumsgenerate": "Gebeurtenisalbums genereren",
     "eventsalbumsdescription": "De backendserver groepeert eerst foto's op opnametijd. Als twee opeenvolgende foto's binnen twaalf uur na elkaar zijn gemaakt, worden ze als van dezelfde gebeurtenis beschouwd. Na het groeperen krijgt het album automatisch een titel.",
@@ -201,9 +201,9 @@
       "mediafile": "Opslaan in mediabestand"
     },
     "writeedits": {
-      "off": "Bewerkingen blijven in LibrePhotos. Je bestanden worden nooit gewijzigd.",
+      "off": "Bewerkingen blijven in Lumarcade. Je bestanden worden nooit gewijzigd.",
       "sidecar": "Schrijft {{fields}} naar een .xmp-bestand naast de foto. De foto zelf wordt niet gewijzigd.",
-      "mediafile": "Schrijft {{fields}} in het fotobestand zelf. Dit wijzigt je originelen, dus maak een back-up. Rotaties worden alleen in JPEG-, PNG-, TIFF- en WebP-bestanden geschreven; andere formaten, zoals HEIC, AVIF en RAW, behouden hun rotatie in LibrePhotos.",
+      "mediafile": "Schrijft {{fields}} in het fotobestand zelf. Dit wijzigt je originelen, dus maak een back-up. Rotaties worden alleen in JPEG-, PNG-, TIFF- en WebP-bestanden geschreven; andere formaten, zoals HEIC, AVIF en RAW, behouden hun rotatie in Lumarcade.",
       "fields": {
         "rating": "beoordelingen",
         "date": "datums",
@@ -216,11 +216,11 @@
     },
     "writeexisting": {
       "title": "Bestaande bewerkingen naar bestanden schrijven",
-      "sidecar_one": "Bewerkingen die je hebt gemaakt voordat je dit aanzette, staan alleen in LibrePhotos. Dit schrijft de {{fields}} van {{count}} foto naar het bijbehorende .xmp-bestand.",
-      "sidecar_other": "Bewerkingen die je hebt gemaakt voordat je dit aanzette, staan alleen in LibrePhotos. Dit schrijft de {{fields}} van {{count}} foto's naar hun .xmp-bestanden.",
-      "mediafile_one": "Bewerkingen die je hebt gemaakt voordat je dit aanzette, staan alleen in LibrePhotos. Dit schrijft de {{fields}} van {{count}} foto in het fotobestand zelf.",
-      "mediafile_other": "Bewerkingen die je hebt gemaakt voordat je dit aanzette, staan alleen in LibrePhotos. Dit schrijft de {{fields}} van {{count}} foto's in de fotobestanden zelf.",
-      "nothing": "Je foto's hebben geen bewerkingen om weg te schrijven: er zijn geen beoordelingen, datums, rotaties, bijschriften, tags, locaties of rechten ingesteld in LibrePhotos.",
+      "sidecar_one": "Bewerkingen die je hebt gemaakt voordat je dit aanzette, staan alleen in Lumarcade. Dit schrijft de {{fields}} van {{count}} foto naar het bijbehorende .xmp-bestand.",
+      "sidecar_other": "Bewerkingen die je hebt gemaakt voordat je dit aanzette, staan alleen in Lumarcade. Dit schrijft de {{fields}} van {{count}} foto's naar hun .xmp-bestanden.",
+      "mediafile_one": "Bewerkingen die je hebt gemaakt voordat je dit aanzette, staan alleen in Lumarcade. Dit schrijft de {{fields}} van {{count}} foto in het fotobestand zelf.",
+      "mediafile_other": "Bewerkingen die je hebt gemaakt voordat je dit aanzette, staan alleen in Lumarcade. Dit schrijft de {{fields}} van {{count}} foto's in de fotobestanden zelf.",
+      "nothing": "Je foto's hebben geen bewerkingen om weg te schrijven: er zijn geen beoordelingen, datums, rotaties, bijschriften, tags, locaties of rechten ingesteld in Lumarcade.",
       "off": "Zet eerst Opslaan in sidecar of Opslaan in mediabestand hierboven aan.",
       "unsaved": "Sla je wijzigingen eerst op; dit schrijft met de opgeslagen instelling.",
       "button": "Nu schrijven",
@@ -249,11 +249,11 @@
       "photos_other": "{{count}} foto's",
       "sidecartitle_one": "{{count}} sidecarbestand schrijven?",
       "sidecartitle_other": "{{count}} sidecarbestanden schrijven?",
-      "sidecarmessage": "LibrePhotos schrijft deze naar een .xmp-bestand naast elke foto, zoals IMG_2041.jpg.xmp. De foto's zelf worden niet gewijzigd.",
+      "sidecarmessage": "Lumarcade schrijft deze naar een .xmp-bestand naast elke foto, zoals IMG_2041.jpg.xmp. De foto's zelf worden niet gewijzigd.",
       "sidecarconfirm": "Naar bestanden schrijven",
       "mediafiletitle_one": "{{count}} origineel bestand wijzigen?",
       "mediafiletitle_other": "{{count}} originele bestanden wijzigen?",
-      "mediafilemessage": "LibrePhotos schrijft deze naar de fotobestanden zelf. Bewaar een back-up van je originelen.",
+      "mediafilemessage": "Lumarcade schrijft deze naar de fotobestanden zelf. Bewaar een back-up van je originelen.",
       "mediafileconfirm": "In originelen schrijven"
     },
     "favoriteupdate": "Bijwerken",
@@ -275,7 +275,7 @@
     "slideshowinterval": "Standaardduur diavoorstelling",
     "slideshowintervaldesc": "De standaardtijd die elke afbeelding wordt getoond voordat de diavoorstelling doorgaat",
     "showwhatsnew": "Wat is er nieuw tonen na updates",
-    "showwhatsnewdesc": "Nadat LibrePhotos is bijgewerkt, toont een kleine kaart eenmaal de hoogtepunten van de nieuwe versie. Accountmenu > Wat is er nieuw toont ze op elk moment.",
+    "showwhatsnewdesc": "Nadat Lumarcade is bijgewerkt, toont een kleine kaart eenmaal de hoogtepunten van de nieuwe versie. Accountmenu > Wat is er nieuw toont ze op elk moment.",
     "duplicatesensitivity": "Gevoeligheid van duplicaatdetectie",
     "duplicatesensitivityhelp": "Bepaalt hoe sterk twee foto's op elkaar moeten lijken om als duplicaten te gelden. Strikt matcht alleen bijna identieke foto's; ruim matcht meer foto's, maar kan valse meldingen geven.",
     "sensitivity": {
@@ -345,9 +345,9 @@
     "cluster_selection_epsilon_help": "Voegt clusters samen waarvan de gezichten zo dicht bij elkaar liggen. Hogere waarden voegen meer clusters van één persoon samen; Erg groot kan ook op elkaar lijkende personen samenvoegen, zoals broers en zussen.",
     "save_face_tags_to_disk": "Gezichtstags naar afbeeldingsbestanden schrijven",
     "save_face_tags_to_disk_help": "Wanneer je een gezicht een naam geeft, worden de naam en het gezichtsgebied geschreven als XMP-regiotags en wordt de naam aan de trefwoorden toegevoegd, in de sidecar of het fotobestand, zoals gekozen onder \"Bewerkingen naar bestanden schrijven\". Lightroom, digiKam en XnView kunnen ze lezen.",
-    "save_face_tags_to_disk_needs_sync": "Vereist \"Opslaan in sidecar\" of \"Opslaan in mediabestand\" onder \"Bewerkingen naar bestanden schrijven\". Zolang dat op Uit staat, schrijft LibrePhotos niet naar je bestanden.",
+    "save_face_tags_to_disk_needs_sync": "Vereist \"Opslaan in sidecar\" of \"Opslaan in mediabestand\" onder \"Bewerkingen naar bestanden schrijven\". Zolang dat op Uit staat, schrijft Lumarcade niet naar je bestanden.",
     "captioncontext": "Context voor bijschriften",
-    "captioncontextenable": "Vertel het bijschriftmodel wat LibrePhotos over een foto weet",
+    "captioncontextenable": "Vertel het bijschriftmodel wat Lumarcade over een foto weet",
     "addperson": "Namen van herkende personen gebruiken in bijschriften",
     "addlocation": "Vermeld waar de foto is genomen in bijschriften",
     "all_rules_in_use": "Alle regels zijn al in gebruik",
@@ -402,7 +402,7 @@
   },
   "checkfilecontents": {
     "title": "Bestandsinhoud controleren",
-    "intro": "Elk bestand wordt opnieuw gelezen en vergeleken met wat LibrePhotos heeft. Bestanden waarvan de inhoud is gewijzigd, worden opnieuw geïmporteerd; bewerkingen, albums en beoordelingen blijven behouden.",
+    "intro": "Elk bestand wordt opnieuw gelezen en vergeleken met wat Lumarcade heeft. Bestanden waarvan de inhoud is gewijzigd, worden opnieuw geïmporteerd; bewerkingen, albums en beoordelingen blijven behouden.",
     "users": "Gebruikers",
     "allusers": "Alle gebruikers",
     "folder": "Alleen deze map",
@@ -440,7 +440,7 @@
     "namedfacesremoved_one": "{{count}} benoemd gezicht verwijderd",
     "namedfacesremoved_other": "{{count}} benoemde gezichten verwijderd",
     "nothingchanged": "Alle bestanden komen overeen",
-    "nothingchangeddescription": "Alle bestanden hebben de inhoud die LibrePhotos kent. Er is niets opnieuw geïmporteerd."
+    "nothingchangeddescription": "Alle bestanden hebben de inhoud die Lumarcade kent. Er is niets opnieuw geïmporteerd."
   },
   "modalalbum": {
     "title": "Toevoegen aan album",
@@ -497,7 +497,7 @@
     "publicsharingdesc": "Iedereen met de link kan het album bekijken.",
     "showsettings": "Instellingen tonen",
     "hidesettings": "Instellingen verbergen",
-    "sharewithusers": "Delen met LibrePhotos-gebruikers",
+    "sharewithusers": "Delen met Lumarcade-gebruikers",
     "sharewithusersdesc": "Nodig specifieke gebruikers op deze server uit om het album te bekijken.",
     "done": "Klaar"
   },
@@ -569,7 +569,7 @@
     "menu": "Delen…",
     "title": "{{name}} delen",
     "intro": "De personen die je kiest, zien de foto's waarop je {{name}} hebt gelabeld, nu en later, met hun datums. Foto's die je na het delen labelt, wachten op je beoordeling. Gezichten die alleen door gezichtsherkenning zijn voorgesteld, worden nooit gedeeld.",
-    "shareWith": "Delen met LibrePhotos-gebruikers",
+    "shareWith": "Delen met Lumarcade-gebruikers",
     "accessFor": "{{name}} deze foto's laten zien",
     "whatTheySee": "Wat ze zien",
     "location": "Waar de foto's zijn genomen",
@@ -676,7 +676,7 @@
     "mediafile": "Opslaan in mediabestand"
   },
   "sidemenu": {
-    "name": "LibrePhotos",
+    "name": "Lumarcade",
     "withtimestamp": "Met tijdstempel",
     "withouttimestamp": "Zonder tijdstempel",
     "withoutlocation": "Zonder locatie",
@@ -993,7 +993,7 @@
     "allexcluded_other": "Alle {{total, number}} geselecteerd ({{count, number}} uitgesloten)"
   },
   "defaultheader": {
-    "welcome": "Welkom bij LibrePhotos",
+    "welcome": "Welkom bij Lumarcade",
     "setup": "Voeg een map toe om te scannen om je fotobibliotheek te ordenen.",
     "gettingstarted": "Bibliotheek instellen",
     "loading": "Laden…",
@@ -1177,9 +1177,9 @@
       "noMentionResults": "Geen resultaten",
       "tagsSaveFailed": "De tags konden niet worden opgeslagen. Probeer het opnieuw.",
       "writeback": {
-        "sidecar": "Opgeslagen in LibrePhotos en naar het sidecar-bestand geschreven.",
-        "file": "Opgeslagen in LibrePhotos en naar het fotobestand geschreven.",
-        "none": "Alleen opgeslagen in LibrePhotos.",
+        "sidecar": "Opgeslagen in Lumarcade en naar het sidecar-bestand geschreven.",
+        "file": "Opgeslagen in Lumarcade en naar het fotobestand geschreven.",
+        "none": "Alleen opgeslagen in Lumarcade.",
         "settings": "Instellingen"
       },
       "save": "Opslaan",
@@ -1347,7 +1347,7 @@
       "remedylabels": "De modusbits op dit pad laten de webserver het bestand al lezen, dus rechten zijn niet het probleem. Kijk in plaats daarvan naar SELinux- of AppArmor-labels (een bind mount heeft mogelijk :z of :Z nodig), een containerruntime die gebruikers-id's herschrijft, of een opnieuw gebouwde proxy-image waarvan de webserver niet draait onder de bovenstaande id's.",
       "copy": "Dit rapport kopiëren",
       "copied": "Gekopieerd",
-      "copyheading": "LibrePhotos - deze video kon niet worden afgespeeld",
+      "copyheading": "Lumarcade - deze video kon niet worden afgespeeld",
       "formatnoconversion": "Het bestand is intact aangekomen, dus dit is een formaat dat je browser niet kan decoderen, en het kan hier niet voor afspelen worden omgezet. Probeer het in een andere browser te openen."
     },
     "category": {
@@ -1624,7 +1624,7 @@
     "deletedNext": "Wordt bij de volgende dagelijkse opschoning definitief verwijderd"
   },
   "login": {
-    "name": "LibrePhotos",
+    "name": "Lumarcade",
     "login": "Inloggen",
     "signin": "Inloggen",
     "username": "Gebruikersnaam",
@@ -1650,21 +1650,21 @@
     "rememberme": "Ingelogd blijven",
     "remembermehint_one": "Blijf op deze browser {{count}} dag ingelogd. Zet dit uit op een gedeelde computer.",
     "remembermehint_other": "Blijf op deze browser {{count}} dagen ingelogd. Zet dit uit op een gedeelde computer.",
-    "setuptitle": "LibrePhotos instellen",
+    "setuptitle": "Lumarcade instellen",
     "setupstepaccount": "Account",
     "setupstepsettings": "Instellingen",
     "setupsteplibrary": "Bibliotheek",
     "createadmin": "Beheerdersaccount aanmaken",
     "setupadmin": "Maak het beheerdersaccount voor deze server aan.",
-    "setupdatadirectory": "Kies de map die LibrePhotos scant op je foto's.",
+    "setupdatadirectory": "Kies de map die Lumarcade scant op je foto's.",
     "sso": {
       "divider": "of",
       "button": "Inloggen met SSO",
-      "errorsignupdisabled": "Dat account is niet bekend bij LibrePhotos. Vraag een beheerder het aan te maken of registreren via SSO toe te staan.",
+      "errorsignupdisabled": "Dat account is niet bekend bij Lumarcade. Vraag een beheerder het aan te maken of registreren via SSO toe te staan.",
       "erroremailnotverified": "Je identiteitsprovider heeft dat e-mailadres niet geverifieerd, dus het kan niet worden gebruikt om in te loggen.",
       "errornotauthenticated": "Het inloggen is niet voltooid. Probeer het opnieuw.",
       "errorpublicurlnotconfigured": "Single sign-on is niet volledig ingesteld: de beheerder moet de publieke URL van deze server instellen (FRONTEND_BASE_URL).",
-      "erroremailambiguous": "Meer dan één LibrePhotos-account gebruikt dit e-mailadres. Vraag een beheerder dit op te lossen.",
+      "erroremailambiguous": "Meer dan één Lumarcade-account gebruikt dit e-mailadres. Vraag een beheerder dit op te lossen.",
       "errorprovidercancelled": "Inloggen is geannuleerd bij je identiteitsprovider.",
       "errorprovider": "Je identiteitsprovider kon het inloggen niet voltooien. Bekijk de serverlogs voor details.",
       "errorunknown": "Single sign-on is mislukt. Probeer het opnieuw of gebruik je wachtwoord.",
@@ -2190,7 +2190,7 @@
     "feature_locked": "Vergrendeld",
     "feature_locked_description": "Uitgeschakeld door de serverconfiguratie: <code>{{variable}}=false</code>. Wijzig dit in je compose- of .env-bestand en herstart om het te gebruiken.",
     "updatecheck": "Controleren op nieuwe releases",
-    "updatecheck_description": "Eén keer per dag vraagt LibrePhotos aan github.com welke release de nieuwste is, en meldt dat aan beheerders als er een nieuwere is. Er wordt niets over deze server verstuurd: geen foto's, geen gebruikersgegevens, geen instantie-ID.",
+    "updatecheck_description": "Eén keer per dag vraagt Lumarcade aan github.com welke release de nieuwste is, en meldt dat aan beheerders als er een nieuwere is. Er wordt niets over deze server verstuurd: geen foto's, geen gebruikersgegevens, geen instantie-ID.",
     "whatsnew": "Gebruikers tonen wat er nieuw is na een update",
     "whatsnew_description": "Na een update ziet elke gebruiker één keer een kaartje met de hoogtepunten van de nieuwe versie. Gebruikers kunnen dit ook zelf uitzetten in hun instellingen.",
     "supportprompts": "Beheerders vragen LibrePhotos te steunen",
@@ -2198,10 +2198,10 @@
     "rewind": "Jaaroverzicht rond kerst tonen",
     "rewind_description": "Tussen 20 december en 6 januari ziet elke gebruiker één keer zijn jaar in foto's. Het accountmenu opent het in die periode hoe dan ook.",
     "updatecheck_locked": "Uitgeschakeld door de serverconfiguratie: <code>UPDATE_CHECK=false</code>. Wijzig dit in je compose- of .env-bestand en herstart om het te gebruiken.",
-    "updatecheck_off": "Uit. LibrePhotos neemt geen contact op met github.com.",
+    "updatecheck_off": "Uit. Lumarcade neemt geen contact op met github.com.",
     "updatecheck_development": "Ontwikkelversie (commit {{hash}}): er is geen release om mee te vergelijken, dus er wordt niets gecontroleerd.",
     "updatecheck_not_checked": "Nog niet gecontroleerd. De eerste controle loopt op de achtergrond.",
-    "updatecheck_failed": "De laatste controle, {{when}}, is mislukt ({{error}}). LibrePhotos probeert het morgen opnieuw.",
+    "updatecheck_failed": "De laatste controle, {{when}}, is mislukt ({{error}}). Lumarcade probeert het morgen opnieuw.",
     "updatecheck_up_to_date": "Up-to-date: {{current}} is de nieuwste release. Gecontroleerd {{when}}.",
     "updatecheck_available": "{{latest}} is beschikbaar. Gecontroleerd {{when}}.",
     "updatecheck_skipped": "{{latest}} is beschikbaar, maar je hebt die overgeslagen. Gecontroleerd {{when}}.",
@@ -2215,8 +2215,8 @@
     "sso_label_description": "De tekst op de knop op de inlogpagina.",
     "sso_label_too_long": "Maximaal {{max}} tekens.",
     "sso_allow_signup": "Registratie via single sign-on toestaan",
-    "sso_allow_signup_description": "Wanneer iemand voor het eerst met SSO inlogt en geen account overeenkomt met zijn e-mailadres, maakt LibrePhotos er een aan. Uit: alleen bestaande accounts kunnen inloggen.",
-    "sso_signup_needs_email": "Registratie via SSO blijft gesloten totdat e-mail is ingesteld, omdat LibrePhotos het e-mailadres van de provider anders niet kan vertrouwen.",
+    "sso_allow_signup_description": "Wanneer iemand voor het eerst met SSO inlogt en geen account overeenkomt met zijn e-mailadres, maakt Lumarcade er een aan. Uit: alleen bestaande accounts kunnen inloggen.",
+    "sso_signup_needs_email": "Registratie via SSO blijft gesloten totdat e-mail is ingesteld, omdat Lumarcade het e-mailadres van de provider anders niet kan vertrouwen.",
     "sso_set_up_email": "E-mail instellen",
     "sso_providers": "Providers: {{names}}. Voeg ze toe of wijzig ze in de <admin>Django-beheerder</admin> · <guide>Gids voor single sign-on</guide>",
     "sso_provider_not_attached": "{{name}} (niet gekoppeld aan deze site)",
@@ -2855,7 +2855,7 @@
     "daterulesappliedtitle": "Datumregels toegepast",
     "daterulesfailed": "De datumregels konden niet worden toegepast. De takenlijst bevat de details.",
     "daterulesfailedtitle": "Datumregels niet toegepast",
-    "writemetadatastarted": "Je wijzigingen worden naar je bestanden geschreven. Volg dit in de takenlijst; je kunt LibrePhotos intussen gewoon blijven gebruiken.",
+    "writemetadatastarted": "Je wijzigingen worden naar je bestanden geschreven. Volg dit in de takenlijst; je kunt Lumarcade intussen gewoon blijven gebruiken.",
     "writemetadatastartedtitle": "Metadata naar bestanden schrijven",
     "writemetadatawritten_one": "{{count}} foto geschreven.",
     "writemetadatawritten_other": "{{count}} foto's geschreven.",
@@ -2906,9 +2906,9 @@
     "requestfailedtitle": "Wijziging kon niet worden opgeslagen",
     "requestfailed": "De server heeft niet geantwoord of de wijziging geweigerd. Probeer het zo meteen opnieuw.",
     "notwrittentofiletitle": "Niet naar het bestand geschreven",
-    "notwrittentofile": "Opgeslagen in LibrePhotos, maar niet naar het bestand geschreven: {{reason}}",
+    "notwrittentofile": "Opgeslagen in Lumarcade, maar niet naar het bestand geschreven: {{reason}}",
     "parseerrortitle": "Antwoord van de server kon niet worden gelezen",
-    "parseerror": "Een deel van deze pagina ontbreekt mogelijk. Als LibrePhotos onlangs is bijgewerkt, laad je de pagina opnieuw.",
+    "parseerror": "Een deel van deze pagina ontbreekt mogelijk. Als Lumarcade onlangs is bijgewerkt, laad je de pagina opnieuw.",
     "datechangedtitle": "Datum en tijd gewijzigd",
     "datechanged_one": "{{count}} foto heeft de nieuwe datum gekregen.",
     "datechanged_other": "{{count}} foto's hebben de nieuwe datum gekregen.",
@@ -3678,37 +3678,37 @@
   },
   "backendStatus": {
     "updating": {
-      "title": "LibrePhotos wordt bijgewerkt",
+      "title": "Lumarcade wordt bijgewerkt",
       "text": "Je foto's zijn veilig. Bij grote bibliotheken kan dit enkele minuten duren. Deze pagina laadt zichzelf opnieuw.",
-      "tab": "Bijwerken · LibrePhotos"
+      "tab": "Bijwerken · Lumarcade"
     },
     "starting": {
-      "title": "LibrePhotos wordt gestart",
-      "text": "LibrePhotos start zijn services. Dit duurt meestal een paar seconden; deze pagina laadt zichzelf opnieuw.",
-      "tab": "Starten · LibrePhotos"
+      "title": "Lumarcade wordt gestart",
+      "text": "Lumarcade start zijn services. Dit duurt meestal een paar seconden; deze pagina laadt zichzelf opnieuw.",
+      "tab": "Starten · Lumarcade"
     },
     "unreachable": {
-      "title": "LibrePhotos reageert niet",
+      "title": "Lumarcade reageert niet",
       "text": "De server wordt mogelijk opnieuw gestart. Je foto's zijn veilig. Deze pagina probeert het elke paar seconden opnieuw en laadt zichzelf opnieuw.",
-      "tab": "Geen reactie · LibrePhotos",
+      "tab": "Geen reactie · Lumarcade",
       "long": "Nog steeds geen reactie. Als je deze server beheert, controleer dan of de backendcontainer of de Windows-app draait."
     },
-    "slow": "Nog bezig? Grote bibliotheken kunnen langer duren. Als er een uur lang niets verandert, vraag dan aan de persoon die LibrePhotos heeft ingesteld om het logboek te bekijken.",
+    "slow": "Nog bezig? Grote bibliotheken kunnen langer duren. Als er een uur lang niets verandert, vraag dan aan de persoon die Lumarcade heeft ingesteld om het logboek te bekijken.",
     "failed": {
-      "tab": "Bijwerken mislukt · LibrePhotos",
+      "tab": "Bijwerken mislukt · Lumarcade",
       "E001": {
-        "title": "Deze LibrePhotos is te oud om in één stap bij te werken",
+        "title": "Deze Lumarcade is te oud om in één stap bij te werken",
         "text": "Je foto's en instellingen zijn niet veranderd. Installeer eerst versie 1.1.0, start die één keer en werk daarna opnieuw bij.",
         "details": "De database is ouder dan LibrePhotos 2026w10, de oudste release waarvandaan deze versie kan bijwerken (redencode E001)."
       },
       "E002": {
-        "title": "Deze database hoort bij een nieuwere LibrePhotos",
+        "title": "Deze database hoort bij een nieuwere Lumarcade",
         "text": "Je foto's en instellingen zijn niet veranderd. De database is al bijgewerkt door een nieuwere release. Installeer die release of een nieuwere opnieuw.",
-        "details": "Een nieuwere LibrePhotos-release heeft deze database al bijgewerkt, en deze oudere release kan er niet mee draaien (redencode E002)."
+        "details": "Een nieuwere Lumarcade-release heeft deze database al bijgewerkt, en deze oudere release kan er niet mee draaien (redencode E002)."
       },
       "unknown": {
         "title": "De update kon niet worden voltooid",
-        "text": "LibrePhotos is niet gestart. Je foto's zijn niet veranderd. De reden staat in de logmap: command_migrate.log (Docker) of console.log (Windows-app).",
+        "text": "Lumarcade is niet gestart. Je foto's zijn niet veranderd. De reden staat in de logmap: command_migrate.log (Docker) of console.log (Windows-app).",
         "details": "De database-update is gestopt met een fout. Het logboek hierboven vertelt welke stap is mislukt en waarom."
       }
     },
@@ -3724,13 +3724,13 @@
     "copied": "Gekopieerd",
     "detailsTitle": "Voor de persoon die deze server beheert",
     "back": {
-      "title": "LibrePhotos is terug",
+      "title": "Lumarcade is terug",
       "message": "De server reageert weer."
     }
   },
   "updates": {
     "header": "Update beschikbaar",
-    "title": "LibrePhotos {{version}} is beschikbaar",
+    "title": "Lumarcade {{version}} is beschikbaar",
     "versions": "{{current}} → {{latest}}",
     "published": "Je hebt {{current}}. {{latest}} is gepubliceerd op {{date}}.",
     "current": "Je hebt {{current}}.",
@@ -3740,46 +3740,46 @@
     "skip": "Deze release overslaan",
     "remindlater": "Over 7 dagen herinneren",
     "skipped": "{{version}} overgeslagen. Je hoort van de volgende release.",
-    "privacy": "LibrePhotos vraagt github.com één keer per dag welke release de nieuwste is. Er wordt niets over deze server verstuurd.",
+    "privacy": "Lumarcade vraagt github.com één keer per dag welke release de nieuwste is. Er wordt niets over deze server verstuurd.",
     "sidebar": "Update beschikbaar: {{version}}",
     "versionlabel": "Versie {{version}}, update beschikbaar",
     "install": {
       "download": "Update downloaden",
       "retry": "Opnieuw proberen",
-      "downloadhint": "LibrePhotos downloadt {{version}} van GitHub en controleert het bestand met de SHA-256-checksums van de release. Intussen blijft het draaien; jij kiest wanneer het opnieuw start.",
+      "downloadhint": "Lumarcade downloadt {{version}} van GitHub en controleert het bestand met de SHA-256-checksums van de release. Intussen blijft het draaien; jij kiest wanneer het opnieuw start.",
       "downloading": "{{version}} downloaden: {{received}} van {{total}}",
       "downloadingunsized": "{{version}} downloaden: {{received}}",
       "verifying": "Download controleren…",
       "extracting": "{{version}} uitpakken…",
-      "ready": "{{version}} is gedownload en gecontroleerd. Opnieuw starten duurt een minuut of twee; deze pagina laadt opnieuw zodra LibrePhotos weer draait. De release die je nu hebt, blijft in de map librephotos-old staan.",
+      "ready": "{{version}} is gedownload en gecontroleerd. Opnieuw starten duurt een minuut of twee; deze pagina laadt opnieuw zodra Lumarcade weer draait. De release die je nu hebt, blijft in de map librephotos-old staan.",
       "restart": "Opnieuw starten om bij te werken",
       "restartanyway": "Toch opnieuw starten",
-      "restarting": "LibrePhotos start opnieuw om bij te werken naar {{version}}. Deze pagina laadt opnieuw zodra het weer draait.",
+      "restarting": "Lumarcade start opnieuw om bij te werken naar {{version}}. Deze pagina laadt opnieuw zodra het weer draait.",
       "failed": "De update kon niet worden geïnstalleerd: {{reason}}",
       "failure": {
         "checksum_mismatch": "de download was beschadigd en is verwijderd. Probeer het opnieuw.",
         "no_checksums": "deze release heeft geen checksums om de download mee te controleren. Werk in plaats daarvan handmatig bij.",
-        "bad_signature": "de download is niet ondertekend door LibrePhotos.",
-        "disk_full": "er is niet genoeg vrije schijfruimte naast de programmamap. LibrePhotos heeft 3 GB nodig.",
-        "disk_error": "LibrePhotos kon niet schrijven naast de programmamap.",
+        "bad_signature": "de download is niet ondertekend door Lumarcade.",
+        "disk_full": "er is niet genoeg vrije schijfruimte naast de programmamap. Lumarcade heeft 3 GB nodig.",
+        "disk_error": "Lumarcade kon niet schrijven naast de programmamap.",
         "folder_in_the_way": "er staat al een map met de naam van de nieuwe release naast de programmamap. Verplaats die en probeer het opnieuw.",
         "network": "GitHub kon niet worden bereikt, of de verbinding is verbroken. Probeer het opnieuw; de download gaat verder waar hij was gebleven.",
-        "restart_failed": "LibrePhotos kon de nieuwe release niet starten. Probeer het opnieuw, of werk handmatig bij.",
+        "restart_failed": "Lumarcade kon de nieuwe release niet starten. Probeer het opnieuw, of werk handmatig bij.",
         "bad_zip": "het gedownloade zipbestand kon niet worden uitgepakt. Probeer het opnieuw, of werk handmatig bij.",
         "unknown": "er ging iets mis ({{code}}). Probeer het opnieuw, of werk handmatig bij."
       },
       "unsupported": {
-        "read_only": "LibrePhotos kan zichzelf hier niet bijwerken: het kan niet schrijven naast de programmamap (bijvoorbeeld in Program Files). Volg in plaats daarvan de updatestappen.",
-        "data_in_program_folder": "LibrePhotos kan zichzelf hier niet bijwerken: de datamap staat in de programmamap, en die wordt bij een update vervangen. Volg in plaats daarvan de updatestappen.",
-        "library_in_program_folder": "LibrePhotos kan zichzelf hier niet bijwerken: een fotomap (de fotomap, een scanmap, of een upload- of bibliotheekmap) staat in de programmamap, en die wordt bij een update vervangen. Verplaats de foto's eruit, of volg in plaats daarvan de updatestappen."
+        "read_only": "Lumarcade kan zichzelf hier niet bijwerken: het kan niet schrijven naast de programmamap (bijvoorbeeld in Program Files). Volg in plaats daarvan de updatestappen.",
+        "data_in_program_folder": "Lumarcade kan zichzelf hier niet bijwerken: de datamap staat in de programmamap, en die wordt bij een update vervangen. Volg in plaats daarvan de updatestappen.",
+        "library_in_program_folder": "Lumarcade kan zichzelf hier niet bijwerken: een fotomap (de fotomap, een scanmap, of een upload- of bibliotheekmap) staat in de programmamap, en die wordt bij een update vervangen. Verplaats de foto's eruit, of volg in plaats daarvan de updatestappen."
       }
     }
   },
   "processingstatus": {
     "title": "Verwerkingsstatus",
     "stagesdone": "{{done}} van {{total}} fasen klaar",
-    "intro_one": "Wat LibrePhotos nog moet doen voor je foto. Nieuwe foto's worden na elke scan verwerkt; gebruik Nu uitvoeren om in te halen.",
-    "intro_other": "Wat LibrePhotos nog moet doen voor je {{formatted}} foto's. Nieuwe foto's worden na elke scan verwerkt; gebruik Nu uitvoeren om in te halen.",
+    "intro_one": "Wat Lumarcade nog moet doen voor je foto. Nieuwe foto's worden na elke scan verwerkt; gebruik Nu uitvoeren om in te halen.",
+    "intro_other": "Wat Lumarcade nog moet doen voor je {{formatted}} foto's. Nieuwe foto's worden na elke scan verwerkt; gebruik Nu uitvoeren om in te halen.",
     "alldone_one": "Je foto is verwerkt",
     "alldone_other": "Alle {{formatted}} foto's zijn verwerkt",
     "alldonedescription": "Elke fase die aanstaat, is bijgewerkt.",
@@ -4055,7 +4055,7 @@
     "source_filesystem": "Bestandstijd",
     "tag_label": "Tag",
     "tag_placeholder": "Kies een datumtag",
-    "tag_description": "De tags waaruit LibrePhotos een datum kan lezen.",
+    "tag_description": "De tags waaruit Lumarcade een datum kan lezen.",
     "tag_utc": "{{tag}} (meestal UTC)",
     "tag_required": "Kies de tag die gelezen moet worden.",
     "pattern_label": "Waar de datum staat",
@@ -4078,7 +4078,7 @@
     "zone_local": "Zoals opgeslagen",
     "zone_local_description": "De tijd is de lokale tijd waar de foto is gemaakt.",
     "zone_utc": "Opgeslagen in UTC",
-    "zone_utc_description": "De tijd staat in UTC. LibrePhotos zet hem om naar lokale tijd.",
+    "zone_utc_description": "De tijd staat in UTC. Lumarcade zet hem om naar lokale tijd.",
     "zone_convert_to": "Omzetten naar",
     "zone_gps": "De tijdzone op de locatie van de foto",
     "zone_default": "Je standaardtijdzone",
@@ -4154,7 +4154,7 @@
   },
   "whatsnew": {
     "menu": "Wat is er nieuw",
-    "cardtitle": "Wat is er nieuw in LibrePhotos {{version}}",
+    "cardtitle": "Wat is er nieuw in Lumarcade {{version}}",
     "releasecount_one": "{{count}} update sinds je laatste bezoek",
     "releasecount_other": "{{count}} updates sinds je laatste bezoek",
     "close": "Wat is er nieuw sluiten",
@@ -4165,7 +4165,7 @@
     "openupgradetasks": "Openen",
     "afterupdate": "Na de update",
     "highlights": "Wat is er nieuw",
-    "dialogtitle": "Wat is er nieuw in LibrePhotos",
+    "dialogtitle": "Wat is er nieuw in Lumarcade",
     "release": "Release",
     "openinapp": "Openen",
     "learnmore": "Meer informatie",
@@ -4182,12 +4182,12 @@
     "peryear": "{{price}} / jaar",
     "thankyou": {
       "title": "Je bibliotheek is klaar",
-      "done": "LibrePhotos is klaar met het scannen van je foto's, het vinden van gezichten en plaatsen, en het schrijven van bijschriften.",
+      "done": "Lumarcade is klaar met het scannen van je foto's, het vinden van gezichten en plaatsen, en het schrijven van bijschriften.",
       "photos": "foto's en video's",
       "people": "herkende personen",
       "places": "plaatsen op de kaart",
       "elsewhere": "Je {{size}} elders opslaan zou ongeveer kosten",
-      "ours": "LibrePhotos, op je eigen server",
+      "ours": "Lumarcade, op je eigen server",
       "ask": "LibrePhotos is gratis en open source, gemaakt door een handvol vrijwilligers in hun vrije tijd. Als het je geld bespaart, overweeg dan iets terug te geven.",
       "footer": "Of <translate>help met vertalen</translate>. Dit zie je maar één keer."
     }
@@ -4435,7 +4435,7 @@
   },
   "errorreports": {
     "setting": "Foutrapportage",
-    "setting_description": "Wanneer er iets misgaat, slaat LibrePhotos een geanonimiseerd foutrapport op op deze server. Kies of nieuwe rapporten worden verstuurd, en waarheen. Zolang dit uit staat, wordt niets verstuurd tenzij je zelf een rapport verstuurt.",
+    "setting_description": "Wanneer er iets misgaat, slaat Lumarcade een geanonimiseerd foutrapport op op deze server. Kies of nieuwe rapporten worden verstuurd, en waarheen. Zolang dit uit staat, wordt niets verstuurd tenzij je zelf een rapport verstuurt.",
     "off": "Uit: rapporten op deze server bewaren",
     "own_server": "Mijn eigen server",
     "own_server_unavailable": "Stel SENTRY_DSN in op je GlitchTip- of Sentry-project in de serveromgeving en start opnieuw om dit te gebruiken.",
@@ -4443,7 +4443,7 @@
     "maintainers_unavailable": "Delen met de onderhouders staat uit op deze server (ERROR_REPORTING_MAINTAINERS_DSN is leeg).",
     "what_is_sent": "Wat een rapport bevat",
     "sent_error": "Het type en bericht van de fout, en de stacktrace: bestanden, functies, regelnummers en de regels code eromheen.",
-    "sent_versions": "De LibrePhotos-release, de Python- of browserversie en, bij fouten in de webapp, de User-Agent van de browser.",
+    "sent_versions": "De Lumarcade-release, de Python- of browserversie en, bij fouten in de webapp, de User-Agent van de browser.",
     "sent_request": "Bij een serverfout de HTTP-methode en het URL-patroon (zoals /api/photos/{pk}/), nooit het adres zelf.",
     "never_sent": "Nooit verstuurd: je foto's, paden en bestandsnamen onder je bibliotheek, de namen van personen, albums en tags, gebruikersnamen, e-mail- en IP-adressen, hostnamen, URL's, verzoekinhoud, cookies en inlogtokens. Die worden verwijderd voordat een rapport wordt opgeslagen.",
     "server_sees_ip": "De server die een rapport ontvangt, ziet het IP-adres van je server, zoals bij elke verbinding.",
@@ -4473,8 +4473,8 @@
     "download": "Downloaden",
     "email": "E-mail",
     "email_hint": "E-mail opent je mailapp met een korte samenvatting. Mail-links kunnen geen bestanden bijvoegen: voeg het bestand toe dat Downloaden opslaat.",
-    "email_subject": "LibrePhotos-foutrapport: {{title}}",
-    "email_body": "Hallo LibrePhotos-onderhouders,\n\ndeze fout deed zich voor op mijn LibrePhotos-server.\n\nFout: {{title}}\nRelease: {{release}}\nWaar: {{source}}\nEerst gezien: {{firstSeen}}\nAantal keer: {{occurrences}}\n\nVoeg het gedownloade rapportbestand (librephotos-error-report-{{id}}.json) bij deze e-mail. De knop Downloaden naast E-mail slaat het op.\n",
+    "email_subject": "Lumarcade-foutrapport: {{title}}",
+    "email_body": "Hallo LibrePhotos-onderhouders,\n\ndeze fout deed zich voor op mijn LibrePhotos-server.\n\nFout: {{title}}\nRelease: {{release}}\nWaar: {{source}}\nEerst gezien: {{firstSeen}}\nAantal keer: {{occurrences}}\n\nVoeg het gedownloade rapportbestand (lumarcade-error-report-{{id}}.json) bij deze e-mail. De knop Downloaden naast E-mail slaat het op.\n",
     "delete": "Verwijderen",
     "delete_all": "Alles verwijderen",
     "delete_all_title": "Alle foutrapporten verwijderen?",
@@ -4484,11 +4484,11 @@
     "send_all_toast": "{{sent}} verzonden, {{failed}} niet verzonden",
     "intro_purpose": "Foutrapporten helpen de LibrePhotos-onderhouders om bugs te vinden en op te lossen.",
     "intro_consent": "Er wordt niets verstuurd tenzij je dat kiest. Tot die tijd worden fouten alleen op deze server bewaard.",
-    "intro_contents": "Een rapport bevat de fout, waar in de code die gebeurde, en de LibrePhotos-, Python- en browserversies. Namen, paden, bestandsnamen, adressen en je foto's worden verwijderd voordat het wordt opgeslagen.",
+    "intro_contents": "Een rapport bevat de fout, waar in de code die gebeurde, en de Lumarcade-, Python- en browserversies. Namen, paden, bestandsnamen, adressen en je foto's worden verwijderd voordat het wordt opgeslagen.",
     "intro_later": "Je kunt dit altijd wijzigen onder Beheer > Foutrapportage.",
     "setup_step": "Fouten",
     "setup_description": "Kies of foutrapporten worden gedeeld",
-    "prompt_title": "Helpen bugs in LibrePhotos op te lossen?",
+    "prompt_title": "Helpen bugs in Lumarcade op te lossen?",
     "prompt_not_now": "Niet nu",
     "prompt_review_one": "Bekijk het {{count}} opgeslagen rapport",
     "prompt_review_other": "Bekijk de {{count}} opgeslagen rapporten"

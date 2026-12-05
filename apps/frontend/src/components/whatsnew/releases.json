@@ -6,7 +6,7 @@
         "1.7.0"
       ],
       "date": "2026-11-29T12:00:00.000Z",
-      "title": "1.7.0: A photo editor with RAW, search that finds what you mean, and LibrePhotos on your desktop",
+      "title": "1.7.0: A photo editor with RAW, search that finds what you mean, and Lumarcade on your desktop",
       "summary": "Edit your photos, RAW files too, search that puts the best match first, LibrePhotos Viewer in the Microsoft Store, and a server that needs far less memory. Everyone should update.",
       "url": "https://docs.librephotos.com/blog/1-7-0",
       "highlights": [
@@ -29,7 +29,7 @@
         {
           "id": "desktop-apps",
           "audience": "all",
-          "title": "LibrePhotos on your PC and Mac",
+          "title": "Lumarcade on your PC and Mac",
           "body": "LibrePhotos Viewer, a fast picture viewer that can back up to your server, is in the Microsoft Store. The server now comes as a Windows installer and as a Mac app.",
           "learn_more": "https://docs.librephotos.com/docs/user-guide/desktop"
         },
@@ -62,7 +62,7 @@
           "id": "placeholders-for-older-photos",
           "audience": "admin",
           "title": "Placeholders for older photos",
-          "body": "LibrePhotos makes blurred placeholders for the photos you already had and deletes the old small thumbnails, by itself. Follow it on the Finish the upgrade card.",
+          "body": "Lumarcade makes blurred placeholders for the photos you already had and deletes the old small thumbnails, by itself. Follow it on the Finish the upgrade card.",
           "open_in_app": "/admin",
           "learn_more": "https://docs.librephotos.com/docs/installation/upgrading#finish-the-upgrade"
         },
@@ -70,7 +70,7 @@
           "id": "check-parallel-workers",
           "audience": "admin",
           "title": "Check Parallel workers",
-          "body": "LibrePhotos now picks the number of workers from the machine, often fewer than before. They start for work and stop 30 s after it. Admin area > Site settings > Parallel workers.",
+          "body": "Lumarcade now picks the number of workers from the machine, often fewer than before. They start for work and stop 30 s after it. Admin area > Site settings > Parallel workers.",
           "open_in_app": "/admin",
           "learn_more": "https://docs.librephotos.com/docs/installation/environment-variables#limiting-cpu-and-memory-usage"
         },
@@ -78,7 +78,7 @@
           "id": "move-to-installed-version",
           "audience": "admin",
           "title": "Windows app: move to the installed version",
-          "body": "Optional: Move to the installed version in the Admin area gives LibrePhotos a Start menu entry and an Uninstall entry. Your library stays where it is.",
+          "body": "Optional: Move to the installed version in the Admin area gives Lumarcade a Start menu entry and an Uninstall entry. Your library stays where it is.",
           "open_in_app": "/admin",
           "learn_more": "https://docs.librephotos.com/docs/installation/windows-standalone#moving-to-the-installed-version"
         }
@@ -129,7 +129,7 @@
           "id": "error-reports",
           "audience": "admin",
           "title": "Error reports stay on your server",
-          "body": "When something breaks, LibrePhotos keeps a cleaned-up report on your server. Nothing is sent until you choose to share it with the maintainers or your own server.",
+          "body": "When something breaks, Lumarcade keeps a cleaned-up report on your server. Nothing is sent until you choose to share it with the maintainers or your own server.",
           "open_in_app": "/admin",
           "learn_more": "https://docs.librephotos.com/docs/user-guide/error-reporting#the-choices"
         }
@@ -147,7 +147,7 @@
           "id": "choose-error-reporting",
           "audience": "admin",
           "title": "Choose where error reports go",
-          "body": "LibrePhotos asks once. Off keeps every report on this server. You can change it any time under Account menu > Admin area > Error reporting.",
+          "body": "Lumarcade asks once. Off keeps every report on this server. You can change it any time under Account menu > Admin area > Error reporting.",
           "open_in_app": "/admin",
           "learn_more": "https://docs.librephotos.com/docs/user-guide/error-reporting#the-choices"
         }

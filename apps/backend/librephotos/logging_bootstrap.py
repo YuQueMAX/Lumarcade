@@ -1,4 +1,4 @@
-"""Single source of truth for how LibrePhotos configures logging.
+"""Single source of truth for how Lumarcade configures logging.
 
 Where the log goes, what a line looks like and how it rotates is decided here
 and nowhere else, so the Django settings, the management commands and the
@@ -234,7 +234,7 @@ def _note_legacy_log_left(logs_root: str, legacy: str, current: str) -> None:
         return
     defer(
         logging.INFO,
-        f"LibrePhotos now logs to {current}. The old log file {legacy} is no "
+        f"Lumarcade now logs to {current}. The old log file {legacy} is no "
         "longer written to and was left as it is; delete it once you no longer "
         "need it.",
     )
@@ -274,7 +274,7 @@ def rename_legacy_log_file(logs_root: str) -> bool:
     except OSError as error:
         defer_warning(
             f"could not rename the log file {legacy} to {current}: {error}. "
-            f"LibrePhotos logs to {current} from now on; the old file is left "
+            f"Lumarcade logs to {current} from now on; the old file is left "
             "as it is."
         )
         return False
@@ -311,7 +311,7 @@ def build_logging_config(
     filename: str | None = None,
     logger_levels: dict[str, str] | None = None,
 ) -> dict[str, Any]:
-    """Build the dictConfig every LibrePhotos process is configured from.
+    """Build the dictConfig every Lumarcade process is configured from.
 
     The rotating file handler hangs off the *root* logger, so third-party
     libraries end up in the same file as our own records instead of vanishing.

@@ -88,8 +88,8 @@ FATE_SAMPLES = {
     "dnxhd/dnxhd100_cid1260.mov": "e0f38194b223b85264c2bfb95ab72cb839229803bce11a59f37166e63b5c3a9a",
 }
 
-SUBTITLES_NOT_DECODED = "a subtitle codec; LibrePhotos never decodes subtitles"
-NETWORK = "a network stream; LibrePhotos reads local files only"
+SUBTITLES_NOT_DECODED = "a subtitle codec; Lumarcade never decodes subtitles"
+NETWORK = "a network stream; Lumarcade reads local files only"
 EXPECTED_LOST_CODECS = {
     "arib_caption": SUBTITLES_NOT_DECODED,
     "dvb_teletext": SUBTITLES_NOT_DECODED,
@@ -897,7 +897,7 @@ def markdown(report: dict, rows: list[tuple[str, dict[str, dict[str, str]]]]) ->
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Compare two ffmpeg builds on a clip corpus through LibrePhotos' own ffmpeg pipelines."
+        description="Compare two ffmpeg builds on a clip corpus through Lumarcade's own ffmpeg pipelines."
     )
     commands = parser.add_subparsers(dest="command", required=True)
     corpus_parser = commands.add_parser("corpus")

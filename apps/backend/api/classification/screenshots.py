@@ -30,7 +30,7 @@ if TYPE_CHECKING:
     from api.models.photo import Photo
     from api.models.photo_metadata import PhotoMetadata
 
-# Screenshot filename prefixes across the locales LibrePhotos users commonly
+# Screenshot filename prefixes across the locales Lumarcade users commonly
 # hit. Compared case-insensitively, with ``_``/``-`` normalised to spaces so
 # "Screenshot_2020", "Screen-Shot" and "Screen Shot 2020" all match.
 _SCREENSHOT_PREFIXES = (

@@ -96,7 +96,7 @@ class EmailConfigModelTest(TestCase):
         c.from_email = ""
         self.assertFalse(c.is_configured)
         c.host = "smtp.example.org"
-        c.from_email = "LibrePhotos <no-reply@example.org>"
+        c.from_email = "Lumarcade <no-reply@example.org>"
         self.assertTrue(c.is_configured)
 
     def test_preset_supplies_host_and_username(self):

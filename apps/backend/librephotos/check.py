@@ -166,7 +166,7 @@ def _report_backups(data: Path) -> int:
 def run(data_dir: str, root: str | None = None) -> int:
     """Print the report and return the process exit code."""
     data = Path(data_dir)
-    print("LibrePhotos install check")
+    print("Lumarcade install check")
     print("=" * 40)
 
     version = _read_version(Path(root) if root else Path(sys.executable).parent)
@@ -177,14 +177,14 @@ def run(data_dir: str, root: str | None = None) -> int:
     print(f"Data dir    : {data}")
 
     if not data.is_dir():
-        print("Data dir    : MISSING - LibrePhotos has not been started yet.")
+        print("Data dir    : MISSING - Lumarcade has not been started yet.")
         print("Start it once; re-run `librephotos.exe check` afterwards.")
         return 2
 
     db_path = data / DB_RELATIVE
     counts = _count_rows(db_path)
     if counts is None:
-        print("Database    : not found (has LibrePhotos been started once?)")
+        print("Database    : not found (has Lumarcade been started once?)")
         status = 0
     else:
         for label, value in counts.items():

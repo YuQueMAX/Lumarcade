@@ -25,7 +25,7 @@ export function reportWriteMetadata(job: Pick<Job, "cancelled" | "failed" | "res
 }
 
 /**
- * Write the edits already in LibrePhotos to the files (#2287): starts the job, follows it and says
+ * Write the edits already in Lumarcade to the files (#2287): starts the job, follows it and says
  * how it went. `job` is the running job once it is found (for its progress); `running` is true
  * from the click until the job ended, also on a page opened again while it runs.
  */

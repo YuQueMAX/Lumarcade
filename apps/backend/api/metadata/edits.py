@@ -662,7 +662,7 @@ def tags_changed(
 ) -> None:
     """The tags ``names`` of these photos were added, removed or renamed.
 
-    A tag of LibrePhotos is a keyword of the file (#2230), so each photo's
+    A tag of Lumarcade is a keyword of the file (#2230), so each photo's
     file or sidecar gets ``names`` added or removed as the photo has them
     when the write runs (#2289): one job for the whole edit, nothing when the
     owner does not write edits to files. Tags have no edit history yet, so
@@ -992,7 +992,7 @@ def _as_keywords(value: object) -> list[str] | None:
 def revert_all(photo: Photo, user: User) -> PhotoMetadata:
     """Restore every user-editable field from the file ("restore from file").
 
-    Re-reads the file (and its sidecar, which is where LibrePhotos writes in
+    Re-reads the file (and its sidecar, which is where Lumarcade writes in
     sidecar mode) and sets each field to what it says, or to empty where it
     says nothing: no user value is left behind. Recorded as one ``_all`` edit.
     Nothing is written back to the file: the values came from it.

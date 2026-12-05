@@ -27,7 +27,7 @@ from api.metadata.takeout import (
 )
 
 # A Takeout JSON as Google writes it (2024 export, trimmed of the fields
-# LibrePhotos does not read).
+# Lumarcade does not read).
 TAKEOUT_JSON = {
     "title": "IMG_20190101_120000.jpg",
     "description": "New year at the lake",

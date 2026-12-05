@@ -23,7 +23,7 @@
     "email": "Posta elettronica",
     "emailplaceholder": "Posta elettronica",
     "language": "Seleziona una lingua",
-    "languagedescription": "Serve anche a dare il nome alle cose che LibrePhotos trova nelle tue foto, dove esiste una traduzione. La ricerca trova comunque le cose anche con il loro nome inglese.",
+    "languagedescription": "Serve anche a dare il nome alle cose che Lumarcade trova nelle tue foto, dove esiste una traduzione. La ricerca trova comunque le cose anche con il loro nome inglese.",
     "german": "tedesco",
     "english": "inglese",
     "catalan": "catalano",
@@ -113,7 +113,7 @@
     "rescanphotosdescription": "Scansiona di nuovo tutti i file",
     "missingphotos": "Foto mancanti",
     "missingphotosbutton": "Rimuovi foto mancanti",
-    "missingphotosdescription": "A ogni scansione LibrePhotos controlla se i file sono ancora nella stessa posizione o se sono stati spostati. Se mancano, vengono contrassegnati come tali.",
+    "missingphotosdescription": "A ogni scansione Lumarcade controlla se i file sono ancora nella stessa posizione o se sono stati spostati. Se mancano, vengono contrassegnati come tali.",
     "eventsalbums": "Album di eventi",
     "eventalbumsgenerate": "Genera album di eventi",
     "eventsalbumsdescription": "Il server raggruppa prima le foto in base alla data di scatto. Se due foto consecutive sono state scattate a meno di 12 ore di distanza, vengono considerate dello stesso evento. Dopo questo raggruppamento, viene generato automaticamente un titolo per l'album.",
@@ -201,9 +201,9 @@
       "mediafile": "Salva nel file multimediale"
     },
     "writeedits": {
-      "off": "Le modifiche restano in LibrePhotos. I tuoi file non vengono mai cambiati.",
+      "off": "Le modifiche restano in Lumarcade. I tuoi file non vengono mai cambiati.",
       "sidecar": "Scrive {{fields}} in un file .xmp accanto alla foto. La foto stessa non viene modificata.",
-      "mediafile": "Scrive {{fields}} nel file della foto stessa. Questo modifica gli originali, quindi conserva una copia di backup. Le rotazioni vengono scritte solo nei file JPEG, PNG, TIFF e WebP; gli altri formati, come HEIC, AVIF e RAW, mantengono la rotazione in LibrePhotos.",
+      "mediafile": "Scrive {{fields}} nel file della foto stessa. Questo modifica gli originali, quindi conserva una copia di backup. Le rotazioni vengono scritte solo nei file JPEG, PNG, TIFF e WebP; gli altri formati, come HEIC, AVIF e RAW, mantengono la rotazione in Lumarcade.",
       "fields": {
         "rating": "le valutazioni",
         "date": "le date",
@@ -216,11 +216,11 @@
     },
     "writeexisting": {
       "title": "Scrivi nei file le modifiche esistenti",
-      "sidecar_one": "Le modifiche fatte prima di attivare questa opzione sono solo in LibrePhotos. Questo scrive {{fields}} di {{count}} foto nel suo file .xmp.",
-      "sidecar_other": "Le modifiche fatte prima di attivare questa opzione sono solo in LibrePhotos. Questo scrive {{fields}} di {{count}} foto nei rispettivi file .xmp.",
-      "mediafile_one": "Le modifiche fatte prima di attivare questa opzione sono solo in LibrePhotos. Questo scrive {{fields}} di {{count}} foto nel file della foto stessa.",
-      "mediafile_other": "Le modifiche fatte prima di attivare questa opzione sono solo in LibrePhotos. Questo scrive {{fields}} di {{count}} foto nei file delle foto stesse.",
-      "nothing": "Le tue foto non hanno modifiche da scrivere: nessuna valutazione, data, rotazione, didascalia, tag, posizione o diritto impostato in LibrePhotos.",
+      "sidecar_one": "Le modifiche fatte prima di attivare questa opzione sono solo in Lumarcade. Questo scrive {{fields}} di {{count}} foto nel suo file .xmp.",
+      "sidecar_other": "Le modifiche fatte prima di attivare questa opzione sono solo in Lumarcade. Questo scrive {{fields}} di {{count}} foto nei rispettivi file .xmp.",
+      "mediafile_one": "Le modifiche fatte prima di attivare questa opzione sono solo in Lumarcade. Questo scrive {{fields}} di {{count}} foto nel file della foto stessa.",
+      "mediafile_other": "Le modifiche fatte prima di attivare questa opzione sono solo in Lumarcade. Questo scrive {{fields}} di {{count}} foto nei file delle foto stesse.",
+      "nothing": "Le tue foto non hanno modifiche da scrivere: nessuna valutazione, data, rotazione, didascalia, tag, posizione o diritto impostato in Lumarcade.",
       "off": "Attiva prima “Salva nel file sidecar” o “Salva nel file multimediale” qui sopra.",
       "unsaved": "Salva prima le modifiche; la scrittura usa l'impostazione salvata.",
       "button": "Scrivi ora",
@@ -249,11 +249,11 @@
       "photos_other": "{{count}} foto",
       "sidecartitle_one": "Scrivere in {{count}} file sidecar?",
       "sidecartitle_other": "Scrivere in {{count}} file sidecar?",
-      "sidecarmessage": "LibrePhotos scrive questi dati in un file .xmp accanto a ogni foto, per esempio IMG_2041.jpg.xmp. Le foto non vengono modificate.",
+      "sidecarmessage": "Lumarcade scrive questi dati in un file .xmp accanto a ogni foto, per esempio IMG_2041.jpg.xmp. Le foto non vengono modificate.",
       "sidecarconfirm": "Scrivi nei file",
       "mediafiletitle_one": "Modificare {{count}} file originale?",
       "mediafiletitle_other": "Modificare {{count}} file originali?",
-      "mediafilemessage": "LibrePhotos scrive questi dati nei file stessi delle foto. Conserva una copia di backup degli originali.",
+      "mediafilemessage": "Lumarcade scrive questi dati nei file stessi delle foto. Conserva una copia di backup degli originali.",
       "mediafileconfirm": "Scrivi negli originali"
     },
     "favoriteupdate": "Aggiorna",
@@ -275,7 +275,7 @@
     "slideshowinterval": "Intervallo predefinito della presentazione",
     "slideshowintervaldesc": "Il tempo predefinito per mostrare ogni immagine prima di passare alla successiva nella presentazione",
     "showwhatsnew": "Mostra le novità dopo gli aggiornamenti",
-    "showwhatsnewdesc": "Dopo un aggiornamento di LibrePhotos, una piccola scheda mostra una volta le novità della nuova versione. Menu account > Novità le mostra in qualsiasi momento.",
+    "showwhatsnewdesc": "Dopo un aggiornamento di Lumarcade, una piccola scheda mostra una volta le novità della nuova versione. Menu account > Novità le mostra in qualsiasi momento.",
     "duplicatesensitivity": "Sensibilità del rilevamento dei duplicati",
     "duplicatesensitivityhelp": "Cambia quanto due foto devono somigliarsi per essere considerate duplicati. Rigorosa trova solo foto quasi identiche; Ampia trova più foto ma può segnalare falsi positivi.",
     "sensitivity": {
@@ -345,9 +345,9 @@
     "cluster_selection_epsilon_help": "Unisce i cluster i cui volti sono così vicini. Valori più alti uniscono più cluster di una stessa persona; Molto alta può unire anche persone somiglianti, come fratelli e sorelle.",
     "save_face_tags_to_disk": "Scrivi i tag dei volti nei file immagine",
     "save_face_tags_to_disk_help": "Quando dai un nome a un volto, il nome e l'area del volto vengono scritti come tag di regione XMP e il nome viene aggiunto alle parole chiave, nel file sidecar o nel file della foto, come scelto in “Scrivi le modifiche nei file”. Lightroom, digiKam e XnView possono leggerli.",
-    "save_face_tags_to_disk_needs_sync": "Richiede “Salva nel file sidecar” o “Salva nel file multimediale” in “Scrivi le modifiche nei file”. Finché è su Disattivato, LibrePhotos non scrive nei tuoi file.",
+    "save_face_tags_to_disk_needs_sync": "Richiede “Salva nel file sidecar” o “Salva nel file multimediale” in “Scrivi le modifiche nei file”. Finché è su Disattivato, Lumarcade non scrive nei tuoi file.",
     "captioncontext": "Contesto della didascalia",
-    "captioncontextenable": "Dì al modello di didascalie quello che LibrePhotos sa di una foto",
+    "captioncontextenable": "Dì al modello di didascalie quello che Lumarcade sa di una foto",
     "addperson": "Usa i nomi delle persone riconosciute nelle didascalie",
     "addlocation": "Menziona dove è stata scattata la foto nelle didascalie",
     "all_rules_in_use": "Tutte le regole sono già in uso",
@@ -402,7 +402,7 @@
   },
   "checkfilecontents": {
     "title": "Controlla il contenuto dei file",
-    "intro": "Ogni file viene letto di nuovo e confrontato con quanto LibrePhotos conosce. I file il cui contenuto è cambiato vengono reimportati; modifiche, album e valutazioni restano.",
+    "intro": "Ogni file viene letto di nuovo e confrontato con quanto Lumarcade conosce. I file il cui contenuto è cambiato vengono reimportati; modifiche, album e valutazioni restano.",
     "users": "Utenti",
     "allusers": "Tutti gli utenti",
     "folder": "Solo questa cartella",
@@ -440,7 +440,7 @@
     "namedfacesremoved_one": "{{count}} volto con nome rimosso",
     "namedfacesremoved_other": "{{count}} volti con nome rimossi",
     "nothingchanged": "Tutti i file corrispondono",
-    "nothingchangeddescription": "Tutti i file hanno il contenuto che LibrePhotos conosce. Nulla è stato reimportato."
+    "nothingchangeddescription": "Tutti i file hanno il contenuto che Lumarcade conosce. Nulla è stato reimportato."
   },
   "modalalbum": {
     "title": "Aggiungi all'album",
@@ -497,7 +497,7 @@
     "publicsharingdesc": "Chiunque abbia il link può vedere l'album.",
     "showsettings": "Mostra impostazioni",
     "hidesettings": "Nascondi impostazioni",
-    "sharewithusers": "Condividi con gli utenti di LibrePhotos",
+    "sharewithusers": "Condividi con gli utenti di Lumarcade",
     "sharewithusersdesc": "Invita utenti specifici di questo server ad accedere all'album.",
     "done": "Fatto"
   },
@@ -569,7 +569,7 @@
     "menu": "Condividi…",
     "title": "Condividi {{name}}",
     "intro": "Le persone che scegli vedono le foto in cui hai etichettato {{name}}, ora e in futuro, con le loro date. Le foto che etichetti dopo la condivisione attendono la tua revisione. I volti che il riconoscimento facciale ha solo suggerito non vengono mai condivisi.",
-    "shareWith": "Condividi con gli utenti di LibrePhotos",
+    "shareWith": "Condividi con gli utenti di Lumarcade",
     "accessFor": "Fai vedere a {{name}} queste foto",
     "whatTheySee": "Cosa vedono",
     "location": "Dove sono state scattate le foto",
@@ -676,7 +676,7 @@
     "mediafile": "Salva nel file multimediale"
   },
   "sidemenu": {
-    "name": "LibrePhotos",
+    "name": "Lumarcade",
     "withtimestamp": "Con data e ora",
     "withouttimestamp": "Senza data e ora",
     "withoutlocation": "Senza posizione",
@@ -993,7 +993,7 @@
     "allexcluded_other": "Selezionate tutte e {{total, number}} ({{count, number}} escluse)"
   },
   "defaultheader": {
-    "welcome": "Benvenuto in LibrePhotos",
+    "welcome": "Benvenuto in Lumarcade",
     "setup": "Imposta la cartella di scansione per iniziare a organizzare la tua libreria di foto.",
     "gettingstarted": "Configura la libreria",
     "loading": "Caricamento…",
@@ -1177,9 +1177,9 @@
       "noMentionResults": "Nessun risultato",
       "tagsSaveFailed": "Non è stato possibile salvare i tag. Riprova.",
       "writeback": {
-        "sidecar": "Salvato in LibrePhotos e scritto nel file sidecar.",
-        "file": "Salvato in LibrePhotos e scritto nel file della foto.",
-        "none": "Salvato solo in LibrePhotos.",
+        "sidecar": "Salvato in Lumarcade e scritto nel file sidecar.",
+        "file": "Salvato in Lumarcade e scritto nel file della foto.",
+        "none": "Salvato solo in Lumarcade.",
         "settings": "Impostazioni"
       },
       "save": "Salva",
@@ -1347,7 +1347,7 @@
       "remedylabels": "I bit dei permessi di questo percorso permettono già al server web di leggere il file, quindi i permessi non sono il problema. Controlla invece l'etichettatura di SELinux o AppArmor (un bind mount potrebbe richiedere :z o :Z), un runtime di container che rimappa gli ID utente, oppure un'immagine proxy ricostruita il cui server web non gira con gli ID sopra indicati.",
       "copy": "Copia questo rapporto",
       "copied": "Copiato",
-      "copyheading": "LibrePhotos - impossibile riprodurre questo video",
+      "copyheading": "Lumarcade - impossibile riprodurre questo video",
       "formatnoconversion": "Il file è integro, quindi si tratta di un formato che il browser non sa decodificare, e qui non può essere convertito per la riproduzione. Prova ad aprirlo con un altro browser."
     },
     "category": {
@@ -1624,7 +1624,7 @@
     "deletedNext": "Verrà eliminata definitivamente alla prossima pulizia giornaliera"
   },
   "login": {
-    "name": "LibrePhotos",
+    "name": "Lumarcade",
     "login": "Accedi",
     "signin": "Accedi",
     "username": "Nome utente",
@@ -1650,21 +1650,21 @@
     "rememberme": "Ricordami",
     "remembermehint_one": "Resta connesso su questo browser per {{count}} giorno. Disattivalo su un computer condiviso.",
     "remembermehint_other": "Resta connesso su questo browser per {{count}} giorni. Disattivalo su un computer condiviso.",
-    "setuptitle": "Configura LibrePhotos",
+    "setuptitle": "Configura Lumarcade",
     "setupstepaccount": "Account",
     "setupstepsettings": "Impostazioni",
     "setupsteplibrary": "Libreria",
     "createadmin": "Crea account amministratore",
     "setupadmin": "Crea l'account amministratore per questo server.",
-    "setupdatadirectory": "Scegli la cartella che LibrePhotos analizza per cercare le tue foto.",
+    "setupdatadirectory": "Scegli la cartella che Lumarcade analizza per cercare le tue foto.",
     "sso": {
       "divider": "oppure",
       "button": "Accedi con SSO",
-      "errorsignupdisabled": "Questo account non è noto a LibrePhotos. Chiedi a un amministratore di crearlo o di consentire le registrazioni tramite SSO.",
+      "errorsignupdisabled": "Questo account non è noto a Lumarcade. Chiedi a un amministratore di crearlo o di consentire le registrazioni tramite SSO.",
       "erroremailnotverified": "Il tuo provider di identità non ha verificato questo indirizzo e-mail, quindi non può essere usato per accedere.",
       "errornotauthenticated": "L'accesso non è stato completato. Riprova.",
       "errorpublicurlnotconfigured": "Single sign-on non è configurato del tutto: l'amministratore deve impostare l'URL pubblico di questo server (FRONTEND_BASE_URL).",
-      "erroremailambiguous": "Più account LibrePhotos usano questo indirizzo e-mail. Chiedi a un amministratore di risolvere il problema.",
+      "erroremailambiguous": "Più account Lumarcade usano questo indirizzo e-mail. Chiedi a un amministratore di risolvere il problema.",
       "errorprovidercancelled": "L'accesso è stato annullato presso il tuo provider di identità.",
       "errorprovider": "Il tuo provider di identità non è riuscito a completare l'accesso. Controlla i log del server per i dettagli.",
       "errorunknown": "Single sign-on non riuscito. Riprova oppure usa la password.",
@@ -2190,7 +2190,7 @@
     "feature_locked": "Bloccato",
     "feature_locked_description": "Disattivato dalla configurazione del server: <code>{{variable}}=false</code>. Modificalo nel file compose o .env e riavvia per usarlo.",
     "updatecheck": "Controlla nuove versioni",
-    "updatecheck_description": "Una volta al giorno LibrePhotos chiede a github.com qual è la versione più recente e avvisa gli amministratori se ce n'è una più nuova. Nulla di questo server viene inviato: nessuna foto, nessun dato utente, nessun ID dell'istanza.",
+    "updatecheck_description": "Una volta al giorno Lumarcade chiede a github.com qual è la versione più recente e avvisa gli amministratori se ce n'è una più nuova. Nulla di questo server viene inviato: nessuna foto, nessun dato utente, nessun ID dell'istanza.",
     "whatsnew": "Mostra agli utenti le novità dopo un aggiornamento",
     "whatsnew_description": "Dopo un aggiornamento, ogni utente vede una volta una piccola scheda con i punti salienti della nuova versione. Gli utenti possono anche disattivarla per sé nelle impostazioni.",
     "supportprompts": "Chiedi agli amministratori di sostenere LibrePhotos",
@@ -2198,10 +2198,10 @@
     "rewind": "Mostra il Riepilogo intorno a Natale",
     "rewind_description": "Tra il 20 dicembre e il 6 gennaio, ogni utente vede una volta il proprio anno in foto. Il menu dell'account lo apre comunque durante quel periodo.",
     "updatecheck_locked": "Disattivato dalla configurazione del server: <code>UPDATE_CHECK=false</code>. Modificalo nel file compose o .env e riavvia per usarlo.",
-    "updatecheck_off": "Disattivo. LibrePhotos non contatta github.com.",
+    "updatecheck_off": "Disattivo. Lumarcade non contatta github.com.",
     "updatecheck_development": "Build di sviluppo (commit {{hash}}): non c'è una versione con cui confrontarla, quindi non viene controllato nulla.",
     "updatecheck_not_checked": "Non ancora controllato. Il primo controllo viene eseguito in background.",
-    "updatecheck_failed": "L'ultimo controllo, {{when}}, non è riuscito ({{error}}). LibrePhotos riprova domani.",
+    "updatecheck_failed": "L'ultimo controllo, {{when}}, non è riuscito ({{error}}). Lumarcade riprova domani.",
     "updatecheck_up_to_date": "Aggiornato: {{current}} è la versione più recente. Controllato {{when}}.",
     "updatecheck_available": "È disponibile {{latest}}. Controllato {{when}}.",
     "updatecheck_skipped": "È disponibile {{latest}}, ma l'hai saltata. Controllato {{when}}.",
@@ -2215,8 +2215,8 @@
     "sso_label_description": "Il testo del pulsante nella pagina di accesso.",
     "sso_label_too_long": "Al massimo {{max}} caratteri.",
     "sso_allow_signup": "Consenti le registrazioni tramite single sign-on",
-    "sso_allow_signup_description": "Quando qualcuno accede con SSO per la prima volta e nessun account corrisponde alla sua e-mail, LibrePhotos ne crea uno. Disattivato: possono accedere solo gli account esistenti.",
-    "sso_signup_needs_email": "Le registrazioni tramite SSO restano chiuse finché non è configurata l'e-mail, perché altrimenti LibrePhotos non può fidarsi dell'e-mail del provider.",
+    "sso_allow_signup_description": "Quando qualcuno accede con SSO per la prima volta e nessun account corrisponde alla sua e-mail, Lumarcade ne crea uno. Disattivato: possono accedere solo gli account esistenti.",
+    "sso_signup_needs_email": "Le registrazioni tramite SSO restano chiuse finché non è configurata l'e-mail, perché altrimenti Lumarcade non può fidarsi dell'e-mail del provider.",
     "sso_set_up_email": "Configura l'e-mail",
     "sso_providers": "Provider: {{names}}. Aggiungili o modificali in <admin>Django admin</admin> · <guide>guida al single sign-on</guide>",
     "sso_provider_not_attached": "{{name}} (non collegato a questo sito)",
@@ -2855,7 +2855,7 @@
     "daterulesappliedtitle": "Regole sulle date applicate",
     "daterulesfailed": "Impossibile applicare le regole sulle date. L'elenco dei job contiene i dettagli.",
     "daterulesfailedtitle": "Regole sulle date non applicate",
-    "writemetadatastarted": "Scrittura delle modifiche nei file in corso. Seguila nell'elenco dei job; puoi continuare a usare LibrePhotos.",
+    "writemetadatastarted": "Scrittura delle modifiche nei file in corso. Seguila nell'elenco dei job; puoi continuare a usare Lumarcade.",
     "writemetadatastartedtitle": "Scrittura dei metadati nei file",
     "writemetadatawritten_one": "{{count}} foto scritta.",
     "writemetadatawritten_other": "{{count}} foto scritte.",
@@ -2906,9 +2906,9 @@
     "requestfailedtitle": "Impossibile salvare la modifica",
     "requestfailed": "Il server non ha risposto o ha rifiutato la modifica. Riprova tra poco.",
     "notwrittentofiletitle": "Non scritto nel file",
-    "notwrittentofile": "Salvato in LibrePhotos, ma non scritto nel file: {{reason}}",
+    "notwrittentofile": "Salvato in Lumarcade, ma non scritto nel file: {{reason}}",
     "parseerrortitle": "Impossibile leggere la risposta del server",
-    "parseerror": "Una parte di questa pagina potrebbe mancare. Se LibrePhotos è stato aggiornato di recente, ricarica la pagina.",
+    "parseerror": "Una parte di questa pagina potrebbe mancare. Se Lumarcade è stato aggiornato di recente, ricarica la pagina.",
     "datechangedtitle": "Data e ora modificate",
     "datechanged_one": "{{count}} foto ha ricevuto la nuova data.",
     "datechanged_other": "{{count}} foto hanno ricevuto la nuova data.",
@@ -3678,37 +3678,37 @@
   },
   "backendStatus": {
     "updating": {
-      "title": "LibrePhotos si sta aggiornando",
+      "title": "Lumarcade si sta aggiornando",
       "text": "Le tue foto sono al sicuro. Con librerie grandi può richiedere alcuni minuti. Questa pagina si ricarica da sola.",
-      "tab": "Aggiornamento · LibrePhotos"
+      "tab": "Aggiornamento · Lumarcade"
     },
     "starting": {
-      "title": "LibrePhotos si sta avviando",
-      "text": "LibrePhotos sta avviando i suoi servizi. Di solito richiede pochi secondi, e questa pagina si ricarica da sola.",
-      "tab": "Avvio · LibrePhotos"
+      "title": "Lumarcade si sta avviando",
+      "text": "Lumarcade sta avviando i suoi servizi. Di solito richiede pochi secondi, e questa pagina si ricarica da sola.",
+      "tab": "Avvio · Lumarcade"
     },
     "unreachable": {
-      "title": "LibrePhotos non risponde",
+      "title": "Lumarcade non risponde",
       "text": "Il server potrebbe essere in riavvio. Le tue foto sono al sicuro. Questa pagina riprova ogni pochi secondi e si ricarica da sola.",
-      "tab": "Nessuna risposta · LibrePhotos",
+      "tab": "Nessuna risposta · Lumarcade",
       "long": "Ancora nessuna risposta. Se gestisci questo server, controlla che il container del backend o l'app per Windows sia in esecuzione."
     },
-    "slow": "Ancora in corso? Le librerie grandi possono richiedere più tempo. Se per un'ora non cambia nulla, chiedi a chi ha configurato LibrePhotos di controllare il log.",
+    "slow": "Ancora in corso? Le librerie grandi possono richiedere più tempo. Se per un'ora non cambia nulla, chiedi a chi ha configurato Lumarcade di controllare il log.",
     "failed": {
-      "tab": "Aggiornamento non riuscito · LibrePhotos",
+      "tab": "Aggiornamento non riuscito · Lumarcade",
       "E001": {
-        "title": "Questa versione di LibrePhotos è troppo vecchia per aggiornarsi in un solo passaggio",
+        "title": "Questa versione di Lumarcade è troppo vecchia per aggiornarsi in un solo passaggio",
         "text": "Le tue foto e le impostazioni non sono cambiate. Installa prima la versione 1.1.0, avviala una volta, poi aggiorna di nuovo.",
         "details": "Il database è più vecchio di LibrePhotos 2026w10, la versione più vecchia da cui questa versione può aggiornarsi (codice motivo E001)."
       },
       "E002": {
-        "title": "Questo database appartiene a una versione più recente di LibrePhotos",
+        "title": "Questo database appartiene a una versione più recente di Lumarcade",
         "text": "Le tue foto e le impostazioni non sono cambiate. Il database è già stato aggiornato da una versione più recente. Installa quella versione o una più recente.",
-        "details": "Una versione più recente di LibrePhotos ha già aggiornato questo database, e questa versione più vecchia non può funzionarci (codice motivo E002)."
+        "details": "Una versione più recente di Lumarcade ha già aggiornato questo database, e questa versione più vecchia non può funzionarci (codice motivo E002)."
       },
       "unknown": {
         "title": "Non è stato possibile completare l'aggiornamento",
-        "text": "LibrePhotos non si è avviato. Le tue foto non sono cambiate. Il motivo è nella cartella dei log: command_migrate.log (Docker) oppure console.log (app per Windows).",
+        "text": "Lumarcade non si è avviato. Le tue foto non sono cambiate. Il motivo è nella cartella dei log: command_migrate.log (Docker) oppure console.log (app per Windows).",
         "details": "L'aggiornamento del database si è interrotto con un errore. Il log indicato sopra dice quale passaggio è fallito e perché."
       }
     },
@@ -3724,13 +3724,13 @@
     "copied": "Copiato",
     "detailsTitle": "Per chi gestisce questo server",
     "back": {
-      "title": "LibrePhotos è di nuovo disponibile",
+      "title": "Lumarcade è di nuovo disponibile",
       "message": "Il server risponde di nuovo."
     }
   },
   "updates": {
     "header": "Aggiornamento disponibile",
-    "title": "LibrePhotos {{version}} è disponibile",
+    "title": "Lumarcade {{version}} è disponibile",
     "versions": "{{current}} → {{latest}}",
     "published": "Hai {{current}}. {{latest}} è stata pubblicata il {{date}}.",
     "current": "Hai {{current}}.",
@@ -3740,46 +3740,46 @@
     "skip": "Salta questa versione",
     "remindlater": "Ricordamelo tra 7 giorni",
     "skipped": "{{version}} saltata. Riceverai notizie della prossima versione.",
-    "privacy": "LibrePhotos chiede una volta al giorno a github.com qual è la versione più recente. Non viene inviato nulla su questo server.",
+    "privacy": "Lumarcade chiede una volta al giorno a github.com qual è la versione più recente. Non viene inviato nulla su questo server.",
     "sidebar": "Aggiornamento disponibile: {{version}}",
     "versionlabel": "Versione {{version}}, aggiornamento disponibile",
     "install": {
       "download": "Scarica l'aggiornamento",
       "retry": "Riprova",
-      "downloadhint": "LibrePhotos scarica {{version}} da GitHub e la verifica con i checksum SHA-256 del rilascio. Nel frattempo continua a funzionare; sei tu a scegliere quando riavviare.",
+      "downloadhint": "Lumarcade scarica {{version}} da GitHub e la verifica con i checksum SHA-256 del rilascio. Nel frattempo continua a funzionare; sei tu a scegliere quando riavviare.",
       "downloading": "Download di {{version}}: {{received}} di {{total}}",
       "downloadingunsized": "Download di {{version}}: {{received}}",
       "verifying": "Verifica del download…",
       "extracting": "Decompressione di {{version}}…",
-      "ready": "{{version}} è scaricata e verificata. Il riavvio richiede uno o due minuti, e questa pagina si ricarica quando LibrePhotos è di nuovo disponibile. La versione che hai ora resta nella cartella librephotos-old.",
+      "ready": "{{version}} è scaricata e verificata. Il riavvio richiede uno o due minuti, e questa pagina si ricarica quando Lumarcade è di nuovo disponibile. La versione che hai ora resta nella cartella librephotos-old.",
       "restart": "Riavvia per aggiornare",
       "restartanyway": "Riavvia comunque",
-      "restarting": "LibrePhotos si sta riavviando per passare a {{version}}. Questa pagina si ricarica quando è di nuovo disponibile.",
+      "restarting": "Lumarcade si sta riavviando per passare a {{version}}. Questa pagina si ricarica quando è di nuovo disponibile.",
       "failed": "Non è stato possibile installare l'aggiornamento: {{reason}}",
       "failure": {
         "checksum_mismatch": "il download era danneggiato ed è stato eliminato. Riprova.",
         "no_checksums": "questa versione non ha checksum con cui verificare il download. Aggiorna manualmente.",
-        "bad_signature": "il download non è firmato da LibrePhotos.",
-        "disk_full": "non c'è abbastanza spazio libero accanto alla cartella del programma. LibrePhotos richiede 3 GB.",
-        "disk_error": "LibrePhotos non è riuscito a scrivere accanto alla cartella del programma.",
+        "bad_signature": "il download non è firmato da Lumarcade.",
+        "disk_full": "non c'è abbastanza spazio libero accanto alla cartella del programma. Lumarcade richiede 3 GB.",
+        "disk_error": "Lumarcade non è riuscito a scrivere accanto alla cartella del programma.",
         "folder_in_the_way": "accanto alla cartella del programma esiste già una cartella con il nome della nuova versione. Spostala e riprova.",
         "network": "Impossibile raggiungere GitHub, oppure la connessione si è interrotta. Riprova: il download riprende da dove si era fermato.",
-        "restart_failed": "LibrePhotos non è riuscito ad avviare la nuova versione. Riprova, oppure aggiorna manualmente.",
+        "restart_failed": "Lumarcade non è riuscito ad avviare la nuova versione. Riprova, oppure aggiorna manualmente.",
         "bad_zip": "non è stato possibile decomprimere lo zip scaricato. Riprova, oppure aggiorna manualmente.",
         "unknown": "qualcosa è andato storto ({{code}}). Riprova, oppure aggiorna manualmente."
       },
       "unsupported": {
-        "read_only": "LibrePhotos qui non può aggiornarsi da solo: non può scrivere accanto alla cartella del programma (per esempio in Program Files). Segui invece i passaggi di aggiornamento.",
-        "data_in_program_folder": "LibrePhotos qui non può aggiornarsi da solo: la cartella dei dati si trova dentro la cartella del programma, che un aggiornamento sostituisce. Segui invece i passaggi di aggiornamento.",
-        "library_in_program_folder": "LibrePhotos qui non può aggiornarsi da solo: una cartella di foto (la cartella delle foto, una cartella di scansione, di caricamento o della libreria) si trova dentro la cartella del programma, che un aggiornamento sostituisce. Sposta le foto fuori da lì, oppure segui i passaggi di aggiornamento."
+        "read_only": "Lumarcade qui non può aggiornarsi da solo: non può scrivere accanto alla cartella del programma (per esempio in Program Files). Segui invece i passaggi di aggiornamento.",
+        "data_in_program_folder": "Lumarcade qui non può aggiornarsi da solo: la cartella dei dati si trova dentro la cartella del programma, che un aggiornamento sostituisce. Segui invece i passaggi di aggiornamento.",
+        "library_in_program_folder": "Lumarcade qui non può aggiornarsi da solo: una cartella di foto (la cartella delle foto, una cartella di scansione, di caricamento o della libreria) si trova dentro la cartella del programma, che un aggiornamento sostituisce. Sposta le foto fuori da lì, oppure segui i passaggi di aggiornamento."
       }
     }
   },
   "processingstatus": {
     "title": "Stato dell'elaborazione",
     "stagesdone": "{{done}} fasi su {{total}} completate",
-    "intro_one": "Cosa deve ancora fare LibrePhotos per la tua foto. Le nuove foto vengono elaborate dopo ogni scansione; usa Esegui ora per recuperare.",
-    "intro_other": "Cosa deve ancora fare LibrePhotos per le tue {{formatted}} foto. Le nuove foto vengono elaborate dopo ogni scansione; usa Esegui ora per recuperare.",
+    "intro_one": "Cosa deve ancora fare Lumarcade per la tua foto. Le nuove foto vengono elaborate dopo ogni scansione; usa Esegui ora per recuperare.",
+    "intro_other": "Cosa deve ancora fare Lumarcade per le tue {{formatted}} foto. Le nuove foto vengono elaborate dopo ogni scansione; usa Esegui ora per recuperare.",
     "alldone_one": "La tua foto è elaborata",
     "alldone_other": "Tutte le {{formatted}} foto sono elaborate",
     "alldonedescription": "Ogni fase attiva è aggiornata.",
@@ -4055,7 +4055,7 @@
     "source_filesystem": "Ora del file",
     "tag_label": "Tag",
     "tag_placeholder": "Scegli un tag di data",
-    "tag_description": "I tag da cui LibrePhotos può leggere una data.",
+    "tag_description": "I tag da cui Lumarcade può leggere una data.",
     "tag_utc": "{{tag}} (di solito UTC)",
     "tag_required": "Scegli il tag da leggere.",
     "pattern_label": "Dove si trova la data",
@@ -4078,7 +4078,7 @@
     "zone_local": "Come registrato",
     "zone_local_description": "L'ora è l'ora locale del luogo in cui è stata scattata la foto.",
     "zone_utc": "Registrato in UTC",
-    "zone_utc_description": "L'ora è in UTC. LibrePhotos la converte nell'ora locale.",
+    "zone_utc_description": "L'ora è in UTC. Lumarcade la converte nell'ora locale.",
     "zone_convert_to": "Converti in",
     "zone_gps": "Il fuso orario del luogo della foto",
     "zone_default": "Il tuo fuso orario predefinito",
@@ -4154,7 +4154,7 @@
   },
   "whatsnew": {
     "menu": "Novità",
-    "cardtitle": "Novità in LibrePhotos {{version}}",
+    "cardtitle": "Novità in Lumarcade {{version}}",
     "releasecount_one": "{{count}} aggiornamento dalla tua ultima visita",
     "releasecount_other": "{{count}} aggiornamenti dalla tua ultima visita",
     "close": "Chiudi Novità",
@@ -4165,7 +4165,7 @@
     "openupgradetasks": "Apri",
     "afterupdate": "Dopo l'aggiornamento",
     "highlights": "Novità",
-    "dialogtitle": "Novità in LibrePhotos",
+    "dialogtitle": "Novità in Lumarcade",
     "release": "Versione",
     "openinapp": "Apri",
     "learnmore": "Scopri di più",
@@ -4182,12 +4182,12 @@
     "peryear": "{{price}} / anno",
     "thankyou": {
       "title": "La tua libreria è pronta",
-      "done": "LibrePhotos ha finito di scansionare le tue foto, trovare volti e luoghi e scrivere le didascalie.",
+      "done": "Lumarcade ha finito di scansionare le tue foto, trovare volti e luoghi e scrivere le didascalie.",
       "photos": "foto e video",
       "people": "persone riconosciute",
       "places": "luoghi sulla mappa",
       "elsewhere": "Conservare i tuoi {{size}} altrove costerebbe circa",
-      "ours": "LibrePhotos, sul tuo server",
+      "ours": "Lumarcade, sul tuo server",
       "ask": "LibrePhotos è gratuito e open source, realizzato da un piccolo gruppo di volontari nel tempo libero. Se ti fa risparmiare, considera di restituire un piccolo contributo.",
       "footer": "Oppure <translate>aiutaci a tradurre</translate>. Vedrai questo messaggio solo una volta."
     }
@@ -4435,7 +4435,7 @@
   },
   "errorreports": {
     "setting": "Segnalazione errori",
-    "setting_description": "Quando qualcosa si rompe, LibrePhotos salva su questo server una segnalazione dell'errore ripulita. Scegli se le nuove segnalazioni vengono inviate e dove. Finché è disattivato, non viene inviato nulla a meno che non sia tu a inviare una segnalazione.",
+    "setting_description": "Quando qualcosa si rompe, Lumarcade salva su questo server una segnalazione dell'errore ripulita. Scegli se le nuove segnalazioni vengono inviate e dove. Finché è disattivato, non viene inviato nulla a meno che non sia tu a inviare una segnalazione.",
     "off": "Disattivata: conserva le segnalazioni su questo server",
     "own_server": "Il mio server",
     "own_server_unavailable": "Imposta SENTRY_DSN con il tuo progetto GlitchTip o Sentry nell'ambiente del server e riavvia per usarlo.",
@@ -4443,7 +4443,7 @@
     "maintainers_unavailable": "La condivisione con i manutentori è disattivata su questo server (ERROR_REPORTING_MAINTAINERS_DSN è vuoto).",
     "what_is_sent": "Cosa contiene una segnalazione",
     "sent_error": "Il tipo e il messaggio dell'errore, e il suo stack: file, funzioni, numeri di riga e le righe di codice intorno.",
-    "sent_versions": "La versione di LibrePhotos, la versione di Python o del browser e, per gli errori dell'app web, lo User-Agent del browser.",
+    "sent_versions": "La versione di Lumarcade, la versione di Python o del browser e, per gli errori dell'app web, lo User-Agent del browser.",
     "sent_request": "Per un errore del server, il metodo HTTP e il modello dell'URL (come /api/photos/{pk}/), mai l'indirizzo completo.",
     "never_sent": "Mai inviati: le tue foto, i percorsi e i nomi dei file sotto la tua libreria, i nomi di persone, album e tag, nomi utente, indirizzi email e IP, nomi host, URL, corpi delle richieste, cookie e token di accesso. Vengono rimossi prima che una segnalazione venga salvata.",
     "server_sees_ip": "Il server che riceve una segnalazione vede l'indirizzo IP del tuo server, come accade con ogni connessione.",
@@ -4473,8 +4473,8 @@
     "download": "Scarica",
     "email": "Email",
     "email_hint": "Email apre la tua app di posta con un breve riepilogo. I link di posta non possono allegare file: allega il file che salva Scarica.",
-    "email_subject": "Segnalazione di errore LibrePhotos: {{title}}",
-    "email_body": "Ciao manutentori di LibrePhotos,\n\nquesto errore si è verificato sul mio server LibrePhotos.\n\nErrore: {{title}}\nVersione: {{release}}\nDove: {{source}}\nPrima volta: {{firstSeen}}\nVolte: {{occurrences}}\n\nAllega al messaggio il file di segnalazione scaricato (librephotos-error-report-{{id}}.json). Il pulsante Scarica accanto a Email lo salva.\n",
+    "email_subject": "Segnalazione di errore Lumarcade: {{title}}",
+    "email_body": "Ciao manutentori di LibrePhotos,\n\nquesto errore si è verificato sul mio server LibrePhotos.\n\nErrore: {{title}}\nVersione: {{release}}\nDove: {{source}}\nPrima volta: {{firstSeen}}\nVolte: {{occurrences}}\n\nAllega al messaggio il file di segnalazione scaricato (lumarcade-error-report-{{id}}.json). Il pulsante Scarica accanto a Email lo salva.\n",
     "delete": "Elimina",
     "delete_all": "Elimina tutte",
     "delete_all_title": "Eliminare tutte le segnalazioni di errore?",
@@ -4484,11 +4484,11 @@
     "send_all_toast": "{{sent}} inviate, {{failed}} non inviate",
     "intro_purpose": "Le segnalazioni di errore aiutano i manutentori di LibrePhotos a trovare e correggere i bug.",
     "intro_consent": "Non viene inviato nulla a meno che tu non lo scelga. Fino ad allora, gli errori vengono conservati solo su questo server.",
-    "intro_contents": "Una segnalazione contiene l'errore, il punto del codice in cui si è verificato e le versioni di LibrePhotos, Python e del browser. Nomi, percorsi, nomi dei file, indirizzi e le tue foto vengono rimossi prima del salvataggio.",
+    "intro_contents": "Una segnalazione contiene l'errore, il punto del codice in cui si è verificato e le versioni di Lumarcade, Python e del browser. Nomi, percorsi, nomi dei file, indirizzi e le tue foto vengono rimossi prima del salvataggio.",
     "intro_later": "Puoi cambiarlo in qualsiasi momento in Amministrazione > Segnalazione errori.",
     "setup_step": "Errori",
     "setup_description": "Scegli se condividere le segnalazioni di errore",
-    "prompt_title": "Aiutare a correggere i bug di LibrePhotos?",
+    "prompt_title": "Aiutare a correggere i bug di Lumarcade?",
     "prompt_not_now": "Non ora",
     "prompt_review_one": "Controlla la {{count}} segnalazione salvata",
     "prompt_review_other": "Controlla le {{count}} segnalazioni salvate"

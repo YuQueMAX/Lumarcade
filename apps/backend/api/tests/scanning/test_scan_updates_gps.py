@@ -1,9 +1,9 @@
-"""GPS edited in a file LibrePhotos already knows reaches the photo (#2264).
+"""GPS edited in a file Lumarcade already knows reaches the photo (#2264).
 
 Another program geotags a scanned photo, corrects its position or strips it
 (``exiftool -gps:all=`` before sharing a folder). The next scan reads the file
 again; the position it finds replaces the stored one, or clears it with its
-place, unless the user set the position in LibrePhotos. The geolocation job
+place, unless the user set the position in Lumarcade. The geolocation job
 then looks up the place of every position that changed, whenever the photo
 was added.
 

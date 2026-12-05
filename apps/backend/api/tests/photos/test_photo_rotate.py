@@ -304,7 +304,7 @@ class RotateCharacterizationTest(TestCase):
         self.assertIsNone(error)
         write_metadata.assert_not_called()
         self.read_orientation.assert_not_called()
-        self.assertIn("stays in LibrePhotos", logs.output[0])
+        self.assertIn("stays in Lumarcade", logs.output[0])
         photo.refresh_from_db()
         self.assertEqual(photo.local_orientation, 6)
         self.assertEqual(photo.metadata.orientation, 1)

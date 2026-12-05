@@ -21,7 +21,7 @@ SYNCING_MODES = (User.SaveMetadata.SIDECAR_FILE, User.SaveMetadata.MEDIA_FILE)
 
 class Command(BaseCommand):
     help = (
-        "Write the edits already in LibrePhotos (ratings, dates, rotations, "
+        "Write the edits already in Lumarcade (ratings, dates, rotations, "
         "captions, locations, tags as keywords, face tags) to XMP sidecar files "
         "or the media files, as each photo's owner has chosen under 'Write "
         "edits to files'. Only photos with something to write are written; "

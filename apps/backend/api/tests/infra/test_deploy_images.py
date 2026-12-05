@@ -61,7 +61,7 @@ ENTRYPOINT_SCRIPTS = {
     ENTRYPOINT_SOURCE,
     "deploy/docker/frontend/entrypoint.sh",
 }
-# Image references whose tag is a variable: LibrePhotos' own images.
+# Image references whose tag is a variable: Lumarcade's own images.
 OWN_IMAGE = re.compile(r"^reallibrephotos/[a-z0-9-]+:\$\{[A-Za-z_]+\}$")
 # Packages a Dockerfile may name directly in `pip install`, with the reason.
 DIRECT_PIP_PACKAGES = {

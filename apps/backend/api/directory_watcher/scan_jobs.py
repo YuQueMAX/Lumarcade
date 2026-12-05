@@ -134,7 +134,7 @@ def _changed_since_read(path: str, known: KnownFile, last_scan: LongRunningJob) 
 
     With a record (#2296), what is on disk now is compared with it: another
     modification time, a new sidecar or a removed one is a change, a write
-    LibrePhotos recorded is not. A file gone since the walk is no change.
+    Lumarcade recorded is not. A file gone since the walk is no change.
     Without one, a file or sidecar modified after the baseline scan started
     is a change: that scan read each file some time after its walk, so a
     file edited while it ran may have been read before the edit (#2192).
@@ -152,7 +152,7 @@ def _recorded_sidecars(paths: list[str], known: KnownPaths) -> set[str]:
     """The ``sidecar_key`` of every sidecar the records of the group's files name.
 
     Such a sidecar is compared through its media file's record, also when
-    the scan never attached it (LibrePhotos wrote it after the last scan).
+    the scan never attached it (Lumarcade wrote it after the last scan).
     """
     names: set[str] = set()
     for path in paths:
@@ -183,7 +183,7 @@ def _group_needs_processing(
     of the group's media files is checked with that file.
 
     A Google Takeout JSON in the group (``_attach_takeout_json``) is never a
-    known file. LibrePhotos never writes it, so it counts by its modified time
+    known file. Lumarcade never writes it, so it counts by its modified time
     against the start of the baseline scan: editing it, or adding it after the
     photo was scanned, reads the photo again (#2270).
     """
@@ -214,7 +214,7 @@ def _unrecorded_and_unchanged(
     the baseline scan started, judged by this observation itself: the record
     it becomes then says what that scan read (#2296). A library indexed
     before the record existed gets it on its first incremental scan, so
-    LibrePhotos' writes after that do not make the next scan read the photos
+    Lumarcade's writes after that do not make the next scan read the photos
     again.
     """
     found: list[_Unrecorded] = []

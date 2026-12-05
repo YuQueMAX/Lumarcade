@@ -1,4 +1,4 @@
-"""One standalone LibrePhotos per data folder, a tray icon from the first
+"""One standalone Lumarcade per data folder, a tray icon from the first
 second, and the previous start's log kept (#2316).
 
 A second double-click while the first start was still migrating (minutes
@@ -465,12 +465,12 @@ class TrayTest(SimpleTestCase):
         status_item = tray.icon.menu[0]
         self.assertFalse(status_item.enabled)
         self.assertEqual(status_item.text(status_item), "Starting...")
-        self.assertEqual(tray.icon.title, "LibrePhotos: Starting...")
+        self.assertEqual(tray.icon.title, "Lumarcade: Starting...")
 
     def test_a_new_status_reaches_tooltip_and_menu(self):
         tray = self.tray()
         tray.set_status("Updating the database (3 of 7)")
-        self.assertEqual(tray.icon.title, "LibrePhotos: Updating the database (3 of 7)")
+        self.assertEqual(tray.icon.title, "Lumarcade: Updating the database (3 of 7)")
         self.assertEqual(tray.icon.menu[0].text(None), "Updating the database (3 of 7)")
         self.assertEqual(tray.icon.updates, 1)
 

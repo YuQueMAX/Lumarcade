@@ -471,7 +471,7 @@ def write_face_tags_later(user_id: int, photo_ids: list[uuid.UUID]) -> str | Non
 def write_face_tags(photo: Photo, use_sidecar: bool) -> str | None:
     """Write the photo's face regions to disk; why that failed, or None.
 
-    The faces are saved either way: a file LibrePhotos cannot write (a
+    The faces are saved either way: a file Lumarcade cannot write (a
     read-only library) does not undo the user's labelling.
     """
     try:

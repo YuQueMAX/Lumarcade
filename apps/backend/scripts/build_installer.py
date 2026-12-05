@@ -97,7 +97,7 @@ def build(
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Build LibrePhotos-Setup-<version>.exe from the standalone build"
+        description="Build Lumarcade-Setup-<version>.exe from the standalone build"
     )
     parser.add_argument(
         "--dist",

@@ -149,7 +149,7 @@ def _check_host(host: str, port: int, allow_private: bool) -> None:
             )
             raise UnsafeServerAddress(
                 f"The Nextcloud server address points to {kind} address, which "
-                f"LibrePhotos does not connect to.{hint}"
+                f"Lumarcade does not connect to.{hint}"
             )
 
 

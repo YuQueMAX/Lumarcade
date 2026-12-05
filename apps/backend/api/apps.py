@@ -77,7 +77,7 @@ def reconfigure_logging() -> None:
 
 class ApiConfig(AppConfig):
     name = "api"
-    verbose_name = "LibrePhotos"
+    verbose_name = "Lumarcade"
 
     def ready(self) -> None:
         # This is the first point in the boot where logging is fully configured,

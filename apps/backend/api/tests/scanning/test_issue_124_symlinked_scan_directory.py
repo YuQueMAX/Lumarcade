@@ -2,7 +2,7 @@
 
 "Failed to load image when using symbolic linked smb share".
 
-The reporter ran LibrePhotos in Docker with the pictures folder *symbolically
+The reporter ran Lumarcade in Docker with the pictures folder *symbolically
 linked* to an SMB share backed by ZFS.  Nothing rendered in the web UI:
 
     "I have a VM running docker with pictures folder symbolic linked to an smb

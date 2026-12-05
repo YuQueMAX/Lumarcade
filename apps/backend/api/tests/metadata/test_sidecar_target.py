@@ -61,7 +61,7 @@ class SidecarTargetTest(RealExifToolTestCase):
         self.assertEqual(4, self._read_rating(image))
 
     def test_writes_into_an_existing_basename_sidecar(self):
-        # Installs that already have LibrePhotos' own IMG.xmp keep using it.
+        # Installs that already have Lumarcade's own IMG.xmp keep using it.
         image = self.make_image(".jpg", "IMG_3")
         sidecar = self._sidecar(os.path.join(self.directory, "IMG_3.xmp"), 1)
 

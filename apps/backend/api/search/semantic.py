@@ -1,6 +1,6 @@
 """Semantic search, similar photos and tags: the one image-text model.
 
-LibrePhotos runs OpenCLIP ViT-B/32 (LAION's DataComp-XL weights, MIT licence)
+Lumarcade runs OpenCLIP ViT-B/32 (LAION's DataComp-XL weights, MIT licence)
 in the ``tags`` sidecar. One image-tower run per photo gives both its tags and
 its search embedding: the tags job stores the embedding of the very run that
 tagged the photo (``semantic_shares_tagger``), and the Calculate CLIP

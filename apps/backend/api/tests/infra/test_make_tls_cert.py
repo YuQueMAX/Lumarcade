@@ -45,7 +45,7 @@ class MakeTlsCertTest(SimpleTestCase):
                 (Path(folder) / "self-signed.crt").read_bytes()
             )
             self.assertEqual(
-                "LibrePhotos",
+                "Lumarcade",
                 certificate.subject.get_attributes_for_oid(x509.NameOID.COMMON_NAME)[
                     0
                 ].value,

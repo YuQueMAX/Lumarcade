@@ -69,7 +69,7 @@ _COUNTER = re.compile(r"\(\d+\)$")
 
 @dataclass(frozen=True)
 class TakeoutMetadata:
-    """What LibrePhotos reads from a Takeout JSON."""
+    """What Lumarcade reads from a Takeout JSON."""
 
     # When the photo was taken, in UTC (``photoTakenTime.timestamp``).
     taken_at: datetime

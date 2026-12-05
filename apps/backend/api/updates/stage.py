@@ -13,7 +13,7 @@ SHA-256 must match its line (integrity); a minisign signature of
 (``api.updates.signature``, #2317); the zip unpacks safely
 (``api.updates.extract``) into a folder whose ``build_info.json`` names the
 release. A marker file in the finished folder says it passed, so a restart of
-LibrePhotos finds it ready without downloading again.
+Lumarcade finds it ready without downloading again.
 """
 
 from __future__ import annotations

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export OpenCLIP ViT-B/32 (DataComp-XL) to ONNX for LibrePhotos' tags and search.
+"""Export OpenCLIP ViT-B/32 (DataComp-XL) to ONNX for Lumarcade's tags and search.
 
 Checked in for reproducibility and run **by hand** by a maintainer to (re)build
 the ``openclip_vitb32`` bundle that ``api/runtime/ml_models.py`` downloads. It is not
@@ -633,11 +633,11 @@ def versions():
 def write_readme(bundle, cfg, checks, command, text_precision):
     p, q = checks["parity"], checks["int8"]
     lines = [
-        "# OpenCLIP ViT-B/32 (DataComp-XL) for LibrePhotos",
+        "# OpenCLIP ViT-B/32 (DataComp-XL) for Lumarcade",
         "",
         "Image and text towers of LAION's OpenCLIP ViT-B/32 trained on DataComp-XL",
         "(13B samples seen, 72.7 % ImageNet zero-shot), exported to ONNX for",
-        "LibrePhotos' tags, semantic search and similar photos. MIT licence (see",
+        "Lumarcade's tags, semantic search and similar photos. MIT licence (see",
         "LICENSE).",
         "",
         "## Provenance",
@@ -648,7 +648,7 @@ def write_readme(bundle, cfg, checks, command, text_precision):
         f"- tokenizer.json: from the same repo and revision (OpenAI CLIP BPE); "
         f"token ids identical to open_clip's tokenizer on {checks['tokenizer_prompts']} "
         "prompts. Same vocabulary and merges as the OpenAI CLIP ViT-B/32 "
-        "tokenizer.json LibrePhotos used before, which gives the same ids",
+        "tokenizer.json Lumarcade used before, which gives the same ids",
         "- Built with: "
         + ", ".join(f"{k} {v}" for k, v in versions().items())
         + f", Python {platform.python_version()}",
@@ -676,7 +676,7 @@ def write_readme(bundle, cfg, checks, command, text_precision):
         "## Checks",
         "",
         f"Against PyTorch on {p['images']} images and {p['prompts']} prompts, "
-        "through LibrePhotos' own preprocessing and tokenizer:",
+        "through Lumarcade's own preprocessing and tokenizer:",
         "",
         f"- image tower, same input: min cosine {p['image_model_min_cosine']:.7f}",
         f"- image pipeline (runtime preprocessing): min cosine "

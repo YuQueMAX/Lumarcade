@@ -1,6 +1,6 @@
 """The OIDC/SSO -> JWT bridge, plus the login-screen discovery endpoint.
 
-LibrePhotos authenticates with simplejwt, not Django sessions. allauth runs the
+Lumarcade authenticates with simplejwt, not Django sessions. allauth runs the
 OIDC redirect/callback dance and, on success, establishes a short-lived Django
 session and redirects to ``LOGIN_REDIRECT_URL`` (this module's ``sso_finish``).
 ``sso_finish`` mints the *same* access/refresh pair the password login issues,
@@ -110,7 +110,7 @@ def oidc_callback(request: HttpRequest, provider_id: str) -> HttpResponseBase:
 
 
 def _mint_jwt_for(user: User) -> tuple[str, str]:
-    """Issue a LibrePhotos access/refresh pair with the standard custom claims.
+    """Issue a Lumarcade access/refresh pair with the standard custom claims.
 
     Imported lazily from the root URLconf to reuse the exact claim logic the
     password login uses without creating an import cycle at settings-load time.

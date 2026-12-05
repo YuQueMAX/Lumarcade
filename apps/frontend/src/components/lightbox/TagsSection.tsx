@@ -77,7 +77,7 @@ function FromFileIcon({ inText = false }: { inText?: boolean }) {
 }
 
 /**
- * The editor's note on the marked tags. While tags stay in LibrePhotos, removing a file tag leaves
+ * The editor's note on the marked tags. While tags stay in Lumarcade, removing a file tag leaves
  * it in the file and a rescan adds it back; with "Write edits to files" on, the removal reaches the
  * file and sticks (#2289). Nothing until the user's settings are loaded, like WriteBackHint.
  */

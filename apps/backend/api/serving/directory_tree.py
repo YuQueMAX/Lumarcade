@@ -157,8 +157,8 @@ def create_folder(parent: str, name: str, data_root: str) -> str:
     except OSError as error:
         logger.warning("Could not create a folder (errno %s)", error.errno)
         raise ValidationError(
-            f"LibrePhotos cannot create folders in {parent}. Check that the "
-            "folder is writable for the LibrePhotos user.",
+            f"Lumarcade cannot create folders in {parent}. Check that the "
+            "folder is writable for the Lumarcade user.",
             code="folder_not_writable",
         ) from error
     return folder

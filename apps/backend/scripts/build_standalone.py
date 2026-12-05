@@ -1,4 +1,4 @@
-"""Build the standalone LibrePhotos binary with Nuitka.
+"""Build the standalone Lumarcade binary with Nuitka.
 
     python scripts/build_standalone.py [--skip-frontend] [--zip] [--output-dir DIR]
 
@@ -391,7 +391,7 @@ This build is Lumarcade, a modified version of LibrePhotos (MIT, Copyright
 (c) 2017 Hooram Nam). It is not an official LibrePhotos release.
 
 Starting
-  Double-click librephotos.exe. No window opens: LibrePhotos runs in the
+  Double-click librephotos.exe. No window opens: Lumarcade runs in the
   background with an icon in the notification area (bottom right, maybe
   behind the ^ arrow) and opens http://localhost:8000/ in your browser.
   On the first start, create the admin account on the setup screen, then
@@ -401,13 +401,13 @@ Starting
 
 Where your library is
   Your photos stay where they are. The database, thumbnails, models and
-  logs are in %LOCALAPPDATA%\\LibrePhotos (tray menu: Open data folder;
+  logs are in %LOCALAPPDATA%\\Lumarcade (tray menu: Open data folder;
   --data-dir chooses another place), not in this program folder.
 
 Updating, backing up, uninstalling
-  LibrePhotos updates itself: when a new release is out, right-click its
-  tray icon and choose Download LibrePhotos <version>, then Restart to update.
-  By hand, and for the steps below, quit it first (tray: Quit LibrePhotos).
+  Lumarcade updates itself: when a new release is out, right-click its
+  tray icon and choose Download Lumarcade <version>, then Restart to update.
+  By hand, and for the steps below, quit it first (tray: Quit Lumarcade).
   Updating:     {WINDOWS_DOCS_URL}#updating
   Backing up:   {WINDOWS_DOCS_URL}#backing-up
   Uninstalling: {WINDOWS_DOCS_URL}#uninstalling

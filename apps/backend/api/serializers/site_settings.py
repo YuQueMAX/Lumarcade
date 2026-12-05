@@ -167,7 +167,7 @@ class SiteSettingsRequest(serializers.Serializer[None]):
     support_prompts_enabled = JsonBooleanField(
         required=False,
         help_text="Ask admins once after their library is processed, and at the"
-        " end of Rewind, to star or sponsor LibrePhotos.",
+        " end of Rewind, to star or sponsor Lumarcade.",
     )
     rewind_enabled = JsonBooleanField(
         required=False,
@@ -483,7 +483,7 @@ class SiteSettingsSerializer(serializers.Serializer[None]):
     )
     support_prompts_enabled = serializers.BooleanField(
         help_text="Whether admins are asked once after their library is"
-        " processed, and at the end of Rewind, to star or sponsor LibrePhotos."
+        " processed, and at the end of Rewind, to star or sponsor Lumarcade."
         " Sent to everyone."
     )
     rewind_enabled = serializers.BooleanField(

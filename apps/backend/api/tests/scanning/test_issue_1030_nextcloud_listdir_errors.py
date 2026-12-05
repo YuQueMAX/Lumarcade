@@ -1,8 +1,8 @@
 """Repro for issue #1030 -- "can not view photos from nextcloud".
 
-Reported symptom: Nextcloud and LibrePhotos both run in Docker on the same
+Reported symptom: Nextcloud and Lumarcade both run in Docker on the same
 host, each works on its own, but the user cannot browse / add an album from
-Nextcloud in LibrePhotos.
+Nextcloud in Lumarcade.
 
 The dialog that lets a user pick the Nextcloud folder to import is driven by a
 single endpoint, ``GET /api/nextcloud/listdir/?fpath=/``

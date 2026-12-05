@@ -1,6 +1,6 @@
 """Fetching a release's files for the Windows app's built-in updater (#2788).
 
-Everything comes from one release of LibrePhotos/librephotos on github.com,
+Everything comes from one release of Lumarcade/librephotos on github.com,
 over HTTPS. The URLs are built here from the release version and a fixed file
 name, never taken from an answer, and every redirect must stay on GitHub's
 release download hosts (``ReleaseSource``). Each file has a size limit, and
@@ -58,7 +58,7 @@ class DownloadError(Exception):
 @dataclass(frozen=True)
 class ReleaseSource:
     """Where release files come from: GitHub's release downloads of
-    LibrePhotos/librephotos (``GITHUB``). Tests point one at a local server."""
+    Lumarcade/librephotos (``GITHUB``). Tests point one at a local server."""
 
     base_url: str = f"https://github.com/{REPOSITORY}/releases/download"
     hosts: frozenset[str] = GITHUB_ASSET_HOSTS

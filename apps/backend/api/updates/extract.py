@@ -127,16 +127,29 @@ def _extract_entry(
         destination.chmod(0o755)
 
 
+def _top_dir(entries: list[zipfile.ZipInfo], layout: ReleaseLayout) -> str:
+    """The folder the entries live under: the layout's, or the one a later
+    release renamed it to. Anything else is refused by entry_parts."""
+    allowed = layout.top_dirs
+    for entry in entries:
+        first = entry.filename.split("/", 1)[0].rstrip("/")
+        if first in allowed:
+            return first
+        break
+    return layout.top_dir
+
+
 def extract_release(
     zip_path: Path, target: Path, layout: ReleaseLayout | None = None
 ) -> Path:
     """Unpack the release zip into the empty folder ``target``; returns the
     program folder in it (``target/librephotos``)."""
-    top_dir = (layout or LAYOUT).top_dir
+    layout = layout or LAYOUT
     try:
         with zipfile.ZipFile(zip_path) as archive:
             entries = archive.infolist()
             _check_sizes(entries)
+            top_dir = _top_dir(entries, layout)
             for entry in entries:
                 _extract_entry(archive, entry, target, top_dir)
     except _ZIP_ERRORS as error:

@@ -4,7 +4,7 @@ import { intlLocale } from "../../util/formatCount";
 /** The choices of "Write edits to files" (`User.save_metadata_to_disk`). */
 export type WriteMode = "OFF" | "SIDECAR_FILE" | "MEDIA_FILE";
 
-/** The edits a user makes in LibrePhotos that could reach the photo's file. */
+/** The edits a user makes in Lumarcade that could reach the photo's file. */
 export type EditedField = "rating" | "date" | "rotation" | "caption" | "tags" | "location" | "rights";
 
 /**
@@ -39,7 +39,7 @@ export function writeModeOf(value: string): WriteMode {
   return value === "SIDECAR_FILE" || value === "MEDIA_FILE" ? value : "OFF";
 }
 
-/** Where an edit of `field` ends up besides LibrePhotos' own database. */
+/** Where an edit of `field` ends up besides Lumarcade' own database. */
 export type WriteDestination = "sidecar" | "file" | "none";
 
 export function writeDestination(field: EditedField, mode: WriteMode): WriteDestination {

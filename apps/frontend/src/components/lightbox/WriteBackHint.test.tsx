@@ -71,12 +71,12 @@ async function renderHint(field: EditedField, mode?: string) {
 describe("WriteBackHint", () => {
   it("says a date is written to the sidecar with Save to sidecar", async () => {
     expect(await renderHint("date", "SIDECAR_FILE")).toBe(
-      "Saved in LibrePhotos and written to the sidecar file. Settings"
+      "Saved in Lumarcade and written to the sidecar file. Settings"
     );
   });
 
   it("says a date is written to the photo file with Save to media file", async () => {
-    expect(await renderHint("date", "MEDIA_FILE")).toContain("Saved in LibrePhotos and written to the photo file.");
+    expect(await renderHint("date", "MEDIA_FILE")).toContain("Saved in Lumarcade and written to the photo file.");
   });
 
   it("says a caption and a location are written too (#2289, #2290)", async () => {
@@ -87,11 +87,11 @@ describe("WriteBackHint", () => {
   it("says tags are written too (#2289)", async () => {
     expect(await renderHint("tags", "SIDECAR_FILE")).toContain("written to the sidecar file.");
     expect(await renderHint("tags", "MEDIA_FILE")).toContain("written to the photo file.");
-    expect(await renderHint("tags", "OFF")).toContain("Saved in LibrePhotos only.");
+    expect(await renderHint("tags", "OFF")).toContain("Saved in Lumarcade only.");
   });
 
-  it("says a date stays in LibrePhotos while writing is Off", async () => {
-    expect(await renderHint("date", "OFF")).toContain("Saved in LibrePhotos only.");
+  it("says a date stays in Lumarcade while writing is Off", async () => {
+    expect(await renderHint("date", "OFF")).toContain("Saved in Lumarcade only.");
   });
 
   it("links to the setting", async () => {

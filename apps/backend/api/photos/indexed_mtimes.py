@@ -6,10 +6,10 @@ media file it reads and of each of its XMP sidecars on the file's ``File``
 row, and the next scan compares what it sees with that record: a file whose
 times match is left alone, with no clock or time zone involved (#2193).
 
-LibrePhotos' own write-back (``api.metadata.photo_writer``) changes the
+Lumarcade's own write-back (``api.metadata.photo_writer``) changes the
 modification time of the sidecar or the media file it writes. After a write
 that landed it records the new times (``record_own_write``), so the next scan
-does not read the photo again for a change LibrePhotos made itself. It does so
+does not read the photo again for a change Lumarcade made itself. It does so
 only for the files that were still as the scan last saw them before the
 write (``as_indexed``): an edit another app made in between is still picked up.
 
@@ -113,7 +113,7 @@ def as_indexed(paths: Collection[str]) -> list[str]:
 
 
 def record_own_write(paths: Collection[str]) -> None:
-    """Record a write LibrePhotos made, which landed, for the media files ``paths``.
+    """Record a write Lumarcade made, which landed, for the media files ``paths``.
 
     ``paths`` is what ``as_indexed`` answered right before the write: for
     those the record still says that the scan has read everything else on

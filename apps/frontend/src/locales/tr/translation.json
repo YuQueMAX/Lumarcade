@@ -96,7 +96,7 @@
     "enablellm": "Açıklamalar İçin Büyük Dil Modelini Etkinleştir",
     "addperson": "Açıklamalara Kişileri Ekle",
     "addlocation": "Açıklamalara Konumları Ekle",
-    "missingphotosdescription": "Her taramada LibrePhotos dosyaların hala aynı konumda olup olmadığını veya taşınıp taşınmadığını denetleyecektir. Eğer eksiklerse, o zaman bu şekilde işaretlenirler.",
+    "missingphotosdescription": "Her taramada Lumarcade dosyaların hala aynı konumda olup olmadığını veya taşınıp taşınmadığını denetleyecektir. Eğer eksiklerse, o zaman bu şekilde işaretlenirler.",
     "eventsalbumsdescription": "Arka uç sunucusu ilk olarak fotoğrafları çekildikleri zamana göre gruplandıracaktır. Birbirini takip eden iki fotoğraf 12 saat içinde çekilmişse, bu iki fotoğrafın aynı etkinliğe ait olduğu kabul edilir. Gruplar bu şekilde bir araya getirildikten sonra, bu albüm için otomatik olarak bir başlık oluşturur.",
     "faces": "Yüzler",
     "people": "Kişiler",
@@ -251,7 +251,7 @@
     "sidecar": "Yan dosyaya kaydet"
   },
   "sidemenu": {
-    "name": "LibrePhotos",
+    "name": "Lumarcade",
     "withtimestamp": "Zaman Damgasıyla",
     "withouttimestamp": "Zaman Damgası Olmadan",
     "photos": "Fotoğraflar",
@@ -288,7 +288,7 @@
     "select": "Tümünü seç"
   },
   "defaultheader": {
-    "setup": "LibrePhotos kullanmaya başlamak için, kullanıcınızın tarama dizinini düzenleyin.",
+    "setup": "Lumarcade kullanmaya başlamak için, kullanıcınızın tarama dizinini düzenleyin.",
     "gettingstarted": "Kullanıcı Düzenle",
     "loading": "Yükleniyor...",
     "noimages": "Resim bulunamadı",
@@ -363,7 +363,7 @@
     "favorite": "Beğenilen Fotoğraflar"
   },
   "login": {
-    "name": "LibrePhotos",
+    "name": "Lumarcade",
     "login": "Oturum Aç",
     "username": "Kullanıcı Adı",
     "usernameplaceholder": "Kullanıcı adı",

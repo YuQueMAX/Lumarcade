@@ -27,7 +27,7 @@ export const overlayPart2 = {
   notices: {
     offline: "当前离线",
     offlinetext: "照片来自这台电脑，连接恢复前什么都加载不出来。",
-    install: "把 LibrePhotos 加到主屏幕",
+    install: "把 Lumarcade 加到主屏幕",
     installtext: "在浏览器菜单里选「添加到主屏幕」：之后全屏打开，别的应用也能把照片分享给它。",
   },
   search: {

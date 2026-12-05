@@ -119,15 +119,15 @@ describe("UpdateInstallPanel", () => {
     stubs.restartError.current = refusal("update_not_ready", "Not ready.");
     let { container } = await render(install({ state: "ready", version: "1.5.0", error: "restart_failed" }));
     expect(container.textContent).toContain("Not ready.");
-    expect(container.textContent).toContain("LibrePhotos could not start the new release.");
+    expect(container.textContent).toContain("Lumarcade could not start the new release.");
     document.body.innerHTML = "";
     stubs.restartError.current = new TypeError("Failed to fetch");
     ({ container } = await render(install({ state: "ready", version: "1.5.0" })));
-    expect(container.textContent).toContain("LibrePhotos could not start the new release.");
+    expect(container.textContent).toContain("Lumarcade could not start the new release.");
   });
 
-  it("waits while LibrePhotos restarts", async () => {
+  it("waits while Lumarcade restarts", async () => {
     const { container } = await render(install({ state: "restarting", version: "1.5.0" }));
-    expect(container.textContent).toContain("LibrePhotos is restarting to update to 1.5.0.");
+    expect(container.textContent).toContain("Lumarcade is restarting to update to 1.5.0.");
   });
 });

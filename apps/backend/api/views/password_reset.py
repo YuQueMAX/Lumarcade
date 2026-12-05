@@ -75,10 +75,10 @@ class PasswordResetView(APIView):
         token = default_token_generator.make_token(user)
         link = f"{base}/password-reset/confirm/{uid}/{token}"
 
-        subject = "Reset your LibrePhotos password"
+        subject = "Reset your Lumarcade password"
         body = (
             f"Hello {user.get_username()},\n\n"
-            "We received a request to reset the password for your LibrePhotos "
+            "We received a request to reset the password for your Lumarcade "
             "account. Open the link below to choose a new password:\n\n"
             f"{link}\n\n"
             "If you did not request this, you can safely ignore this email; your "

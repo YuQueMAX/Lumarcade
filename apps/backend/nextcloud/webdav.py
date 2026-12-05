@@ -1,6 +1,6 @@
 """The Nextcloud client: log in, list a folder, download a file. Nothing else.
 
-It replaces pyocclient, which LibrePhotos used for these three calls only. Every
+It replaces pyocclient, which Lumarcade used for these three calls only. Every
 request goes through the ``requests.Session`` it is given, which
 ``nextcloud.server_address.guarded_session`` builds with the redirect check
 and the certificate check attached, and every request has a timeout.

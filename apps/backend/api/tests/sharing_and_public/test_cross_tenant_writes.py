@@ -74,7 +74,7 @@ from api.tests.utils import (
 )
 from api.timeline.days import day_id
 
-# URLconfs LibrePhotos does not write (Django admin, allauth). A route under
+# URLconfs Lumarcade does not write (Django admin, allauth). A route under
 # one of these prefixes is out of scope, unless its view lives in the api
 # package: those are ours and must be named below like any other route.
 THIRD_PARTY_PREFIXES = ("api/django-admin/", "api/accounts/")

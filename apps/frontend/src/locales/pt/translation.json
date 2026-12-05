@@ -133,7 +133,7 @@
     "statusscanphotosfalse": "Analisar",
     "credentialspopup": "A sua palavra passe do Nextcloud",
     "missingphotos": "Fotos em falta",
-    "missingphotosdescription": "Em cada análise o LibrePhotos verifica se os ficheiros se mantêm no mesmo locar ou se foram movidos. Caso estejam em falta, serão marcados como tal.",
+    "missingphotosdescription": "Em cada análise o Lumarcade verifica se os ficheiros se mantêm no mesmo locar ou se foram movidos. Caso estejam em falta, serão marcados como tal.",
     "finnish": "Terminar",
     "basque": "Basco",
     "czech": "Checo",
@@ -223,7 +223,7 @@
     "autoalbums": "Álbuns criados automaticamente",
     "things": "Coisas",
     "wordclouds": "Nuvem de palavras",
-    "name": "LibrePhotos",
+    "name": "Lumarcade",
     "withtimestamp": "Com etiqueta de data/hora",
     "withouttimestamp": "Sem etiqueta de data/hora",
     "datavizsmall": "Dados",
@@ -291,7 +291,7 @@
     "loading": "A carregar...",
     "noimages": "Nenhuma imagem encontrada",
     "days": "dias",
-    "welcome": "Bem-vindo ao LibrePhotos"
+    "welcome": "Bem-vindo ao Lumarcade"
   },
   "selectionactions": {
     "deleted": "Mover para o lixo",
@@ -396,7 +396,7 @@
     "erroremail": "Introduza um endereço de email válido.",
     "tagline": "Um lugar confortável para as suas fotos.",
     "firsttimesetup": "Primeira configuração",
-    "name": "LibrePhotos",
+    "name": "Lumarcade",
     "username": "Nome de utilizador",
     "login": "Iniciar sessão",
     "usernamelabel": "Nome de utilizador",

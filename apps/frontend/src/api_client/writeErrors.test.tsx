@@ -1,5 +1,5 @@
 /**
- * Naming a face, drawing one and rotating a photo are saved in LibrePhotos even when ExifTool
+ * Naming a face, drawing one and rotating a photo are saved in Lumarcade even when ExifTool
  * cannot write them to the file or sidecar (a read-only library, a HEIC or RAW original). The
  * server says so in `write_error` (#2294), and the web app dropped it: the user only saw the green
  * "done" toast and believed the edit was in the file (#2564). Such a response now adds a warning.
@@ -132,7 +132,7 @@ const draw = () =>
 const rotate = () =>
   run(useRotatePhotosMutation, mutation => mutation.mutate({ image_hash: "abc", clockwiseDegrees: 90 }));
 
-describe("an edit saved in LibrePhotos but not written to the file", () => {
+describe("an edit saved in Lumarcade but not written to the file", () => {
   it.each([
     ["naming faces", labelled, label],
     ["drawing a face", added, draw],

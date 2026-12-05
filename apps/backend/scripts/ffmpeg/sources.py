@@ -181,7 +181,7 @@ def notices(
         lines.append(f"  {name} {source['version']} ({source['license']})")
     ffmpeg = sources["ffmpeg"]
     header = [
-        f"ffmpeg and ffprobe {ffmpeg['version']}, built for LibrePhotos.",
+        f"ffmpeg and ffprobe {ffmpeg['version']}, built for Lumarcade.",
         "",
         "FFmpeg is configured with --enable-gpl and links x264, so this build as a whole",
         "is licensed under the GNU General Public License, version 2 or later. The full",

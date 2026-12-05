@@ -60,7 +60,7 @@ class MoveFolders(SimpleTestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.root = Path(folder.name)
-        self.program = self.root / "LibrePhotos-app" / "librephotos"
+        self.program = self.root / "Lumarcade-app" / "librephotos"
         self.program.mkdir(parents=True)
         self.downloads = self.root / "data" / "updates"
         self.move = MagicMock()
@@ -201,7 +201,7 @@ class MoveApiTest(DeclaredResponseTestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         root = Path(folder.name)
-        self.program = root / "LibrePhotos-app" / "librephotos"
+        self.program = root / "Lumarcade-app" / "librephotos"
         self.program.mkdir(parents=True)
         self.admin = create_test_user(is_admin=True)
         self.client = APIClient()
@@ -282,7 +282,7 @@ class TrayMoveTest(SimpleTestCase):
         self.assertEqual(self.entry(install_state("idle")), (None, None))
         self.assertEqual(
             self.entry(movable, available=True),
-            ("Download LibrePhotos 1.4.0", "download"),
+            ("Download Lumarcade 1.4.0", "download"),
         )
 
     def test_the_move_shows_its_progress_and_then_restart(self):

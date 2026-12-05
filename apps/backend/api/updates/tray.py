@@ -7,7 +7,7 @@ While a newer release is known, its update item says what can be done:
 
 * **Update to 1.5.0 available...** where the app cannot replace itself
   (``install.supported`` is false): it opens the update steps in the docs;
-* **Download LibrePhotos 1.5.0**, then greyed **Downloading 1.5.0 (42 %)**
+* **Download Lumarcade 1.5.0**, then greyed **Downloading 1.5.0 (42 %)**
   and **Preparing 1.5.0...**, then **Restart to update to 1.5.0**, which asks
   first when a job runs, since the restart stops it.
 
@@ -71,7 +71,7 @@ logger = logging.getLogger(__name__)
 POLL_SECONDS = 60 * 60
 
 MENU_LABEL = "Update to {version} available..."
-MENU_DOWNLOAD = "Download LibrePhotos {version}"
+MENU_DOWNLOAD = "Download Lumarcade {version}"
 MENU_DOWNLOADING = "Downloading {version} ({percent} %)"
 MENU_DOWNLOADING_UNSIZED = "Downloading {version}..."
 MENU_PREPARING = "Preparing {version}..."
@@ -89,27 +89,27 @@ START_MOVE = "move"
 
 Notice = tuple[str, str]
 NOTICE_AVAILABLE = (
-    "LibrePhotos {version} is available",
-    "Right-click the LibrePhotos icon to update.",
+    "Lumarcade {version} is available",
+    "Right-click the Lumarcade icon to update.",
 )
 NOTICE_DOWNLOADING = (
-    "Downloading LibrePhotos {version}",
-    "LibrePhotos keeps running meanwhile. You are told when the update is ready.",
+    "Downloading Lumarcade {version}",
+    "Lumarcade keeps running meanwhile. You are told when the update is ready.",
 )
 NOTICE_READY = (
-    "LibrePhotos {version} is ready",
-    "Right-click the LibrePhotos icon and choose Restart to update.",
+    "Lumarcade {version} is ready",
+    "Right-click the Lumarcade icon and choose Restart to update.",
 )
 NOTICE_MOVE_READY = (
     "The installed version is ready",
-    "Right-click the LibrePhotos icon and choose Restart to finish moving.",
+    "Right-click the Lumarcade icon and choose Restart to finish moving.",
 )
 NOTICE_MOVING = (
     "Downloading the installer",
-    "LibrePhotos keeps running meanwhile. You are told when it is ready.",
+    "Lumarcade keeps running meanwhile. You are told when it is ready.",
 )
-NOTICE_MOVE_FAILED = "LibrePhotos could not move to the installed version"
-NOTICE_FAILED = "LibrePhotos {version} could not be installed"
+NOTICE_MOVE_FAILED = "Lumarcade could not move to the installed version"
+NOTICE_FAILED = "Lumarcade {version} could not be installed"
 NOTICE_FAILED_UNNAMED = "The update could not be installed"
 CONFIRM_RESTART = (
     "Restart to update?",
@@ -123,32 +123,32 @@ FAILURES = {
     "against. Update by hand instead.",
     "no_checksum": "This release has no checksum for the Windows download. "
     "Update by hand instead.",
-    "bad_signature": "The download is not signed by LibrePhotos, so it was not "
+    "bad_signature": "The download is not signed by Lumarcade, so it was not "
     "installed.",
     "disk_full": "There is not enough free disk space next to the program "
-    "folder: LibrePhotos needs 3 GB.",
-    "disk_error": "LibrePhotos could not write next to its program folder.",
+    "folder: Lumarcade needs 3 GB.",
+    "disk_error": "Lumarcade could not write next to its program folder.",
     "folder_in_the_way": "A folder with the new release's name is already next "
     "to the program folder. Move it away and try again.",
-    "restart_failed": "LibrePhotos could not start the new release. Try again, "
+    "restart_failed": "Lumarcade could not start the new release. Try again, "
     "or update by hand.",
-    "already_installed": "LibrePhotos already runs from the installed version.",
-    "not_a_release": "Only a release of LibrePhotos can move to the installed version.",
+    "already_installed": "Lumarcade already runs from the installed version.",
+    "not_a_release": "Only a release of Lumarcade can move to the installed version.",
 }
 FAILURE_DEFAULT = "Try again later, or update by hand (see the documentation)."
 # What Check for updates answers when there is nothing to install, by status.
 CHECK_ANSWERS: dict[str, Notice] = {
     UP_TO_DATE: (
-        "LibrePhotos is up to date",
+        "Lumarcade is up to date",
         "You have {current}, the newest release.",
     ),
     FAILED: (
         "Could not check for updates",
-        "github.com did not answer. LibrePhotos tries again tomorrow.",
+        "github.com did not answer. Lumarcade tries again tomorrow.",
     ),
     NOT_CHECKED: (
         "Could not check for updates",
-        "github.com did not answer. LibrePhotos tries again tomorrow.",
+        "github.com did not answer. Lumarcade tries again tomorrow.",
     ),
     OFF: (
         "Update checks are off",
@@ -156,7 +156,7 @@ CHECK_ANSWERS: dict[str, Notice] = {
     ),
     LOCKED: (
         "Update checks are off",
-        "UPDATE_CHECK is turned off in the environment LibrePhotos runs in.",
+        "UPDATE_CHECK is turned off in the environment Lumarcade runs in.",
     ),
     DEVELOPMENT: (
         "Update checks are off",
@@ -164,7 +164,7 @@ CHECK_ANSWERS: dict[str, Notice] = {
     ),
     LOCAL: (
         "Update checks are off",
-        "This is a local build of LibrePhotos ({current}). Official updates are"
+        "This is a local build of Lumarcade ({current}). Official updates are"
         " off: a newer local release is copied over the program folder by hand.",
     ),
 }
@@ -376,7 +376,7 @@ class TrayUpdates:
             close_old_connections()
 
     def download(self, version: str) -> None:
-        """Download LibrePhotos 1.5.0: start the updater in the background."""
+        """Download Lumarcade 1.5.0: start the updater in the background."""
         if self.updater is None:
             return
         try:

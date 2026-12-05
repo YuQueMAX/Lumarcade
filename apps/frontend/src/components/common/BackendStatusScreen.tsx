@@ -90,7 +90,7 @@ function PollLine({ status, screen, now, onCheckNow }: PollLineProps) {
 type BackendStatusScreenProps = Readonly<{ status: Down; onCheckNow: () => void }>;
 
 /**
- * "LibrePhotos is updating", "is not answering" or "the update could not finish" (#2310): one
+ * "Lumarcade is updating", "is not answering" or "the update could not finish" (#2310): one
  * full-page screen in place of the login or the app while the server does not serve. The words
  * carry the state, so the spinner is decoration; failures are an alert, the rest a status.
  */

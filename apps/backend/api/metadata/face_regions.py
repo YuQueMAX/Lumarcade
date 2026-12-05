@@ -271,7 +271,7 @@ def get_face_region_tags(photo: Photo, use_sidecar: bool) -> dict[str, TagValue]
     region_info = _region_info(photo, sidecar_files)
     to_original = to_original_box(photo)
     # The thumbnail shows the file under its own orientation (#2615) with the
-    # user's LibrePhotos rotation on top (#2606).
+    # user's Lumarcade rotation on top (#2606).
     orientation = exif_orientation_showing(
         shown_orientation(photo.main_file.path, *orientation_values),
         photo.local_orientation,
@@ -301,7 +301,7 @@ def _region_faces(photo: Photo) -> QuerySet[Face]:
 def _cleared_region_tags(photo: Photo, use_sidecar: bool) -> dict[str, TagValue]:
     """The tags that take every face region out of the target (#1531), or none.
 
-    Only for a photo whose faces were all deleted in LibrePhotos while its
+    Only for a photo whose faces were all deleted in Lumarcade while its
     files still give face regions: a photo without any face (not scanned for
     faces yet) keeps the regions another app wrote. The media file loses
     ``RegionInfo``; a sidecar gets ``NO_REGIONS``. The names of the regions

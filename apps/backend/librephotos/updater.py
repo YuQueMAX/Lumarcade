@@ -56,9 +56,9 @@ UPDATE_MARKER = release_layout.MARKER_NAME
 LAUNCHED_BY_LAUNCH_SERVICES = "__CFBundleIdentifier"
 OPEN_COMMAND = "/usr/bin/open"
 OPEN_GRACE_SECONDS = 60.0
-# The process-name hard links LibrePhotos makes next to the binary
+# The process-name hard links Lumarcade makes next to the binary
 # (librephotos.standalone.PROCESS_NAMES).
-_RUNTIME_LINK = re.compile(r"librephotos-[a-z]+\.exe")
+_RUNTIME_LINK = re.compile(r"(?:librephotos|Lumarcade)-[a-z]+\.exe")
 FINISH_COMMAND = "finish-update"
 ROLLBACK_SUFFIX = "-old"
 LOG_NAME = "update.log"
@@ -69,22 +69,22 @@ READY_TIMEOUT_SECONDS = 30 * 60.0
 READY_POLL_SECONDS = 2.0
 
 MESSAGE_OLD_RUNNING = (
-    "LibrePhotos did not stop within five minutes, so the update was not "
+    "Lumarcade did not stop within five minutes, so the update was not "
     "installed. The new release is ready in {staged}; choose Restart to update "
     "again later."
 )
 MESSAGE_SWAP_FAILED = (
-    "LibrePhotos could not replace its program folder ({error}), so the update "
+    "Lumarcade could not replace its program folder ({error}), so the update "
     "was not installed and the release you had was started again. The new "
     "release is ready in {staged}."
 )
 MESSAGE_FAILED = (
-    "Updating LibrePhotos failed ({error}). LibrePhotos was started again. If "
+    "Updating Lumarcade failed ({error}). Lumarcade was started again. If "
     "it does not work, the release you had is in {rollback}; to go back to it, "
     "see {url}"
 )
 MESSAGE_NOT_READY = (
-    "The new release of LibrePhotos did not start. The release you had is in "
+    "The new release of Lumarcade did not start. The release you had is in "
     "{rollback}. To go back to it, see {url}"
 )
 
@@ -170,7 +170,7 @@ def start_finisher(
 ) -> bool:
     """Start the prepared release's finisher. True when it left this
     instance's job object, whose kill-on-close would end it together with
-    this instance; False when Windows refused that (LibrePhotos itself runs
+    this instance; False when Windows refused that (Lumarcade itself runs
     in a job that forbids it), and the caller has to lift kill-on-close
     before it exits."""
     command = finisher_command(staged, old_dir, url, log, launch)
@@ -411,7 +411,7 @@ def wait_ready(
 def unexpected_entries(folder: Path) -> list[str] | None:
     """What ``folder`` holds beyond the release it is: the entries its
     ``build_info.json`` does not list (``files``, written by the build), apart
-    from what LibrePhotos adds itself (the process-name links, the update
+    from what Lumarcade adds itself (the process-name links, the update
     marker). None when it does not say what it holds: then it may hold
     anything, and nothing in it is deleted."""
     try:
@@ -482,9 +482,9 @@ def rollback_of(program_dir: Path) -> Path:
 
 
 def recover(request: FinishRequest, log: Callable[[str], None]) -> None:
-    """After an unexpected failure: unless a LibrePhotos answers already,
+    """After an unexpected failure: unless a Lumarcade answers already,
     start the release in the program folder, or else the one in
-    ``librephotos-old``, so the user is not left without LibrePhotos."""
+    ``librephotos-old``, so the user is not left without Lumarcade."""
     if _answers_ready(request.url):
         return
     for folder in (request.old_dir, rollback_of(request.old_dir)):
@@ -496,7 +496,7 @@ def recover(request: FinishRequest, log: Callable[[str], None]) -> None:
                 continue
             log(f"started {LAYOUT.launcher(folder)} again")
             return
-    log("found no LibrePhotos to start")
+    log("found no Lumarcade to start")
 
 
 def finish_update(request: FinishRequest, notify: Notify) -> int:

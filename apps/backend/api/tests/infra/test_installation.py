@@ -53,7 +53,7 @@ class InstallFolderTestCase(SimpleTestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.root = Path(folder.name)
-        self.app = self.root / "Programs" / "LibrePhotos"
+        self.app = self.root / "Programs" / "Lumarcade"
         self.program = make_program(self.app)
         self.registry = FakeRegistry(InstallLocation=str(self.app) + os.sep)
 
@@ -67,7 +67,7 @@ class LayoutTest(InstallFolderTestCase):
         self.assertEqual(layout(rollback, self.registry), INSTALLED)
 
     def test_an_unzipped_folder_is_portable(self):
-        unzipped = make_program(self.root / "LibrePhotos-app")
+        unzipped = make_program(self.root / "Lumarcade-app")
         self.assertEqual(layout(unzipped, self.registry), PORTABLE)
         self.assertEqual(layout(unzipped, FakeRegistry()), PORTABLE)
         self.assertEqual(layout(unzipped, FakeRegistry(InstallLocation=" ")), PORTABLE)
@@ -152,7 +152,7 @@ class MoveRecordTest(InstallFolderTestCase):
         super().setUp()
         self.data = self.root / "data"
         self.data.mkdir()
-        self.unzipped = make_program(self.root / "LibrePhotos-app")
+        self.unzipped = make_program(self.root / "Lumarcade-app")
 
     def record(self):
         return MoveRecord.now(self.unzipped, self.program, "1.7.0")

@@ -28,11 +28,11 @@ class MoveFolders(SimpleTestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         root = Path(folder.name)
-        self.old = make_program(root / "LibrePhotos-app")
-        self.app = root / "Programs" / "LibrePhotos"
+        self.old = make_program(root / "Lumarcade-app")
+        self.app = root / "Programs" / "Lumarcade"
         self.data = root / "data"
         (self.data / "logs").mkdir(parents=True)
-        self.setup_file = self.data / "updates" / "LibrePhotos-Setup-1.7.0.exe"
+        self.setup_file = self.data / "updates" / "Lumarcade-Setup-1.7.0.exe"
         self.setup_file.parent.mkdir()
         self.setup_file.write_bytes(b"MZ setup")
         self.registry = FakeRegistry(InstallLocation=str(self.app))

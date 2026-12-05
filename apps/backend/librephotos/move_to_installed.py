@@ -50,19 +50,19 @@ MOVE_DOCS_URL = (
 )
 
 MESSAGE_OLD_RUNNING = (
-    "LibrePhotos did not stop within five minutes, so it was not moved to the "
+    "Lumarcade did not stop within five minutes, so it was not moved to the "
     "installed version. Choose Restart to finish moving again later."
 )
 MESSAGE_SETUP_FAILED = (
-    "The LibrePhotos installer did not finish ({reason}), so LibrePhotos was "
+    "The Lumarcade installer did not finish ({reason}), so Lumarcade was "
     "started again from {old}. Its log is {log}; see {url}"
 )
 MESSAGE_NOT_READY = (
-    "The installed version of LibrePhotos did not start, so LibrePhotos was "
+    "The installed version of Lumarcade did not start, so Lumarcade was "
     "started again from {old}. See {url}"
 )
 MESSAGE_FAILED = (
-    "Moving LibrePhotos to the installed version failed ({error}). LibrePhotos "
+    "Moving Lumarcade to the installed version failed ({error}). Lumarcade "
     "was started again from {old}. See {url}"
 )
 

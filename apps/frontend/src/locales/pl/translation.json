@@ -119,7 +119,7 @@
     "inferredfacesconfidencehelp": "Wprowadź poziom podobieństwa z zakresu od 0 do 1. W przypadku albumów zawierających osobę pojawią się pogrupowane twarze o poziomie ufności wyższym niż ta wartość.",
     "experimentalupdate": "Aktualizuj",
     "statusrescanphotostrue": "Ponowne skanowanie",
-    "missingphotosdescription": "Przy każdym skanowaniu LibrePhotos sprawdzi czy pliki są w tej samej lokalizacji czy też zostały przeniesione. Jeśli będzie ich brakować zostaną oznaczone jako brakujące.",
+    "missingphotosdescription": "Przy każdym skanowaniu Lumarcade sprawdzi czy pliki są w tej samej lokalizacji czy też zostały przeniesione. Jeśli będzie ich brakować zostaną oznaczone jako brakujące.",
     "eventsalbums": "Albumy wydarzeń",
     "on": "Włączony",
     "transcodevideo": "Zawsze transkoduj filmy",
@@ -215,7 +215,7 @@
     "loading": "Ładowanie...",
     "noimages": "Nie znaleziono żadnych obrazów",
     "photos": "zdjęcia",
-    "setup": "Aby zacząć używać LibrePhotos, wybierz folder skanowania swojego użytkownika."
+    "setup": "Aby zacząć używać Lumarcade, wybierz folder skanowania swojego użytkownika."
   },
   "sidemenu": {
     "timeline": "Linia czasu",
@@ -224,7 +224,7 @@
     "myalbums": "Moje albumy",
     "autoalbums": "Automatycznie utworzone albumy",
     "dashboards": "Panele",
-    "name": "LibrePhotos",
+    "name": "Lumarcade",
     "withtimestamp": "Ze znacznikiem czasu",
     "withouttimestamp": "Bez znacznika czasu",
     "recentlyadded": "Ostatnio dodane",
@@ -304,7 +304,7 @@
     "errorpassword": "Hasło nie może być puste!",
     "usernamelabel": "Nazwa użytkownika",
     "password": "Hasło",
-    "name": "LibrePhotos",
+    "name": "Lumarcade",
     "login": "Zaloguj",
     "usernameplaceholder": "Nazwa użytkownika",
     "username": "Nazwa użytkownika",

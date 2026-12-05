@@ -418,12 +418,12 @@ class ScrubTextTest(SimpleTestCase):
 
     def test_a_home_folder_and_a_windows_code_path(self) -> None:
         context = ScrubContext(
-            code_roots=(("C:\\Program Files\\LibrePhotos\\app", ""),),
+            code_roots=(("C:\\Program Files\\Lumarcade\\app", ""),),
             private_roots=("C:\\Users\\gretchen",),
         )
         self.assertEqual(
             scrub_text(
-                'File "C:\\Program Files\\LibrePhotos\\app\\api\\x.py", line 3', context
+                'File "C:\\Program Files\\Lumarcade\\app\\api\\x.py", line 3', context
             ),
             'File "api\\x.py", line 3',
         )

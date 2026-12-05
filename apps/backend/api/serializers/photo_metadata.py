@@ -87,7 +87,7 @@ class PhotoMetadataSerializer(serializers.ModelSerializer):
     location_address = serializers.SerializerMethodField()
     caption = serializers.SerializerMethodField()
     rating = serializers.IntegerField(source="photo.rating", read_only=True)
-    # The deed of the license (#425), from LibrePhotos' fixed list.
+    # The deed of the license (#425), from Lumarcade's fixed list.
     license_url = serializers.SerializerMethodField()
     rights_from_file = serializers.SerializerMethodField()
 
@@ -172,7 +172,7 @@ class PhotoMetadataSerializer(serializers.ModelSerializer):
         serializers.ListField(
             child=serializers.ChoiceField(choices=RIGHTS_FIELD_CHOICES),
             help_text="The rights fields whose value is the file's, not set in "
-            "LibrePhotos",
+            "Lumarcade",
         )
     )
     def get_rights_from_file(self, obj: PhotoMetadata) -> list[str]:
@@ -227,7 +227,7 @@ class PhotoRightsSerializer(serializers.Serializer[None]):
     license = serializers.ChoiceField(
         choices=PhotoLicense.choices,
         allow_null=True,
-        help_text="One of LibrePhotos' licenses; its deed is fixed per license",
+        help_text="One of Lumarcade's licenses; its deed is fixed per license",
     )
     creator = serializers.CharField(allow_null=True)
     copyright = serializers.CharField(allow_null=True)

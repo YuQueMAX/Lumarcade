@@ -14,7 +14,7 @@ GENERATED_PASSWORD_LENGTH = 32
 
 
 class Command(BaseCommand):
-    help = "Create a LibrePhotos user"
+    help = "Create a Lumarcade user"
 
     def add_arguments(self, parser: CommandParser) -> None:
         parser.add_argument("username", help="Username to create")

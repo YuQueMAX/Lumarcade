@@ -228,7 +228,7 @@
     "library": "Bibliotek"
   },
   "sidemenu": {
-    "name": "LibrePhotos",
+    "name": "Lumarcade",
     "recentlyadded": "Nylig tillagt",
     "autoalbums": "Automatisk opprettede album",
     "placetree": "Stedstre",
@@ -319,7 +319,7 @@
     "login": "Logg inn",
     "username": "Brukernavn",
     "password": "Passord",
-    "name": "LibrePhotos",
+    "name": "Lumarcade",
     "errorpassword": "Du må velge et passord.",
     "errorusername": "Du må velge et brukernavn.",
     "errorbackend": "Ingen tilkobling til bakende-tjener. Prøv igjen om noen minutter.",
@@ -437,7 +437,7 @@
     "days": "dager",
     "loading": "Laster …",
     "photos": "bilder",
-    "setup": "Det ser ut til at du må sette opp LibrePhotos.",
+    "setup": "Det ser ut til at du må sette opp Lumarcade.",
     "gettingstarted": "Begynn"
   },
   "autoalbumgallery": {

@@ -1,14 +1,14 @@
 """Face regions against the thumbnail, for every way a file can be turned.
 
 An MWG-RS face region is relative to the image as stored, before the
-orientation a viewer applies to show it. LibrePhotos' faces live in the big
+orientation a viewer applies to show it. Lumarcade's faces live in the big
 thumbnail, which is the file as shown with the user's rotation
 (``local_orientation``) on top. Reading a region (``extract_from_exif``) and
 writing one (``get_face_region_tags``) convert between the two.
 
 A JPEG is shown under its EXIF Orientation. A HEIC or AVIF is shown under
 its HEIF ``irot``/``imir`` properties: libheif applies them and ignores the
-EXIF tag, which can disagree with them (LibrePhotos before #2297 wrote
+EXIF tag, which can disagree with them (Lumarcade before #2297 wrote
 rotations into the EXIF of HEIC originals, and so can any tool, #2615). These tests draw the
 region's rectangle into the stored pixels, render that mask the way the
 thumbnail renders the file, and compare it with the face box the scan reads
@@ -68,7 +68,7 @@ HEIC_CASES = [(o, o) for o in range(1, 9)] + [
     (2, 7),
 ]
 AVIF_CASES = [(1, 1), (6, 6), (5, 5), (1, 6), (6, 1), (7, 2)]
-# The user's rotations and flips in LibrePhotos.
+# The user's rotations and flips in Lumarcade.
 LOCAL_ORIENTATIONS = (1, 2, 5, 6, 8)
 
 

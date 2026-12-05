@@ -142,7 +142,7 @@ class WithoutOptingInTest(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response["Content-Type"], "application/json")
         self.assertIn(
-            f'filename="librephotos-error-report-{self.report.id}.json"',
+            f'filename="lumarcade-error-report-{self.report.id}.json"',
             response["Content-Disposition"],
         )
         self.assertEqual(json.loads(response.content), self.report.event)

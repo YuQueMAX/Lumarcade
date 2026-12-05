@@ -2,7 +2,7 @@
 
 uvicorn finds a taken port only after migrate, the sidecars and the job
 cluster have started, and reports it with SystemExit(3), which main()'s
-``except Exception`` let through: the tray icon flickered and LibrePhotos was
+``except Exception`` let through: the tray icon flickered and Lumarcade was
 gone without a word.
 """
 
@@ -100,7 +100,7 @@ class PortUnavailableMessageTest(SimpleTestCase):
                 "(python.exe, process ID 1234)."
             )
         )
-        self.assertIn("Close that program and start LibrePhotos again", message)
+        self.assertIn("Close that program and start Lumarcade again", message)
         self.assertIn('"librephotos.exe run --port 8080"', message)
         self.assertIn('"Using another port"', message)
 
@@ -118,7 +118,7 @@ class PortUnavailableMessageTest(SimpleTestCase):
         # WSAEACCES: a port in a range Hyper-V, WSL or Docker reserved.
         error = OSError(errno.EACCES, "access denied")
         message = self.message(None, error)
-        self.assertTrue(message.startswith("LibrePhotos cannot use port 8000"))
+        self.assertTrue(message.startswith("Lumarcade cannot use port 8000"))
         self.assertIn("access denied", message)
         self.assertIn("--port 8080", message)
 

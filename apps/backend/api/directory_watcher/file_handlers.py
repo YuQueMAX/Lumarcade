@@ -147,7 +147,7 @@ def _picture_verdict(photo: Photo | None, path: str) -> str:
     the timeline, so the stored perceptual hash decides.
 
     Videos have no cheap perceptual hash here, a photo that never got one has
-    nothing to compare against, and a photo that still carries a LibrePhotos
+    nothing to compare against, and a photo that still carries a Lumarcade
     rotation in ``local_orientation`` cannot be compared either: whether the
     file's own EXIF carries that rotation too depends on the format and on when
     it was rotated, so rendering it again may apply the rotation twice and the

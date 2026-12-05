@@ -1,6 +1,6 @@
 """Face regions under each EXIF orientation, pinned against libvips (#2292).
 
-A file stores face areas in the coordinates of the stored image; LibrePhotos'
+A file stores face areas in the coordinates of the stored image; Lumarcade's
 face boxes live in the thumbnail, which libvips' ``autorot()`` turned upright.
 ``region_to_display`` has to move a region exactly as ``autorot()`` moves the
 pixels under it, and ``region_to_stored`` has to undo that.

@@ -1,4 +1,4 @@
-"""One running standalone LibrePhotos per data folder (#2316).
+"""One running standalone Lumarcade per data folder (#2316).
 
 A second double-click used to start a second full instance while the first
 was still migrating: it truncated the first one's console.log, ran migrate on
@@ -44,7 +44,7 @@ class InstanceLockError(RuntimeError):
     """The lock file could not be opened, though nothing of ours holds it.
 
     The message box gets a sentence naming the file instead of a traceback:
-    the usual causes are a LibrePhotos that has not finished exiting and a
+    the usual causes are a Lumarcade that has not finished exiting and a
     security tool scanning the data folder.
     """
 
@@ -55,9 +55,9 @@ class InstanceLockError(RuntimeError):
 
 def lock_failure_message(path: str) -> str:
     return (
-        "LibrePhotos could not open its instance lock file:\n"
+        "Lumarcade could not open its instance lock file:\n"
         f"{path}\n\n"
-        "Another LibrePhotos may still be running, or a security tool is "
+        "Another Lumarcade may still be running, or a security tool is "
         "scanning that file.\n"
         "End any leftover librephotos.exe and try again."
     )
@@ -65,9 +65,9 @@ def lock_failure_message(path: str) -> str:
 
 def lock_failure_message_zh(path: str) -> str:
     return (
-        "无法打开 LibrePhotos 的实例锁文件：\n"
+        "无法打开 Lumarcade 的实例锁文件：\n"
         f"{path}\n\n"
-        "可能还有一个 LibrePhotos 在运行，或安全软件正在扫描该文件。\n"
+        "可能还有一个 Lumarcade 在运行，或安全软件正在扫描该文件。\n"
         "请结束残留的 librephotos.exe 后重试。"
     )
 

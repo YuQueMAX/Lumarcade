@@ -21,7 +21,7 @@ Pillow==13.0.0
 # the Perl distribution elsewhere (needs a perl on PATH).
 exiftool-bin @ https://github.com/LibrePhotos/librephotos/releases/download/windows-wheels-2026.09.16/exiftool_bin-13.57-py3-none-win_amd64.whl ; sys_platform == "win32"
 exiftool-bin @ https://github.com/LibrePhotos/librephotos/releases/download/windows-wheels-2026.09.16/exiftool_bin-13.57-py3-none-any.whl ; sys_platform != "win32"
-# ffmpeg + ffprobe 9.0.2: LibrePhotos' own minimal GPL build from
+# ffmpeg + ffprobe 9.0.2: Lumarcade's own minimal GPL build from
 # .github/workflows/ffmpeg-wheel.yml (sources pinned in scripts/ffmpeg/sources.json),
 # released as ffmpeg-bin-9.0.2. Other platforms need ffmpeg on PATH (brew install ffmpeg).
 ffmpeg-bin @ https://github.com/LibrePhotos/librephotos/releases/download/ffmpeg-bin-9.0.2/ffmpeg_bin-9.0.2-py3-none-win_amd64.whl ; sys_platform == "win32"

@@ -110,7 +110,7 @@
     "statusrescanphotostrue": "Berraztertzen",
     "statusrescanphotosfalse": "Berraztertu",
     "missingphotosbutton": "Kendu falta diren argazkiak",
-    "missingphotosdescription": "Azterketa bakoitzean LibrePhotosek fitxategiak lehengo tokian dauden edo mugitu diren egiaztatuko du. Falta badira, marka baten bidez jakinaraziko da.",
+    "missingphotosdescription": "Azterketa bakoitzean Lumarcadeek fitxategiak lehengo tokian dauden edo mugitu diren egiaztatuko du. Falta badira, marka baten bidez jakinaraziko da.",
     "faces": "Aurpegiak",
     "eventsalbums": "Momentuen albumak",
     "eventalbumsgenerate": "Sortu momentuen albumak",
@@ -273,7 +273,7 @@
     "placetree": "Tokien eskema",
     "dataviz": "Datuen bistaratzea",
     "dashboards": "Arbelak",
-    "name": "LibrePhotos",
+    "name": "Lumarcade",
     "people": "Jendea",
     "places": "Tokiak",
     "autoalbums": "Automatikoki sortutako albumak",
@@ -357,7 +357,7 @@
     "videos": "Bideoak"
   },
   "login": {
-    "name": "LibrePhotos",
+    "name": "Lumarcade",
     "errorbackend": "Ez dago konexiorik zerbitzariarekin; saia zaitez minutu batzuk geroago.",
     "erroremail": "Sartu baliozko ePosta helbidea.",
     "signup": "Eman izena",
@@ -623,7 +623,7 @@
     "days": "egun",
     "loading": "Kargatzen…",
     "photos": "argazkiak",
-    "setup": "LibrePhotos erabiltzen hasteko editatu zure erabiltzailearen direktorioa.",
+    "setup": "Lumarcade erabiltzen hasteko editatu zure erabiltzailearen direktorioa.",
     "gettingstarted": "Editatu erabiltzailea"
   },
   "faces": "Aurpegiak",

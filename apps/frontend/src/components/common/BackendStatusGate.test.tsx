@@ -86,7 +86,7 @@ beforeEach(() => {
   vi.useFakeTimers();
   stubs.get.mockReset();
   stubs.backendBack.mockReset();
-  document.title = "LibrePhotos";
+  document.title = "Lumarcade";
 });
 
 afterEach(async () => {
@@ -112,18 +112,18 @@ describe("BackendStatusGate", () => {
     await requestFails();
 
     expect(stubs.get).toHaveBeenCalledWith("/healthz/ready/");
-    expect(heading()).toBe("LibrePhotos is not answering");
+    expect(heading()).toBe("Lumarcade is not answering");
     // The page stays mounted under the screen, out of reach.
     expect(page()?.closest("[inert]")).not.toBeNull();
-    expect(document.title).toBe("Not answering · LibrePhotos");
-    expect(container.ownerDocument.activeElement?.textContent).toBe("LibrePhotos is not answering");
+    expect(document.title).toBe("Not answering · Lumarcade");
+    expect(container.ownerDocument.activeElement?.textContent).toBe("Lumarcade is not answering");
   });
 
   it.each([
-    [{ status: "updating" }, "LibrePhotos is updating", "Updating · LibrePhotos"],
-    [{ status: "starting" }, "LibrePhotos is starting", "Starting · LibrePhotos"],
+    [{ status: "updating" }, "Lumarcade is updating", "Updating · Lumarcade"],
+    [{ status: "starting" }, "Lumarcade is starting", "Starting · Lumarcade"],
     // Today's server, with its database down: no phase to name.
-    [{ status: "error", checks: {} }, "LibrePhotos is not answering", "Not answering · LibrePhotos"],
+    [{ status: "error", checks: {} }, "Lumarcade is not answering", "Not answering · Lumarcade"],
   ])("names what the server's 503 says (%j)", async (body, title, tab) => {
     stubs.get.mockRejectedValue(startup(body));
     await render();
@@ -136,8 +136,8 @@ describe("BackendStatusGate", () => {
   });
 
   it.each([
-    ["E001", "This LibrePhotos is too old to update in one step", "#old-releases"],
-    ["E002", "This database belongs to a newer LibrePhotos", "#downgrade"],
+    ["E001", "This Lumarcade is too old to update in one step", "#old-releases"],
+    ["E002", "This database belongs to a newer Lumarcade", "#downgrade"],
     ["E999", "The update could not finish", "#updating-screen"],
     [undefined, "The update could not finish", "#updating-screen"],
   ])("explains a failed update with reason code %s", async (reasonCode, title, anchor) => {
@@ -149,7 +149,7 @@ describe("BackendStatusGate", () => {
     const doc = container.ownerDocument;
     expect(heading()).toBe(title);
     expect(doc.querySelector("[role=alert]")).not.toBeNull();
-    expect(doc.title).toBe("Update failed · LibrePhotos");
+    expect(doc.title).toBe("Update failed · Lumarcade");
     const guide = [...doc.querySelectorAll("a")].find(link => link.textContent === "Open the upgrade guide");
     expect(guide?.getAttribute("href")).toBe(`https://docs.librephotos.com/docs/installation/upgrading${anchor}`);
   });
@@ -169,7 +169,7 @@ describe("BackendStatusGate", () => {
     vi.unstubAllGlobals();
 
     const text = writeText.mock.calls[0]?.[0] ?? "";
-    expect(text).toContain("LibrePhotos status: failed");
+    expect(text).toContain("Lumarcade status: failed");
     expect(text).toContain("Reason code: E002");
     expect(text).toContain("Version: 1.4.0");
     expect(text).toMatch(/Time: \d{4}-\d\d-\d\dT/);
@@ -184,7 +184,7 @@ describe("BackendStatusGate", () => {
 
     await act(() => vi.advanceTimersByTimeAsync(5000));
     expect(stubs.get).toHaveBeenCalledTimes(2);
-    expect(heading()).toBe("LibrePhotos is updating");
+    expect(heading()).toBe("Lumarcade is updating");
     expect(container.ownerDocument.body.textContent).toContain("Updating for 5 seconds");
 
     stubs.get.mockResolvedValue(HEALTHY);
@@ -194,7 +194,7 @@ describe("BackendStatusGate", () => {
     expect(page()?.closest("[inert]")).toBeNull();
     expect(invalidate).toHaveBeenCalledTimes(1);
     expect(stubs.backendBack).toHaveBeenCalledTimes(1);
-    expect(document.title).toBe("LibrePhotos");
+    expect(document.title).toBe("Lumarcade");
   });
 
   it("asks again at once on Check now", async () => {

@@ -10,7 +10,7 @@ import { reloadsForNewBuild } from "../newBuildReload";
 /** A page stuck in an error loop sends this many and then stops. */
 const MAX_REPORTS_PER_PAGE = 10;
 
-/** Messages that are browser noise rather than errors in LibrePhotos. */
+/** Messages that are browser noise rather than errors in Lumarcade. */
 const NOISE = [/ResizeObserver loop/, /^Script error\.?$/];
 
 type SentryClient = typeof import("./sentryClient");

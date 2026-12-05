@@ -119,7 +119,7 @@
     "transcodevideo": "Vždy překódovat videa",
     "off": "Vypnuto",
     "experimentalupdate": "Aktualizovat",
-    "missingphotosdescription": "Při každém skenování LibrePhotos zkontroluje, zda jsou soubory stále na stejném místě nebo zda byly přesunuty. Pokud chybí, jsou označeny jako chybějící.",
+    "missingphotosdescription": "Při každém skenování Lumarcade zkontroluje, zda jsou soubory stále na stejném místě nebo zda byly přesunuty. Pokud chybí, jsou označeny jako chybějící.",
     "eventsalbumsdescription": "Backendový server nejprve seskupí fotografie podle času pořízení. Pokud jsou pořízeny dvě po sobě jdoucí fotografie v rozmezí 12 hodin od sebe, jsou tyto dvě fotografie považovány za fotografie ze stejné akce. Po sestavení skupin tímto způsobem automaticky vygeneruje název pro toto album.",
     "confidencepercentage": "Důvěra: {{percentage}}%",
     "semanticsearchupdate": "Aktualizovat",
@@ -202,7 +202,7 @@
     "available": "Pracovník k dispozici! Můžete začít skenovat více fotografií, odvodit štítky tváří, automaticky vytvořit alba událostí nebo znovuvytvořit názvy alb automatických událostí."
   },
   "sidemenu": {
-    "name": "LibrePhotos",
+    "name": "Lumarcade",
     "withtimestamp": "S časovým razítkem",
     "withouttimestamp": "Bez časového razítka",
     "autoalbums": "Automaticky vytvořená alba",
@@ -276,7 +276,7 @@
     "errorusernameexists": "Uživatel s tímto uživatelským jménem již existuje.",
     "erroremail": "Zadejte platnou e-mailovou adresu.",
     "firsttimesetup": "První nastavení",
-    "name": "LibrePhotos",
+    "name": "Lumarcade",
     "errorusername": "Uživatelské jméno nesmí být prázdné!",
     "tagline": "Pohodlné místo pro vaše fotografie.",
     "usernamelabel": "Uživatelské jméno",
@@ -513,7 +513,7 @@
     "noimages": "Nenalezeny žádné obrázky",
     "days": "dny",
     "photos": "fotografie",
-    "setup": "Před používáním LibrePhotos, nastavte svůj adresář ke skenování."
+    "setup": "Před používáním Lumarcade, nastavte svůj adresář ke skenování."
   },
   "selectionactions": {
     "photoactions": "Akce pro fotografie",

@@ -38,7 +38,7 @@ class Keep(StrEnum):
     """What a change of many photos' rights leaves alone.
 
     ``any``: every value a photo has (only empty fields are filled);
-    ``file``: values the photo's file gives (a value set in LibrePhotos is
+    ``file``: values the photo's file gives (a value set in Lumarcade is
     replaced); ``none``: nothing, every photo gets the new value.
     """
 
@@ -49,7 +49,7 @@ class Keep(StrEnum):
 
 def replaces(keep: Keep, current: str | None, edited: bool) -> bool:
     """Whether a change under ``keep`` replaces the value ``current``, which
-    the user set in LibrePhotos when ``edited`` and the file gave otherwise."""
+    the user set in Lumarcade when ``edited`` and the file gave otherwise."""
     if not current or keep is Keep.NONE:
         return True
     return keep is Keep.FILE and edited
@@ -80,7 +80,7 @@ def single_line(value: str) -> str:
 
 def rights_from_file(metadata: PhotoMetadata) -> list[str]:
     """The rights fields of ``metadata`` whose value is the file's: set, and
-    not changed in LibrePhotos since the latest restore from file."""
+    not changed in Lumarcade since the latest restore from file."""
     edited = fields_edited_by_user_of([metadata.photo_id], RIGHTS_FIELDS).get(
         metadata.photo_id, set()
     )
@@ -198,7 +198,7 @@ def missing_any(fields: Iterable[str]) -> Q:
 
 
 def is_license(value: object) -> bool:
-    """Whether ``value`` is one of the licenses LibrePhotos knows."""
+    """Whether ``value`` is one of the licenses Lumarcade knows."""
     return value in PhotoLicense.values
 
 

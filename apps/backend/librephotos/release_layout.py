@@ -50,6 +50,12 @@ class ReleaseLayout:
     marker_inside: bool = True
     docs_page: str = "windows-standalone"
     install_type: str = "windows"
+    alternate_top_dir: str = ""
+    alternate_binary_name: str = ""
+
+    @property
+    def top_dirs(self) -> tuple[str, ...]:
+        return tuple(name for name in (self.top_dir, self.alternate_top_dir) if name)
 
     @property
     def archive_name(self) -> str:
@@ -71,9 +77,18 @@ class ReleaseLayout:
         return folder.joinpath(*self.binary_parts)
 
     def binary(self, folder: Path) -> Path:
+        names = [
+            name for name in (self.binary_name, self.alternate_binary_name) if name
+        ]
+        for name in names:
+            candidate = self.binary_folder(folder) / name
+            if candidate.is_file():
+                return candidate
         return self.binary_folder(folder) / self.binary_name
 
     def launcher(self, folder: Path) -> Path:
+        if self.launcher_parts == (self.binary_name,):
+            return self.binary(folder)
         return folder.joinpath(*self.launcher_parts)
 
     def program_folder(self, install_root: Path) -> Path:
@@ -96,6 +111,8 @@ WINDOWS = ReleaseLayout(
     top_dir="librephotos",
     binary_name="librephotos.exe",
     launcher_parts=("librephotos.exe",),
+    alternate_top_dir="Lumarcade",
+    alternate_binary_name="Lumarcade.exe",
 )
 
 

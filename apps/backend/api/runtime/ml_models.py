@@ -93,7 +93,7 @@ ML_MODELS: list[MlModel] = [
         # the one image-text model, for tags, semantic search and similar
         # photos alike. Exported to ONNX by scripts/build_openclip_onnx.py
         # (image tower fp32, text tower as its README says) and mirrored to
-        # the LibrePhotos Hugging Face repository; preprocess.json carries the
+        # the Lumarcade Hugging Face repository; preprocess.json carries the
         # preprocessing and logit scale the runtime reads.
         "id": 19,
         "name": "openclip_vitb32",
@@ -129,7 +129,7 @@ ML_MODELS: list[MlModel] = [
         # InsightFace buffalo_* and antelopev2 bundles are licensed for
         # NON-COMMERCIAL RESEARCH USE ONLY, so they deliberately stay on their
         # upstream github.com/deepinsight release URLs and are NOT mirrored to
-        # the LibrePhotos Hugging Face mirror.
+        # the Lumarcade Hugging Face mirror.
         "id": 5,
         "name": "buffalo_sc",
         "url": "https://github.com/deepinsight/insightface/releases/download/v0.7/buffalo_sc.zip",

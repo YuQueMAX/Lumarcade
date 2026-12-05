@@ -49,7 +49,7 @@ REBUILT_BY_0099 = sorted(
     {table for table, _ in squashed.SQLITE_FK_COLUMNS} - DROPPED_SINCE
 )
 
-# An image_hash as pre-UUID LibrePhotos wrote them: an MD5 plus the owner id.
+# An image_hash as pre-UUID Lumarcade wrote them: an MD5 plus the owner id.
 PRE_0099_IMAGE_HASH = "0123456789abcdef0123456789abcdef1"
 
 # The plain indexes 0099 added next to Django's own (the non-unique entries of

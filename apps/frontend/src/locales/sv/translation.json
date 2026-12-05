@@ -55,7 +55,7 @@
     "statusrescanphotostrue": "Söker igenom på nytt",
     "statusrescanphotosfalse": "Sök igenom på nytt",
     "missingphotosbutton": "Ta bort saknade bilder",
-    "missingphotosdescription": "Vid varje sökning kontrollerar LibrePhotos om filer har flyttats. Om filer saknas blir de markerade som saknade.",
+    "missingphotosdescription": "Vid varje sökning kontrollerar Lumarcade om filer har flyttats. Om filer saknas blir de markerade som saknade.",
     "eventsalbums": "Händelsalbum",
     "eventalbumsgenerate": "Skapa Händelsealbum",
     "eventalbumsregenerate": "Generera nya namn på Händelsealbum",
@@ -237,7 +237,7 @@
     "library": "Bibliotek"
   },
   "sidemenu": {
-    "name": "LibrePhotos",
+    "name": "Lumarcade",
     "withtimestamp": "Med tidsstämpel",
     "recentlyadded": "Nyligen tillagda",
     "hidden": "Dolda",
@@ -274,7 +274,7 @@
     "select": "Välj alla"
   },
   "defaultheader": {
-    "setup": "Det verkar som att du behöver konfigurera LibrePhotos.",
+    "setup": "Det verkar som att du behöver konfigurera Lumarcade.",
     "gettingstarted": "Ändra användare",
     "loading": "Laddar...",
     "noimages": "Inga bilder hittade",
@@ -369,7 +369,7 @@
     "password": "Lösenord",
     "errorusernameexists": "Det finns redan en användare med det användarnamnet.",
     "erroremail": "Ange en giltig e-postadress.",
-    "name": "LibrePhotos",
+    "name": "Lumarcade",
     "login": "Logga in",
     "passwordplaceholder": "Lösenord",
     "confirmpasswordplaceholder": "Bekräfta lösenordet",

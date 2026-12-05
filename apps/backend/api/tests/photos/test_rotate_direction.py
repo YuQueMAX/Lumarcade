@@ -1,6 +1,6 @@
 """Which way ``POST /api/photosedit/rotate/`` turns a photo (#2595).
 
-A positive ``angle`` turns the photo counter-clockwise as LibrePhotos shows
+A positive ``angle`` turns the photo counter-clockwise as Lumarcade shows
 it, a negative one clockwise. The web app's clockwise button sends ``-90``
 and every other client depends on the same sign, so this pins it against the
 rendered thumbnail rather than the stored orientation code.

@@ -24,13 +24,13 @@ LongRunningJob.  So a sub folder that happens to hold videos (``video/mp4``,
 entirety* and the user sees exactly the reported symptom: some folders import,
 others simply never appear.
 
-Those file types are not exotic to LibrePhotos - the local directory watcher
+Those file types are not exotic to Lumarcade - the local directory watcher
 indexes them (``api.photos.media_files.is_video`` / ``is_raw`` accept them, and
 ``File`` even has dedicated ``VIDEO`` / ``RAW_FILE`` types), so a photo that is
 indexed when it sits on a local disk is dropped when the very same photo sits
 in a Nextcloud sub folder.
 
-Expected behaviour: ``collect_photos`` collects every media file LibrePhotos
+Expected behaviour: ``collect_photos`` collects every media file Lumarcade
 can index, in every sub folder of the watch directory.
 """
 
@@ -119,7 +119,7 @@ class Issue631NextcloudSubFolderScanTest(SimpleTestCase):
     def test_sub_folder_of_videos_and_tiffs_is_not_skipped(self):
         """The reported symptom: photoset1 + photoset3 import, photoset2 does not.
 
-        photoset2 holds media LibrePhotos indexes happily from a local folder
+        photoset2 holds media Lumarcade indexes happily from a local folder
         (a video, a TIFF, a WebP) but that ``isValidNCMedia`` refuses.
         """
         nc = FakeNextcloudClient(
@@ -160,11 +160,11 @@ class Issue631NextcloudSubFolderScanTest(SimpleTestCase):
         )
 
     def test_raw_files_in_a_sub_folder_are_collected(self):
-        """LibrePhotos indexes RAW locally, so it must index RAW from Nextcloud."""
+        """Lumarcade indexes RAW locally, so it must index RAW from Nextcloud."""
         raw_path = "/nextcloud/photoset2/DSC_0001.NEF"
         self.assertTrue(
             is_raw(raw_path),
-            "precondition: LibrePhotos' own file model recognises this as RAW",
+            "precondition: Lumarcade's own file model recognises this as RAW",
         )
 
         nc = FakeNextcloudClient(

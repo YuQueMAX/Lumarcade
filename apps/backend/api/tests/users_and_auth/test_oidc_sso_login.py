@@ -5,7 +5,7 @@ Three things are worth guarding here, in rising order of consequence:
 * the public-URL plumbing, because behind the standard proxy the request cannot
   tell us the origin and a wrong ``redirect_uri`` breaks the flow outright;
 * the JWT bridge, because it is what turns an external identity into a
-  LibrePhotos credential;
+  Lumarcade credential;
 * the adapter policy, because getting it wrong means account takeover — linking
   an unverified provider email onto an existing account, or provisioning a
   privileged user.
@@ -91,7 +91,7 @@ def _configure_email():
     config = EmailConfig.load()
     config.provider = "custom"
     config.host = "smtp.example.com"
-    config.from_email = "LibrePhotos <no-reply@example.com>"
+    config.from_email = "Lumarcade <no-reply@example.com>"
     config.save()
 
 
@@ -350,7 +350,7 @@ class SSOConfigViewTest(TestCase):
 
 
 class JWTBridgeTest(TestCase):
-    """sso_finish is what makes an external login a LibrePhotos credential."""
+    """sso_finish is what makes an external login a Lumarcade credential."""
 
     def setUp(self):
         self.user = create_test_user(username="ssouser", email="sso@example.com")
@@ -445,7 +445,7 @@ class AdapterLinkingPolicyTest(TestCase):
         self.assertEqual(self._run(sociallogin), "email_ambiguous")
 
     def test_blank_idp_email_never_links(self):
-        """Many LibrePhotos accounts have no email; none of them is a match."""
+        """Many Lumarcade accounts have no email; none of them is a match."""
         create_test_user(username="alice", email="")
         sociallogin = _make_social_login(email="", verified=True)
 

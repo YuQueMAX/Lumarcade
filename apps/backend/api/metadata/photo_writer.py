@@ -1,4 +1,4 @@
-"""Writing a photo's LibrePhotos edits back to its file or XMP sidecar.
+"""Writing a photo's Lumarcade edits back to its file or XMP sidecar.
 
 Ratings, capture dates, captions, locations, tags (as keywords), rights
 (copyright, creator and license), face regions and rotations.
@@ -62,7 +62,7 @@ def write_target(user: User) -> bool | None:
     """Where ``user``'s edits are written back: None when they are not.
 
     None for "Write edits to files: Off" (the default, which keeps
-    LibrePhotos away from the user's files), else ``use_sidecar``: True for
+    Lumarcade away from the user's files), else ``use_sidecar``: True for
     the XMP sidecar, False for the media file. Every write path asks this
     instead of reading ``save_metadata_to_disk`` itself (#2293).
     """
@@ -80,7 +80,7 @@ def keeps_edits(photo: Photo) -> bool:
     Not for a local copy of a Nextcloud file (#2258): the next scan that finds
     the file changed on the server downloads it over the copy, and nothing is
     uploaded back, so the edit would be invisible in Nextcloud and then lost.
-    The edit stays in LibrePhotos either way.
+    The edit stays in Lumarcade either way.
     """
     main_file = photo.main_file
     return main_file is not None and not is_nextcloud_copy(main_file.path)
@@ -334,7 +334,7 @@ def write_location(photo: Photo, use_sidecar: bool) -> None:
 
     No position removes the location tags. Removing them from a sidecar
     leaves the position embedded in the original, which a fresh import reads
-    again; inside LibrePhotos the removal stays (``location_source``).
+    again; inside Lumarcade the removal stays (``location_source``).
 
     Raises ``MetadataWriteError`` when ExifTool did not write it.
     """
@@ -806,11 +806,11 @@ def _write_sidecar_orientation(photo: Photo) -> None:
 
     ``EXIF:Orientation`` cannot be stored in an ``.xmp``. An app that reads
     the sidecar takes its orientation instead of the original's own tag, so
-    the value is the one that shows the original the way LibrePhotos renders
+    the value is the one that shows the original the way Lumarcade renders
     it now (``exif_orientation_showing``): the orientation the original is
     shown under, which sidecar mode never changes, with the whole of
     ``local_orientation`` on top. Every rotate rewrites it from that same
-    base, so rotations do not pile up. LibrePhotos does not read it back
+    base, so rotations do not pile up. Lumarcade does not read it back
     (``SIDECAR_EQUIVALENTS``), so a rescan renders the photo as before.
 
     For a HEIC or AVIF that base is its irot/imir, not its EXIF Orientation,
@@ -867,7 +867,7 @@ def _fold_rotation_into_file(photo: Photo) -> None:
     if not renders_exif_orientation(path):
         logger.info(
             "%s is not rewritten: its format does not show an EXIF orientation, "
-            "so the rotation stays in LibrePhotos",
+            "so the rotation stays in Lumarcade",
             path,
         )
         return

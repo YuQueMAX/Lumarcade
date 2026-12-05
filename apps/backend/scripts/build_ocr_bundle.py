@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build PP-OCRv6 ONNX model bundles for LibrePhotos' offline model installer.
+"""Build PP-OCRv6 ONNX model bundles for Lumarcade's offline model installer.
 
 This script is checked in for reproducibility and is run **by hand** by a
 maintainer to (re)generate the ``ppocrv6_<tier>.tar.gz`` bundles that
@@ -240,7 +240,7 @@ def load_yaml(text: str) -> dict:
     backend environment as a transitive dependency of ``transformers``, and the
     real PaddleOCR ymls use anchors/aliases and nested block sequences that a
     hand-rolled parser would mis-read). It is NOT a server runtime dependency —
-    the running LibrePhotos backend never imports this script.
+    the running Lumarcade backend never imports this script.
     """
     try:
         import yaml  # type: ignore

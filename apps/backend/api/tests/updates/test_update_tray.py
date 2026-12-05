@@ -98,8 +98,8 @@ class TrayUpdatesTest(TestCase):
             self.tray.notified,
             [
                 (
-                    "LibrePhotos 1.4.0 is available",
-                    "Right-click the LibrePhotos icon to update.",
+                    "Lumarcade 1.4.0 is available",
+                    "Right-click the Lumarcade icon to update.",
                 )
             ],
         )
@@ -114,7 +114,7 @@ class TrayUpdatesTest(TestCase):
         self.updates.refresh()
         self.assertEqual(
             [title for title, _ in self.tray.notified],
-            ["LibrePhotos 1.4.0 is available", "LibrePhotos 1.6.0 is available"],
+            ["Lumarcade 1.4.0 is available", "Lumarcade 1.6.0 is available"],
         )
 
     def test_a_skipped_release_is_not_announced_but_still_in_the_menu(self):
@@ -131,7 +131,7 @@ class TrayUpdatesTest(TestCase):
             side_effect=lambda: check_for_updates(session_answering()),
         ):
             self.updates.check_now()
-        self.assertEqual(self.tray.notified[0][0], "LibrePhotos 1.4.0 is available")
+        self.assertEqual(self.tray.notified[0][0], "Lumarcade 1.4.0 is available")
         self.assertEqual(str(site_config.UPDATE_CHECK_NOTIFIED_RELEASE), "1.4.0")
         # That was the announcement: the hourly read does not repeat it.
         self.updates.refresh()
@@ -147,7 +147,7 @@ class TrayUpdatesTest(TestCase):
             self.updates.check_now()
         self.assertEqual(
             self.tray.notified,
-            [("LibrePhotos is up to date", "You have 1.4.0, the newest release.")],
+            [("Lumarcade is up to date", "You have 1.4.0, the newest release.")],
         )
 
     def test_check_now_survives_a_failure(self):
@@ -211,7 +211,7 @@ class CheckAnswerTest(TestCase):
         skip_release("1.5.0")
         status = update_status()
         self.assertIsNone(release_to_announce(status))
-        self.assertEqual(self.answer()[0], "LibrePhotos 1.5.0 is available")
+        self.assertEqual(self.answer()[0], "Lumarcade 1.5.0 is available")
         self.assertEqual(menu_entry(status), ("Update to 1.5.0 available...", "docs"))
 
 
@@ -244,7 +244,7 @@ class TrayMenuTest(TestCase):
         update, check = self.item(tray, 3), self.item(tray, 4)
         self.assertFalse(update.visible(update))
         self.assertFalse(check.visible(check))
-        self.assertEqual(self.item(tray, -1).text, "Quit LibrePhotos")
+        self.assertEqual(self.item(tray, -1).text, "Quit Lumarcade")
 
     def test_the_update_item_runs_its_action_off_the_menu_thread(self):
         tray = self.tray()
@@ -330,11 +330,11 @@ class MenuEntryTest(SimpleTestCase):
     def test_each_updater_state_has_its_item(self):
         self.assertEqual(
             self.entry(install_state("idle")),
-            ("Download LibrePhotos 1.4.0", "download"),
+            ("Download Lumarcade 1.4.0", "download"),
         )
         self.assertEqual(
             self.entry(install_state("failed", error="disk_full")),
-            ("Download LibrePhotos 1.4.0", "download"),
+            ("Download Lumarcade 1.4.0", "download"),
         )
         self.assertEqual(
             self.entry(
@@ -360,9 +360,9 @@ class MenuEntryTest(SimpleTestCase):
         self.assertEqual(
             failure_notice("1.4.0", "disk_full"),
             (
-                "LibrePhotos 1.4.0 could not be installed",
+                "Lumarcade 1.4.0 could not be installed",
                 "There is not enough free disk space next to the program folder: "
-                "LibrePhotos needs 3 GB.",
+                "Lumarcade needs 3 GB.",
             ),
         )
         self.assertIn("update by hand", failure_notice("1.4.0", "http_500")[1])
@@ -386,7 +386,7 @@ class TrayInstallTest(TestCase):
     def download(self):
         settled = Settled(self.updater)
         self.updates.refresh()
-        self.assertEqual(self.tray.label, "Download LibrePhotos 1.4.0")
+        self.assertEqual(self.tray.label, "Download Lumarcade 1.4.0")
         self.tray.choose()
         settled.wait()
 
@@ -397,9 +397,9 @@ class TrayInstallTest(TestCase):
         self.assertEqual(
             titles,
             [
-                "LibrePhotos 1.4.0 is available",
-                "Downloading LibrePhotos 1.4.0",
-                "LibrePhotos 1.4.0 is ready",
+                "Lumarcade 1.4.0 is available",
+                "Downloading Lumarcade 1.4.0",
+                "Lumarcade 1.4.0 is ready",
             ],
         )
         self.tray.choose()
@@ -425,12 +425,12 @@ class TrayInstallTest(TestCase):
         self.assertEqual(
             self.tray.notified[-1],
             (
-                "LibrePhotos 1.4.0 could not be installed",
+                "Lumarcade 1.4.0 could not be installed",
                 "This release has no checksums to check the download against. "
                 "Update by hand instead.",
             ),
         )
-        self.assertEqual(self.tray.label, "Download LibrePhotos 1.4.0")
+        self.assertEqual(self.tray.label, "Download Lumarcade 1.4.0")
 
     def test_refusals_are_notified(self):
         self.updates.refresh()
@@ -439,7 +439,7 @@ class TrayInstallTest(TestCase):
         ):
             self.updates.download("1.4.0")
         self.assertEqual(
-            self.tray.notified[-1][0], "LibrePhotos 1.4.0 could not be installed"
+            self.tray.notified[-1][0], "Lumarcade 1.4.0 could not be installed"
         )
         self.updates.restart()
         self.assertEqual(self.tray.notified[-1][0], "The update could not be installed")

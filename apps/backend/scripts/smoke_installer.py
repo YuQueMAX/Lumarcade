@@ -93,12 +93,12 @@ def start_menu_shortcut() -> Path:
         / "Windows"
         / "Start Menu"
         / "Programs"
-        / "LibrePhotos.lnk"
+        / "Lumarcade.lnk"
     )
 
 
 def desktop_shortcut() -> Path:
-    return Path(os.environ["USERPROFILE"]) / "Desktop" / "LibrePhotos.lnk"
+    return Path(os.environ["USERPROFILE"]) / "Desktop" / "Lumarcade.lnk"
 
 
 def uninstall_value(name: str) -> object:
@@ -126,7 +126,7 @@ def autostart_value() -> object:
 
     try:
         with winreg.OpenKey(winreg.HKEY_CURRENT_USER, RUN_KEY) as key:
-            return winreg.QueryValueEx(key, "LibrePhotos")[0]
+            return winreg.QueryValueEx(key, "Lumarcade")[0]
     except OSError:
         return None
 
@@ -268,8 +268,8 @@ def check_installed(version: str, where: str = "") -> None:
     }
     step(f"uninstall entry: {values}")
     check(values["DisplayVersion"] == version, f"DisplayVersion is not {version}")
-    check(values["DisplayName"] == "LibrePhotos", "DisplayName is not LibrePhotos")
-    check(values["Publisher"] == "LibrePhotos", "Publisher is not LibrePhotos")
+    check(values["DisplayName"] == "Lumarcade", "DisplayName is not Lumarcade")
+    check(values["Publisher"] == "Lumarcade", "Publisher is not Lumarcade")
     check(
         str(values["DisplayIcon"]).lower().endswith("librephotos.exe"),
         "DisplayIcon is not librephotos.exe",
@@ -472,7 +472,7 @@ def fresh_install(context: Context) -> None:
     environment, port = ports_environment(dict(os.environ), context.source)
     instance = Instance(layout, environment, port)
     app = instance.app(installed_program())
-    step(f"starting the installed LibrePhotos on port {port}")
+    step(f"starting the installed Lumarcade on port {port}")
     app.start(port)
     instance.wait_ready(app.running)
     user_id = instance.create_admin(app)
@@ -536,7 +536,7 @@ def uninstall(context: Context, data: Path) -> None:
         EXIT_TIMEOUT_SECONDS,
         "the update's finisher to exit",
     )
-    step(f"running LibrePhotos processes: {running_librephotos()}")
+    step(f"running Lumarcade processes: {running_librephotos()}")
     uninstaller = install_dir() / "unins000.exe"
     check(uninstaller.is_file(), "no uninstaller")
     command = [

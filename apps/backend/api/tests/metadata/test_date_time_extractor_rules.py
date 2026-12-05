@@ -103,7 +103,7 @@ class NumericTagValueTest(TestCase):
 
 
 class DefaultRulesOrderTest(TestCase):
-    """The default rules must be able to read back what LibrePhotos writes.
+    """The default rules must be able to read back what Lumarcade writes.
 
     A date edit is persisted as ``XMP:DateCreated`` (an EXIF date tag cannot be
     written into a sidecar, and overwriting ``EXIF:DateTimeOriginal`` would

@@ -3,7 +3,7 @@
 Another app (a geotagger, digiKam, darktable, Lightroom) stores the capture
 date, position, camera and lens of a photo it may not rewrite in an XMP
 sidecar, under the XMP names of those EXIF properties. ExifTool reports them
-as ``XMP:<Name>``, not under the ``EXIF:``/``Composite:`` names LibrePhotos
+as ``XMP:<Name>``, not under the ``EXIF:``/``Composite:`` names Lumarcade
 asks for, so the scan has to ask a sidecar by those names.
 """
 

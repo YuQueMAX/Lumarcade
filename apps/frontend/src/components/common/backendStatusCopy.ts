@@ -60,7 +60,7 @@ type SupportDetails = {
  */
 export function supportDetails({ readiness, version, address, time }: SupportDetails): string {
   return [
-    `LibrePhotos status: ${readiness.state}`,
+    `Lumarcade status: ${readiness.state}`,
     `Reason code: ${readiness.reasonCode ?? "none"}`,
     `Version: ${version ?? "unknown"}`,
     `Address: ${address}`,

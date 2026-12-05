@@ -189,7 +189,7 @@ export function EmailSettings(): React.JSX.Element {
                   <Text>{t("emailsettings.from_email")}</Text>
                 </Grid.Col>
                 <Grid.Col span={CONTROL_SPAN}>
-                  <TextInput placeholder="LibrePhotos <no-reply@example.org>" {...form.getInputProps("from_email")} />
+                  <TextInput placeholder="Lumarcade <no-reply@example.org>" {...form.getInputProps("from_email")} />
                 </Grid.Col>
 
                 {NEEDS_HOST.has(provider) && (

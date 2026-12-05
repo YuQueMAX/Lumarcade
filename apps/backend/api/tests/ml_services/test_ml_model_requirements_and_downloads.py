@@ -471,7 +471,7 @@ class ModelSourceUrlTest(TestCase):
 
     def test_insightface_models_stay_on_upstream_github(self):
         # buffalo_* and antelopev2 are NON-COMMERCIAL-RESEARCH licensed, so they
-        # must never be moved onto the LibrePhotos mirror. This test fails loudly
+        # must never be moved onto the Lumarcade mirror. This test fails loudly
         # if someone re-points them.
         for name in ("buffalo_sc", "buffalo_s", "buffalo_m", "buffalo_l", "antelopev2"):
             self.assertIn(

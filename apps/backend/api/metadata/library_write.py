@@ -3,11 +3,11 @@
 "Write edits to files" only writes the edits made after it was turned on.
 This job writes what the database already holds for a user's photos, through
 the same writers the live edits use (``api.metadata.photo_writer``): each
-write is verified and recorded as LibrePhotos' own, so the next scan does not
+write is verified and recorded as Lumarcade's own, so the next scan does not
 read the photo again for it (#2678).
 
 Only a value that says something is written: a rating above 0, a date or
-position set by hand, a turn, a caption, tags, rights set in LibrePhotos
+position set by hand, a turn, a caption, tags, rights set in Lumarcade
 (#425), faces. A photo with none of the chosen kinds is not part of the job,
 so an unrated library gets no sidecar per photo. ``manage.py save_metadata`` writes through ``write_photos``
 as well.
@@ -103,7 +103,7 @@ WRITE_TYPES: dict[str, WriteType] = {
         write_location,
     ),
     "keywords": WriteType(Q(tags__isnull=False), _write_keywords),
-    # Rights set in LibrePhotos (#425), by hand or from the owner's default.
+    # Rights set in Lumarcade (#425), by hand or from the owner's default.
     "rights": WriteType(
         Q(metadata_edits__field_name__in=RIGHTS_FIELDS), FIELD_WRITERS["rights"]
     ),

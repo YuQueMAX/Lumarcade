@@ -22,7 +22,7 @@ type RewindModalProps = Readonly<{
 /**
  * Rewind: the user's year in photos, a few story-like slides with a progress bar on top. The
  * arrows, the buttons beside the card and a click on the card move between the slides; Escape, the
- * close button and the overlay close it. The last slide asks admins to sponsor LibrePhotos (when the
+ * close button and the overlay close it. The last slide asks admins to sponsor Lumarcade (when the
  * server allows it) and everyone else to star it.
  */
 export function RewindModal({ year, onClose }: RewindModalProps) {

@@ -241,7 +241,7 @@ class Installer:
 
     def state(self, latest: str | None = None, current: str = "") -> InstallState:
         """The state now. ``latest``, the newest release, counts as ready
-        when an earlier run of LibrePhotos prepared it already."""
+        when an earlier run of Lumarcade prepared it already."""
         self._current = current
         with self._lock:
             now = self._now
@@ -348,7 +348,7 @@ class Installer:
         return self._moves.move if self._moves is not None else None
 
     def restart(self) -> InstallState:
-        """Hand over to the prepared release: LibrePhotos quits and the new
+        """Hand over to the prepared release: Lumarcade quits and the new
         release starts in its place."""
         with self._lock:
             kind, version = self._now.kind, self._now.version or ""

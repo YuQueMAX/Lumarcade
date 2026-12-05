@@ -65,7 +65,7 @@ function saveFailed(serverMessage: string | null) {
 }
 
 /**
- * An edit saved in LibrePhotos that ExifTool could not write to the file or its sidecar (#2564), with
+ * An edit saved in Lumarcade that ExifTool could not write to the file or its sidecar (#2564), with
  * the server's reason. It stays until closed, and one is up at a time, so rotating ten HEIC photos
  * does not stack ten of them.
  */

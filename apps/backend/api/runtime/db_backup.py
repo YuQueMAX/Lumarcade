@@ -52,7 +52,7 @@ _UNSAFE_NAME_CHARS = re.compile(r"[^A-Za-z0-9._-]+")
 
 
 class BackupError(Exception):
-    """No backup was made. The message is meant for the person running LibrePhotos."""
+    """No backup was made. The message is meant for the person running Lumarcade."""
 
 
 @dataclass(frozen=True)
@@ -208,7 +208,7 @@ def ensure_free_space(source: Path, directory: Path) -> None:
         f"There is not enough free disk space to back up the database before "
         f"updating it: {human_size(needed)} is needed on {where} and "
         f"{human_size(free)} is free. Free some disk space on {where} and "
-        f"start LibrePhotos again."
+        f"start Lumarcade again."
     )
 
 
@@ -337,7 +337,7 @@ def backup_database(
     """
     if connection.vendor != "sqlite":
         return (
-            f"LibrePhotos only backs up SQLite databases. Back up "
+            f"Lumarcade only backs up SQLite databases. Back up "
             f"{connection.display_name} with its own tools (pg_dump, see the "
             f"upgrading docs)."
         )

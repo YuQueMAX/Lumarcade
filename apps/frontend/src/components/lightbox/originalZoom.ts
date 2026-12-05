@@ -98,7 +98,7 @@ export function originalZoomPlan(input: OriginalZoomInput): OriginalZoomPlan {
   const edited = editedPlan(details, input);
   if (edited) return edited;
   if (!DRAWABLE_TYPES.has(mime)) return { kind: "preview", reason: PREVIEW_REASONS[mime] ?? "other" };
-  // The browser draws the file as it is, without the turn the user gave it in LibrePhotos.
+  // The browser draws the file as it is, without the turn the user gave it in Lumarcade.
   if (input.rotatedHere || (details.local_orientation ?? 1) !== 1) return { kind: "preview", reason: "rotated" };
   const size = knownSize(details);
   return biggerThan(size, input.thumbnailSize) ? { kind: "load" } : { kind: "original", size };

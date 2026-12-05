@@ -1,10 +1,10 @@
 """``POST /api/photosedit/rotate/`` against what a viewer makes of the file.
 
 ``Photo.local_orientation`` numbers its turns like EXIF Orientation but draws
-6 and 8 the other way round (#2595), so every value that leaves LibrePhotos
+6 and 8 the other way round (#2595), so every value that leaves Lumarcade
 for the file has to be converted, never copied. These tests rotate through
 the API, both ways, in both write modes, from an upright photo and from one
-shot in portrait (EXIF 6), and compare LibrePhotos' regenerated thumbnail
+shot in portrait (EXIF 6), and compare Lumarcade's regenerated thumbnail
 with libvips' ``autorot()`` of the original under the orientation a viewer
 reads: the sidecar's ``XMP-tiff:Orientation`` when there is one, the file's
 own EXIF Orientation otherwise. They also check the size the photo is shown
@@ -141,7 +141,7 @@ class RotateEndpointRoundTripTest(RealExifToolTestCase):
 
     def test_a_face_labelled_on_a_turned_photo_is_written_where_it_is(self):
         """The region in the sidecar covers, in the stored image, the same
-        quadrant the face box covers in the thumbnail LibrePhotos shows."""
+        quadrant the face box covers in the thumbnail Lumarcade shows."""
         for start in (None, 6):
             for angle in (LEFT, RIGHT):
                 with self.subTest(start=start, angle=angle):

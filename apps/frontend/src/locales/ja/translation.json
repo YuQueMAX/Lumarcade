@@ -23,7 +23,7 @@
     "email": "メールアドレス",
     "emailplaceholder": "メールアドレス",
     "language": "言語を選択",
-    "languagedescription": "翻訳がある場合、LibrePhotosが写真内で見つけた被写体の名前にも反映されます。検索は引き続き英語名で被写体を見つけます。",
+    "languagedescription": "翻訳がある場合、Lumarcadeが写真内で見つけた被写体の名前にも反映されます。検索は引き続き英語名で被写体を見つけます。",
     "german": "ドイツ語",
     "english": "英語",
     "catalan": "カタルーニャ語",
@@ -113,7 +113,7 @@
     "rescanphotosdescription": "すべてのファイルを再スキャン",
     "missingphotos": "見つからない写真",
     "missingphotosbutton": "見つからない写真を削除",
-    "missingphotosdescription": "スキャンのたびに、LibrePhotosはファイルが同じ場所にあるか、移動されたかを確認します。見つからない場合は、その旨をマークします。",
+    "missingphotosdescription": "スキャンのたびに、Lumarcadeはファイルが同じ場所にあるか、移動されたかを確認します。見つからない場合は、その旨をマークします。",
     "eventsalbums": "イベントアルバム",
     "eventalbumsgenerate": "イベントアルバムを生成",
     "eventsalbumsdescription": "バックエンドサーバーは、まず撮影日時で写真をグループ化します。連続する2枚の写真が12時間以内に撮影されていれば、同じイベントの写真とみなします。このようにまとめた後、アルバムのタイトルが自動的に生成されます。",
@@ -201,9 +201,9 @@
       "mediafile": "メディアファイルに保存"
     },
     "writeedits": {
-      "off": "編集内容はLibrePhotosに残ります。ファイルは変更されません。",
+      "off": "編集内容はLumarcadeに残ります。ファイルは変更されません。",
       "sidecar": "写真の横に .xmp ファイルとして{{fields}}を書き込みます。写真本体は変更されません。",
-      "mediafile": "{{fields}}を写真ファイル自体に書き込みます。元のファイルが変更されるため、バックアップを取っておいてください。回転はJPEG、PNG、TIFF、WebPファイルにだけ書き込まれます。HEIC、AVIF、RAWなどの他の形式では、回転はLibrePhotos内に保持されます。",
+      "mediafile": "{{fields}}を写真ファイル自体に書き込みます。元のファイルが変更されるため、バックアップを取っておいてください。回転はJPEG、PNG、TIFF、WebPファイルにだけ書き込まれます。HEIC、AVIF、RAWなどの他の形式では、回転はLumarcade内に保持されます。",
       "fields": {
         "rating": "評価",
         "date": "日付",
@@ -216,11 +216,11 @@
     },
     "writeexisting": {
       "title": "既存の編集内容をファイルに書き込む",
-      "sidecar_one": "この設定をオンにする前に行った編集は、LibrePhotosにだけ残っています。これは、{{count}}枚の写真の{{fields}}をその .xmp ファイルに書き込みます。",
-      "sidecar_other": "この設定をオンにする前に行った編集は、LibrePhotosにだけ残っています。これは、{{count}}枚の写真の{{fields}}をそれぞれの .xmp ファイルに書き込みます。",
-      "mediafile_one": "この設定をオンにする前に行った編集は、LibrePhotosにだけ残っています。これは、{{count}}枚の写真の{{fields}}を写真ファイル自体に書き込みます。",
-      "mediafile_other": "この設定をオンにする前に行った編集は、LibrePhotosにだけ残っています。これは、{{count}}枚の写真の{{fields}}を写真ファイル自体に書き込みます。",
-      "nothing": "書き込む編集内容がありません。LibrePhotosで評価、日付、回転、キャプション、タグ、位置情報、権利情報は設定されていません。",
+      "sidecar_one": "この設定をオンにする前に行った編集は、Lumarcadeにだけ残っています。これは、{{count}}枚の写真の{{fields}}をその .xmp ファイルに書き込みます。",
+      "sidecar_other": "この設定をオンにする前に行った編集は、Lumarcadeにだけ残っています。これは、{{count}}枚の写真の{{fields}}をそれぞれの .xmp ファイルに書き込みます。",
+      "mediafile_one": "この設定をオンにする前に行った編集は、Lumarcadeにだけ残っています。これは、{{count}}枚の写真の{{fields}}を写真ファイル自体に書き込みます。",
+      "mediafile_other": "この設定をオンにする前に行った編集は、Lumarcadeにだけ残っています。これは、{{count}}枚の写真の{{fields}}を写真ファイル自体に書き込みます。",
+      "nothing": "書き込む編集内容がありません。Lumarcadeで評価、日付、回転、キャプション、タグ、位置情報、権利情報は設定されていません。",
       "off": "先に上の「サイドカーに保存」または「メディアファイルに保存」をオンにしてください。",
       "unsaved": "先に変更を保存してください。保存された設定で書き込まれます。",
       "button": "今すぐ書き込む",
@@ -249,11 +249,11 @@
       "photos_other": "{{count}}枚の写真",
       "sidecartitle_one": "{{count}}個のサイドカーファイルに書き込みますか？",
       "sidecartitle_other": "{{count}}個のサイドカーファイルに書き込みますか？",
-      "sidecarmessage": "LibrePhotosは、これらを各写真の横の .xmp ファイル（例: IMG_2041.jpg.xmp）に書き込みます。写真本体は変更されません。",
+      "sidecarmessage": "Lumarcadeは、これらを各写真の横の .xmp ファイル（例: IMG_2041.jpg.xmp）に書き込みます。写真本体は変更されません。",
       "sidecarconfirm": "ファイルに書き込む",
       "mediafiletitle_one": "元のファイル{{count}}個を変更しますか？",
       "mediafiletitle_other": "元のファイル{{count}}個を変更しますか？",
-      "mediafilemessage": "LibrePhotosは、これらを写真ファイル自体に書き込みます。元のファイルのバックアップを取っておいてください。",
+      "mediafilemessage": "Lumarcadeは、これらを写真ファイル自体に書き込みます。元のファイルのバックアップを取っておいてください。",
       "mediafileconfirm": "元のファイルに書き込む"
     },
     "favoriteupdate": "更新",
@@ -275,7 +275,7 @@
     "slideshowinterval": "スライドショーの初期間隔",
     "slideshowintervaldesc": "スライドショーで次の画像に進むまで、各画像を表示する初期時間",
     "showwhatsnew": "アップデート後に新機能を表示",
-    "showwhatsnewdesc": "LibrePhotosが更新されると、新しいバージョンのハイライトを示す小さなカードが一度表示されます。アカウントメニューの「新機能」からいつでも表示できます。",
+    "showwhatsnewdesc": "Lumarcadeが更新されると、新しいバージョンのハイライトを示す小さなカードが一度表示されます。アカウントメニューの「新機能」からいつでも表示できます。",
     "duplicatesensitivity": "重複検出の感度",
     "duplicatesensitivityhelp": "2枚の写真がどの程度似ていれば重複とみなすかを変更します。「厳密」はほぼ同一の写真だけに一致します。「緩め」は多くの写真に一致しますが、誤検出が起こることがあります。",
     "sensitivity": {
@@ -345,9 +345,9 @@
     "cluster_selection_epsilon_help": "顔がこの距離以内に近いクラスターを統合します。値を大きくすると、同じ人物のクラスターがより多く統合されます。「とても高い」にすると、兄弟などよく似た人物も統合されることがあります。",
     "save_face_tags_to_disk": "顔のタグを画像ファイルに書き込む",
     "save_face_tags_to_disk_help": "顔に名前を付けると、その名前と顔の領域がXMPの領域タグとして書き込まれ、名前がキーワードに追加されます。書き込み先は「ファイルへの編集内容の書き込み」で選んだサイドカーまたは写真ファイルです。Lightroom、digiKam、XnViewで読み取れます。",
-    "save_face_tags_to_disk_needs_sync": "「ファイルへの編集内容の書き込み」で「サイドカーに保存」または「メディアファイルに保存」をオンにする必要があります。その設定がオフの間、LibrePhotosはファイルに書き込みません。",
+    "save_face_tags_to_disk_needs_sync": "「ファイルへの編集内容の書き込み」で「サイドカーに保存」または「メディアファイルに保存」をオンにする必要があります。その設定がオフの間、Lumarcadeはファイルに書き込みません。",
     "captioncontext": "キャプションの文脈",
-    "captioncontextenable": "LibrePhotosが写真について把握している情報をキャプションモデルに伝える",
+    "captioncontextenable": "Lumarcadeが写真について把握している情報をキャプションモデルに伝える",
     "addperson": "キャプションで認識された人物の名前を使う",
     "addlocation": "キャプションに写真の撮影場所を含める",
     "all_rules_in_use": "すべてのルールが使用中です",
@@ -402,7 +402,7 @@
   },
   "checkfilecontents": {
     "title": "ファイルの内容を確認",
-    "intro": "すべてのファイルを読み直し、LibrePhotosの記録と比較します。内容が変わったファイルは再インポートされます。編集内容、アルバム、評価は残ります。",
+    "intro": "すべてのファイルを読み直し、Lumarcadeの記録と比較します。内容が変わったファイルは再インポートされます。編集内容、アルバム、評価は残ります。",
     "users": "ユーザー",
     "allusers": "すべてのユーザー",
     "folder": "このフォルダのみ",
@@ -440,7 +440,7 @@
     "namedfacesremoved_one": "名前付きの顔を{{count}}件削除",
     "namedfacesremoved_other": "名前付きの顔を{{count}}件削除",
     "nothingchanged": "すべてのファイルが一致しています",
-    "nothingchangeddescription": "すべてのファイルの内容は、LibrePhotosの記録と一致しています。再インポートは行われませんでした。"
+    "nothingchangeddescription": "すべてのファイルの内容は、Lumarcadeの記録と一致しています。再インポートは行われませんでした。"
   },
   "modalalbum": {
     "title": "アルバムに追加",
@@ -497,7 +497,7 @@
     "publicsharingdesc": "リンクを持つ人は、このアルバムを閲覧できます。",
     "showsettings": "設定を表示",
     "hidesettings": "設定を隠す",
-    "sharewithusers": "LibrePhotosのユーザーと共有",
+    "sharewithusers": "Lumarcadeのユーザーと共有",
     "sharewithusersdesc": "このサーバー上の特定のユーザーを招待して、アルバムにアクセスさせます。",
     "done": "完了"
   },
@@ -569,7 +569,7 @@
     "menu": "共有…",
     "title": "{{name}} を共有",
     "intro": "選んだ人は、あなたが {{name}} とラベル付けした写真を、日付とともに今後も含めて見られます。共有後にラベル付けした写真は、あなたが確認するまで保留されます。顔認識が候補として挙げただけの顔は、決して共有されません。",
-    "shareWith": "LibrePhotosのユーザーと共有",
+    "shareWith": "Lumarcadeのユーザーと共有",
     "accessFor": "{{name}} にこれらの写真を見せる",
     "whatTheySee": "表示される内容",
     "location": "写真が撮影された場所",
@@ -676,7 +676,7 @@
     "mediafile": "メディアファイルに保存"
   },
   "sidemenu": {
-    "name": "LibrePhotos",
+    "name": "Lumarcade",
     "withtimestamp": "日時あり",
     "withouttimestamp": "日時なし",
     "withoutlocation": "位置情報なし",
@@ -993,7 +993,7 @@
     "allexcluded_other": "{{total, number}}件すべて選択中（{{count, number}}件を除く）"
   },
   "defaultheader": {
-    "welcome": "LibrePhotosへようこそ",
+    "welcome": "Lumarcadeへようこそ",
     "setup": "スキャンするフォルダを設定して、写真ライブラリの整理を始めましょう。",
     "gettingstarted": "ライブラリを設定",
     "loading": "読み込み中…",
@@ -1177,9 +1177,9 @@
       "noMentionResults": "結果がありません",
       "tagsSaveFailed": "タグを保存できませんでした。もう一度お試しください。",
       "writeback": {
-        "sidecar": "LibrePhotosに保存し、サイドカーファイルにも書き込みました。",
-        "file": "LibrePhotosに保存し、写真ファイルにも書き込みました。",
-        "none": "LibrePhotosにのみ保存しました。",
+        "sidecar": "Lumarcadeに保存し、サイドカーファイルにも書き込みました。",
+        "file": "Lumarcadeに保存し、写真ファイルにも書き込みました。",
+        "none": "Lumarcadeにのみ保存しました。",
         "settings": "設定"
       },
       "save": "保存",
@@ -1347,7 +1347,7 @@
       "remedylabels": "このパスのモードビットでは、Webサーバーがファイルを読み取れるため、権限は問題ではありません。代わりに、SELinux または AppArmor のラベル付けを確認してください（バインドマウントには :z または :Z が必要な場合があります）。また、ユーザーIDを変換するコンテナランタイム、または上記のIDでWebサーバーが動作していない再構築済みのプロキシイメージも確認してください。",
       "copy": "このレポートをコピー",
       "copied": "コピーしました",
-      "copyheading": "LibrePhotos - この動画を再生できませんでした",
+      "copyheading": "Lumarcade - この動画を再生できませんでした",
       "formatnoconversion": "ファイルは正常に届いているため、ブラウザがデコードできない形式です。ここでは再生用に変換できません。別のブラウザで開いてみてください。"
     },
     "category": {
@@ -1624,7 +1624,7 @@
     "deletedNext": "次回の定期クリーンアップで完全に削除されます"
   },
   "login": {
-    "name": "LibrePhotos",
+    "name": "Lumarcade",
     "login": "ログイン",
     "signin": "サインイン",
     "username": "ユーザー名",
@@ -1650,21 +1650,21 @@
     "rememberme": "ログイン状態を保持",
     "remembermehint_one": "このブラウザで {{count}} 日間ログイン状態を維持します。共有のコンピューターではオフのままにしてください。",
     "remembermehint_other": "このブラウザで {{count}} 日間ログイン状態を維持します。共有のコンピューターではオフのままにしてください。",
-    "setuptitle": "LibrePhotos をセットアップ",
+    "setuptitle": "Lumarcade をセットアップ",
     "setupstepaccount": "アカウント",
     "setupstepsettings": "設定",
     "setupsteplibrary": "ライブラリ",
     "createadmin": "管理者アカウントを作成",
     "setupadmin": "このサーバーの管理者アカウントを作成します。",
-    "setupdatadirectory": "LibrePhotos が写真をスキャンするフォルダを選択してください。",
+    "setupdatadirectory": "Lumarcade が写真をスキャンするフォルダを選択してください。",
     "sso": {
       "divider": "または",
       "button": "SSO でサインイン",
-      "errorsignupdisabled": "このアカウントは LibrePhotos に登録されていません。管理者に作成を依頼するか、SSO でのサインアップを許可してもらってください。",
+      "errorsignupdisabled": "このアカウントは Lumarcade に登録されていません。管理者に作成を依頼するか、SSO でのサインアップを許可してもらってください。",
       "erroremailnotverified": "ID プロバイダーがこのメールアドレスを確認していないため、サインインに使用できません。",
       "errornotauthenticated": "サインインが完了しませんでした。もう一度お試しください。",
       "errorpublicurlnotconfigured": "シングルサインオンの設定が完了していません。管理者がこのサーバーの公開 URL（FRONTEND_BASE_URL）を設定する必要があります。",
-      "erroremailambiguous": "このメールアドレスを使用している LibrePhotos アカウントが複数あります。管理者に修正を依頼してください。",
+      "erroremailambiguous": "このメールアドレスを使用している Lumarcade アカウントが複数あります。管理者に修正を依頼してください。",
       "errorprovidercancelled": "ID プロバイダーでサインインがキャンセルされました。",
       "errorprovider": "ID プロバイダーでサインインを完了できませんでした。詳細はサーバーのログを確認してください。",
       "errorunknown": "シングルサインオンに失敗しました。もう一度お試しいただくか、パスワードでログインしてください。",
@@ -2190,7 +2190,7 @@
     "feature_locked": "ロック済み",
     "feature_locked_description": "サーバー設定によりオフになっています: <code>{{variable}}=false</code>。使うには、composeファイルまたは.envファイルで変更してから再起動してください。",
     "updatecheck": "新しいリリースを確認",
-    "updatecheck_description": "LibrePhotosは1日に1回github.comに最新リリースを問い合わせ、新しいバージョンがあれば管理者に通知します。このサーバーに関する情報は一切送信されません。写真、ユーザーデータ、インスタンスIDのいずれも含みません。",
+    "updatecheck_description": "Lumarcadeは1日に1回github.comに最新リリースを問い合わせ、新しいバージョンがあれば管理者に通知します。このサーバーに関する情報は一切送信されません。写真、ユーザーデータ、インスタンスIDのいずれも含みません。",
     "whatsnew": "アップデート後にユーザーへ新機能を表示",
     "whatsnew_description": "アップデート後、各ユーザーには新バージョンの主なポイントを示す小さなカードが一度表示されます。ユーザーは自分の設定でオフにすることもできます。",
     "supportprompts": "管理者にLibrePhotosの支援を依頼",
@@ -2198,10 +2198,10 @@
     "rewind": "クリスマス頃にRewindを表示",
     "rewind_description": "12月20日から1月6日までの間、各ユーザーは自分の1年間の写真を一度見られます。その期間中は、アカウントメニューからいつでも開けます。",
     "updatecheck_locked": "サーバー設定によりオフになっています: <code>UPDATE_CHECK=false</code>。使うには、composeファイルまたは.envファイルで変更してから再起動してください。",
-    "updatecheck_off": "オフ。LibrePhotosはgithub.comに接続しません。",
+    "updatecheck_off": "オフ。Lumarcadeはgithub.comに接続しません。",
     "updatecheck_development": "開発版ビルド（コミット {{hash}}）: 比較するリリースがないため、確認は行われません。",
     "updatecheck_not_checked": "まだ確認していません。最初の確認はバックグラウンドで実行されます。",
-    "updatecheck_failed": "前回の確認（{{when}}）は失敗しました（{{error}}）。LibrePhotosは明日再試行します。",
+    "updatecheck_failed": "前回の確認（{{when}}）は失敗しました（{{error}}）。Lumarcadeは明日再試行します。",
     "updatecheck_up_to_date": "最新です。{{current}}が最新リリースです。確認日時: {{when}}。",
     "updatecheck_available": "{{latest}}が利用可能です。確認日時: {{when}}。",
     "updatecheck_skipped": "{{latest}}が利用可能ですが、スキップされています。確認日時: {{when}}。",
@@ -2215,8 +2215,8 @@
     "sso_label_description": "ログインページのボタンに表示される文字です。",
     "sso_label_too_long": "最大{{max}}文字です。",
     "sso_allow_signup": "シングルサインオンでの新規登録を許可",
-    "sso_allow_signup_description": "SSOで初めてサインインしたとき、メールアドレスが一致するアカウントがなければ、LibrePhotosがアカウントを作成します。オフの場合、既存のアカウントだけがサインインできます。",
-    "sso_signup_needs_email": "LibrePhotosはプロバイダのメールアドレスを信頼できないため、メールが設定されるまで、SSOでの新規登録は閉じたままです。",
+    "sso_allow_signup_description": "SSOで初めてサインインしたとき、メールアドレスが一致するアカウントがなければ、Lumarcadeがアカウントを作成します。オフの場合、既存のアカウントだけがサインインできます。",
+    "sso_signup_needs_email": "Lumarcadeはプロバイダのメールアドレスを信頼できないため、メールが設定されるまで、SSOでの新規登録は閉じたままです。",
     "sso_set_up_email": "メールを設定",
     "sso_providers": "プロバイダ: {{names}}。追加や変更は<admin>Django管理画面</admin>・<guide>シングルサインオンのガイド</guide>から行えます",
     "sso_provider_not_attached": "{{name}}（このサイトに未接続）",
@@ -2855,7 +2855,7 @@
     "daterulesappliedtitle": "日付ルールを適用しました",
     "daterulesfailed": "日付ルールを適用できませんでした。詳細はジョブの一覧で確認できます。",
     "daterulesfailedtitle": "日付ルールを適用できませんでした",
-    "writemetadatastarted": "編集内容をファイルに書き込んでいます。ジョブの一覧で進行状況を確認できます。LibrePhotos はそのまま使い続けられます。",
+    "writemetadatastarted": "編集内容をファイルに書き込んでいます。ジョブの一覧で進行状況を確認できます。Lumarcade はそのまま使い続けられます。",
     "writemetadatastartedtitle": "メタデータをファイルに書き込んでいます",
     "writemetadatawritten_one": "{{count}} 枚の写真を書き込みました。",
     "writemetadatawritten_other": "{{count}} 枚の写真を書き込みました。",
@@ -2906,9 +2906,9 @@
     "requestfailedtitle": "変更を保存できませんでした",
     "requestfailed": "サーバーが応答しないか、変更を拒否しました。しばらくしてからもう一度お試しください。",
     "notwrittentofiletitle": "ファイルに書き込まれていません",
-    "notwrittentofile": "LibrePhotos には保存されましたが、ファイルには書き込まれませんでした: {{reason}}",
+    "notwrittentofile": "Lumarcade には保存されましたが、ファイルには書き込まれませんでした: {{reason}}",
     "parseerrortitle": "サーバーの応答を読み取れませんでした",
-    "parseerror": "このページの一部が表示されていない可能性があります。LibrePhotos を最近更新した場合は、ページを再読み込みしてください。",
+    "parseerror": "このページの一部が表示されていない可能性があります。Lumarcade を最近更新した場合は、ページを再読み込みしてください。",
     "datechangedtitle": "日時を変更しました",
     "datechanged_one": "{{count}} 枚の写真の日付が新しくなりました。",
     "datechanged_other": "{{count}} 枚の写真の日付が新しくなりました。",
@@ -3678,37 +3678,37 @@
   },
   "backendStatus": {
     "updating": {
-      "title": "LibrePhotos を更新しています",
+      "title": "Lumarcade を更新しています",
       "text": "写真は安全です。大きなライブラリでは数分かかることがあります。このページは自動的に再読み込みされます。",
-      "tab": "更新中 · LibrePhotos"
+      "tab": "更新中 · Lumarcade"
     },
     "starting": {
-      "title": "LibrePhotos を起動しています",
-      "text": "LibrePhotos のサービスを起動しています。通常は数秒で完了し、このページは自動的に再読み込みされます。",
-      "tab": "起動中 · LibrePhotos"
+      "title": "Lumarcade を起動しています",
+      "text": "Lumarcade のサービスを起動しています。通常は数秒で完了し、このページは自動的に再読み込みされます。",
+      "tab": "起動中 · Lumarcade"
     },
     "unreachable": {
-      "title": "LibrePhotos が応答しません",
+      "title": "Lumarcade が応答しません",
       "text": "サーバーを再起動している可能性があります。写真は安全です。このページは数秒ごとに再試行し、自動的に再読み込みされます。",
-      "tab": "応答なし · LibrePhotos",
+      "tab": "応答なし · Lumarcade",
       "long": "まだ応答がありません。このサーバーを運用している場合は、バックエンドのコンテナまたは Windows アプリが起動しているか確認してください。"
     },
-    "slow": "まだ処理中ですか？大きなライブラリでは時間がかかることがあります。1時間変化がない場合は、LibrePhotos をセットアップした管理者にログの確認を依頼してください。",
+    "slow": "まだ処理中ですか？大きなライブラリでは時間がかかることがあります。1時間変化がない場合は、Lumarcade をセットアップした管理者にログの確認を依頼してください。",
     "failed": {
-      "tab": "更新に失敗 · LibrePhotos",
+      "tab": "更新に失敗 · Lumarcade",
       "E001": {
-        "title": "この LibrePhotos は古すぎて、一度に更新できません",
+        "title": "この Lumarcade は古すぎて、一度に更新できません",
         "text": "写真と設定は変更されていません。先にバージョン 1.1.0 をインストールして一度起動し、その後でもう一度更新してください。",
         "details": "データベースが、このバージョンから更新できる最も古いリリースの LibrePhotos 2026w10 より古くなっています（理由コード E001）。"
       },
       "E002": {
-        "title": "このデータベースは新しい LibrePhotos のものです",
+        "title": "このデータベースは新しい Lumarcade のものです",
         "text": "写真と設定は変更されていません。新しいリリースによってデータベースが既に更新されています。そのリリース、またはさらに新しいリリースをインストールしてください。",
-        "details": "新しい LibrePhotos のリリースによって既にこのデータベースが更新されており、このバージョンでは動作できません（理由コード E002）。"
+        "details": "新しい Lumarcade のリリースによって既にこのデータベースが更新されており、このバージョンでは動作できません（理由コード E002）。"
       },
       "unknown": {
         "title": "更新を完了できませんでした",
-        "text": "LibrePhotos は起動しませんでした。写真は変更されていません。理由はログフォルダにあります: Docker の場合は command_migrate.log、Windows アプリの場合は console.log です。",
+        "text": "Lumarcade は起動しませんでした。写真は変更されていません。理由はログフォルダにあります: Docker の場合は command_migrate.log、Windows アプリの場合は console.log です。",
         "details": "データベースの更新がエラーで停止しました。上のログに、どの手順が失敗したかと原因が書かれています。"
       }
     },
@@ -3724,13 +3724,13 @@
     "copied": "コピーしました",
     "detailsTitle": "このサーバーの運用者へ",
     "back": {
-      "title": "LibrePhotos が戻りました",
+      "title": "Lumarcade が戻りました",
       "message": "サーバーが再び応答しています。"
     }
   },
   "updates": {
     "header": "アップデートがあります",
-    "title": "LibrePhotos {{version}} が利用可能です",
+    "title": "Lumarcade {{version}} が利用可能です",
     "versions": "{{current}} → {{latest}}",
     "published": "現在のバージョンは {{current}} です。{{latest}} は {{date}} に公開されました。",
     "current": "現在のバージョンは {{current}} です。",
@@ -3740,46 +3740,46 @@
     "skip": "このリリースをスキップ",
     "remindlater": "7日後に再通知",
     "skipped": "{{version}} をスキップしました。次のリリースをお知らせします。",
-    "privacy": "LibrePhotos は 1日1回 github.com に最新のリリースを確認します。このサーバーに関する情報は送信されません。",
+    "privacy": "Lumarcade は 1日1回 github.com に最新のリリースを確認します。このサーバーに関する情報は送信されません。",
     "sidebar": "アップデートあり: {{version}}",
     "versionlabel": "バージョン {{version}}、アップデートがあります",
     "install": {
       "download": "アップデートをダウンロード",
       "retry": "再試行",
-      "downloadhint": "LibrePhotos は {{version}} を GitHub からダウンロードし、リリースの SHA-256 チェックサムと照合します。その間も動作を続けます。再起動するタイミングはあなたが選べます。",
+      "downloadhint": "Lumarcade は {{version}} を GitHub からダウンロードし、リリースの SHA-256 チェックサムと照合します。その間も動作を続けます。再起動するタイミングはあなたが選べます。",
       "downloading": "{{version}} をダウンロード中: {{received}} / {{total}}",
       "downloadingunsized": "{{version}} をダウンロード中: {{received}}",
       "verifying": "ダウンロードを確認しています…",
       "extracting": "{{version}} を展開しています…",
-      "ready": "{{version}} のダウンロードと確認が完了しました。再起動には1～2分かかります。LibrePhotos が戻ると、このページは再読み込みされます。現在のリリースは librephotos-old フォルダに残ります。",
+      "ready": "{{version}} のダウンロードと確認が完了しました。再起動には1～2分かかります。Lumarcade が戻ると、このページは再読み込みされます。現在のリリースは librephotos-old フォルダに残ります。",
       "restart": "再起動してアップデート",
       "restartanyway": "それでも再起動",
-      "restarting": "{{version}} へアップデートするため LibrePhotos を再起動しています。戻ったらこのページは再読み込みされます。",
+      "restarting": "{{version}} へアップデートするため Lumarcade を再起動しています。戻ったらこのページは再読み込みされます。",
       "failed": "アップデートをインストールできませんでした: {{reason}}",
       "failure": {
         "checksum_mismatch": "ダウンロードが壊れていたため削除されました。もう一度お試しください。",
         "no_checksums": "このリリースにはダウンロードを照合するチェックサムがありません。代わりに手動でアップデートしてください。",
-        "bad_signature": "ダウンロードしたファイルは LibrePhotos の署名がありません。",
-        "disk_full": "プログラムフォルダの隣に十分な空き容量がありません。LibrePhotos には 3 GB 必要です。",
-        "disk_error": "LibrePhotos はプログラムフォルダの隣に書き込めませんでした。",
+        "bad_signature": "ダウンロードしたファイルは Lumarcade の署名がありません。",
+        "disk_full": "プログラムフォルダの隣に十分な空き容量がありません。Lumarcade には 3 GB 必要です。",
+        "disk_error": "Lumarcade はプログラムフォルダの隣に書き込めませんでした。",
         "folder_in_the_way": "新しいリリースと同じ名前のフォルダがプログラムフォルダの隣にあります。移動してから、もう一度お試しください。",
         "network": "GitHub に接続できないか、接続が途切れました。もう一度お試しください。ダウンロードは中断した場所から続きます。",
-        "restart_failed": "LibrePhotos は新しいリリースを起動できませんでした。もう一度お試しいただくか、手動でアップデートしてください。",
+        "restart_failed": "Lumarcade は新しいリリースを起動できませんでした。もう一度お試しいただくか、手動でアップデートしてください。",
         "bad_zip": "ダウンロードした zip を展開できませんでした。もう一度お試しいただくか、手動でアップデートしてください。",
         "unknown": "問題が発生しました（{{code}}）。もう一度お試しいただくか、手動でアップデートしてください。"
       },
       "unsupported": {
-        "read_only": "ここでは LibrePhotos を自動でアップデートできません。プログラムフォルダ（例: Program Files）の隣に書き込めないためです。代わりにアップデートの手順に従ってください。",
-        "data_in_program_folder": "ここでは LibrePhotos を自動でアップデートできません。データフォルダがプログラムフォルダの中にあり、アップデートでプログラムフォルダが置き換えられるためです。代わりにアップデートの手順に従ってください。",
-        "library_in_program_folder": "ここでは LibrePhotos を自動でアップデートできません。写真フォルダ（写真用フォルダ、スキャン対象フォルダ、アップロードやライブラリのフォルダ）がプログラムフォルダの中にあり、アップデートで置き換えられるためです。写真をそこから移動するか、代わりにアップデートの手順に従ってください。"
+        "read_only": "ここでは Lumarcade を自動でアップデートできません。プログラムフォルダ（例: Program Files）の隣に書き込めないためです。代わりにアップデートの手順に従ってください。",
+        "data_in_program_folder": "ここでは Lumarcade を自動でアップデートできません。データフォルダがプログラムフォルダの中にあり、アップデートでプログラムフォルダが置き換えられるためです。代わりにアップデートの手順に従ってください。",
+        "library_in_program_folder": "ここでは Lumarcade を自動でアップデートできません。写真フォルダ（写真用フォルダ、スキャン対象フォルダ、アップロードやライブラリのフォルダ）がプログラムフォルダの中にあり、アップデートで置き換えられるためです。写真をそこから移動するか、代わりにアップデートの手順に従ってください。"
       }
     }
   },
   "processingstatus": {
     "title": "処理の状況",
     "stagesdone": "{{total}} 段階中 {{done}} 段階が完了",
-    "intro_one": "写真について LibrePhotos がまだ行う処理です。新しい写真はスキャンのたびに処理されます。遅れを取り戻すには「今すぐ実行」を使ってください。",
-    "intro_other": "写真 {{formatted}} 枚について LibrePhotos がまだ行う処理です。新しい写真はスキャンのたびに処理されます。遅れを取り戻すには「今すぐ実行」を使ってください。",
+    "intro_one": "写真について Lumarcade がまだ行う処理です。新しい写真はスキャンのたびに処理されます。遅れを取り戻すには「今すぐ実行」を使ってください。",
+    "intro_other": "写真 {{formatted}} 枚について Lumarcade がまだ行う処理です。新しい写真はスキャンのたびに処理されます。遅れを取り戻すには「今すぐ実行」を使ってください。",
     "alldone_one": "写真の処理が完了しました",
     "alldone_other": "写真 {{formatted}} 枚すべての処理が完了しました",
     "alldonedescription": "有効になっているすべての段階が最新です。",
@@ -4055,7 +4055,7 @@
     "source_filesystem": "ファイルの日時",
     "tag_label": "タグ",
     "tag_placeholder": "日付のタグを選択",
-    "tag_description": "LibrePhotos が日付を読み取れるタグです。",
+    "tag_description": "Lumarcade が日付を読み取れるタグです。",
     "tag_utc": "{{tag}}（通常は UTC）",
     "tag_required": "読み取るタグを選択してください。",
     "pattern_label": "日付の位置",
@@ -4078,7 +4078,7 @@
     "zone_local": "記録されたとおり",
     "zone_local_description": "この時刻は、写真を撮影した場所の現地時刻です。",
     "zone_utc": "UTC で記録",
-    "zone_utc_description": "この時刻は UTC です。LibrePhotos が現地時刻に変換します。",
+    "zone_utc_description": "この時刻は UTC です。Lumarcade が現地時刻に変換します。",
     "zone_convert_to": "変換先",
     "zone_gps": "写真の撮影場所のタイムゾーン",
     "zone_default": "既定のタイムゾーン",
@@ -4154,7 +4154,7 @@
   },
   "whatsnew": {
     "menu": "新機能",
-    "cardtitle": "LibrePhotos {{version}} の新機能",
+    "cardtitle": "Lumarcade {{version}} の新機能",
     "releasecount_one": "前回の訪問以降に {{count}} 件のアップデート",
     "releasecount_other": "前回の訪問以降に {{count}} 件のアップデート",
     "close": "新機能を閉じる",
@@ -4165,7 +4165,7 @@
     "openupgradetasks": "開く",
     "afterupdate": "アップデート後",
     "highlights": "新機能",
-    "dialogtitle": "LibrePhotos の新機能",
+    "dialogtitle": "Lumarcade の新機能",
     "release": "リリース",
     "openinapp": "開く",
     "learnmore": "詳細",
@@ -4182,12 +4182,12 @@
     "peryear": "年 {{price}}",
     "thankyou": {
       "title": "ライブラリの準備ができました",
-      "done": "LibrePhotos は、写真のスキャン、顔や撮影地の検出、キャプションの作成を完了しました。",
+      "done": "Lumarcade は、写真のスキャン、顔や撮影地の検出、キャプションの作成を完了しました。",
       "photos": "写真と動画",
       "people": "認識された人物",
       "places": "地図上の撮影地",
       "elsewhere": "{{size}} を他のサービスに保存すると、費用は約",
-      "ours": "LibrePhotos（ご自身のサーバー上）",
+      "ours": "Lumarcade（ご自身のサーバー上）",
       "ask": "LibrePhotos は無料のオープンソースソフトウェアで、少人数のボランティアが空き時間に開発しています。役に立っていると感じたら、少しご支援をご検討ください。",
       "footer": "または<translate>翻訳にご協力ください</translate>。このメッセージは一度だけ表示されます。"
     }
@@ -4435,7 +4435,7 @@
   },
   "errorreports": {
     "setting": "エラーレポート",
-    "setting_description": "エラーが発生すると、LibrePhotos はそのエラーの個人情報を除去したレポートを、このサーバーに保存します。新しいレポートを送信するかどうか、また送信先を選択できます。この設定がオフの間は、ご自身で送信しない限り何も送信されません。",
+    "setting_description": "エラーが発生すると、Lumarcade はそのエラーの個人情報を除去したレポートを、このサーバーに保存します。新しいレポートを送信するかどうか、また送信先を選択できます。この設定がオフの間は、ご自身で送信しない限り何も送信されません。",
     "off": "オフ: レポートはこのサーバーに保存",
     "own_server": "自分のサーバー",
     "own_server_unavailable": "サーバーの環境変数に GlitchTip または Sentry のプロジェクトの SENTRY_DSN を設定し、再起動すると使用できます。",
@@ -4443,7 +4443,7 @@
     "maintainers_unavailable": "このサーバーでは、開発者との共有はオフになっています（ERROR_REPORTING_MAINTAINERS_DSN が空です）。",
     "what_is_sent": "レポートの内容",
     "sent_error": "エラーの種類とメッセージ、およびスタック情報（ファイル、関数、行番号、その周辺のコード行）。",
-    "sent_versions": "LibrePhotos のリリース、Python またはブラウザのバージョン、Web アプリのエラーの場合はブラウザの User-Agent。",
+    "sent_versions": "Lumarcade のリリース、Python またはブラウザのバージョン、Web アプリのエラーの場合はブラウザの User-Agent。",
     "sent_request": "サーバーエラーの場合は HTTP メソッドと URL のパターン（/api/photos/{pk}/ など）。アドレスそのものは送信されません。",
     "never_sent": "送信されないもの: 写真、ライブラリ配下のパスとファイル名、ピープル、アルバム、タグの名前、ユーザー名、メールアドレスと IP アドレス、ホスト名、URL、リクエスト本文、Cookie、ログイン用トークン。これらはレポートを保存する前に削除されます。",
     "server_sees_ip": "レポートを受信するサーバーには、他の接続と同様に、お使いのサーバーの IP アドレスが見えます。",
@@ -4473,8 +4473,8 @@
     "download": "ダウンロード",
     "email": "メール",
     "email_hint": "メールを開くと、概要が入力された状態でメールアプリが開きます。メールのリンクではファイルを添付できないため、ダウンロードで保存したファイルを添付してください。",
-    "email_subject": "LibrePhotos エラーレポート: {{title}}",
-    "email_body": "LibrePhotos の開発者の皆さま\n\nLibrePhotos のサーバーでこのエラーが発生しました。\n\nエラー: {{title}}\nリリース: {{release}}\n発生場所: {{source}}\n初回発生: {{firstSeen}}\n発生回数: {{occurrences}}\n\nダウンロードしたレポートファイル（librephotos-error-report-{{id}}.json）をこのメールに添付してください。メールの横にあるダウンロードボタンで保存できます。\n",
+    "email_subject": "Lumarcade エラーレポート: {{title}}",
+    "email_body": "LibrePhotos の開発者の皆さま\n\nLibrePhotos のサーバーでこのエラーが発生しました。\n\nエラー: {{title}}\nリリース: {{release}}\n発生場所: {{source}}\n初回発生: {{firstSeen}}\n発生回数: {{occurrences}}\n\nダウンロードしたレポートファイル（lumarcade-error-report-{{id}}.json）をこのメールに添付してください。メールの横にあるダウンロードボタンで保存できます。\n",
     "delete": "削除",
     "delete_all": "すべて削除",
     "delete_all_title": "すべてのエラーレポートを削除しますか？",
@@ -4484,11 +4484,11 @@
     "send_all_toast": "{{sent}} 件を送信、{{failed}} 件は未送信",
     "intro_purpose": "エラーレポートは、LibrePhotos の開発者がバグを見つけて修正するのに役立ちます。",
     "intro_consent": "選択しない限り、何も送信されません。それまでは、エラーはこのサーバーにのみ保存されます。",
-    "intro_contents": "レポートには、エラー、コード内の発生箇所、LibrePhotos、Python、ブラウザのバージョンが含まれます。保存する前に、名前、パス、ファイル名、アドレス、写真は削除されます。",
+    "intro_contents": "レポートには、エラー、コード内の発生箇所、Lumarcade、Python、ブラウザのバージョンが含まれます。保存する前に、名前、パス、ファイル名、アドレス、写真は削除されます。",
     "intro_later": "この設定はいつでも、管理 > エラーレポートで変更できます。",
     "setup_step": "エラー",
     "setup_description": "エラーレポートを共有するかどうかを選択します",
-    "prompt_title": "LibrePhotos のバグ修正にご協力いただけますか？",
+    "prompt_title": "Lumarcade のバグ修正にご協力いただけますか？",
     "prompt_not_now": "今はしない",
     "prompt_review_one": "保存済みのレポート {{count}} 件を確認",
     "prompt_review_other": "保存済みのレポート {{count}} 件を確認"

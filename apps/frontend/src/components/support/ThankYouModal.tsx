@@ -81,7 +81,7 @@ function CloudPrices({ bytes }: Readonly<{ bytes: number }>) {
 }
 
 /**
- * Once, for an admin, after their first library is processed: what LibrePhotos did, what the same
+ * Once, for an admin, after their first library is processed: what Lumarcade did, what the same
  * storage costs elsewhere, and a request to star or sponsor the project. Closing it, or opening any
  * of its links, remembers that it was seen.
  */

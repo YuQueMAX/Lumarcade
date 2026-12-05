@@ -60,7 +60,7 @@ class File(models.Model):
     # What the scan saw of this media file when it last read it (#2296):
     # the file's ``st_mtime_ns`` and the ``st_mtime_ns`` of each of its XMP
     # sidecars, by normalised file name (``api.photos.indexed_mtimes``).
-    # LibrePhotos' own write-back updates them after a write that landed, so
+    # Lumarcade's own write-back updates them after a write that landed, so
     # an incremental scan does not read the photo again for it. None: not
     # recorded yet (a row from before #2296, a sidecar or a copy's row), the
     # scan compares with the last scan's start instead.

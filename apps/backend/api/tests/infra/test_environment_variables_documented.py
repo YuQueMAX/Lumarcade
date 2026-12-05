@@ -1,4 +1,4 @@
-"""Every environment variable LibrePhotos reads is documented, or listed as internal.
+"""Every environment variable Lumarcade reads is documented, or listed as internal.
 
 The operator-facing reference is ``apps/docs/docs/installation/environment-variables.md``.
 This guard collects the variables the code reads and checks each one is either

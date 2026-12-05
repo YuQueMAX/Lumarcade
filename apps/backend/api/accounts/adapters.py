@@ -1,4 +1,4 @@
-"""django-allauth adapters implementing LibrePhotos' OIDC/SSO login policy.
+"""django-allauth adapters implementing Lumarcade's OIDC/SSO login policy.
 
 All of the security-sensitive decisions for single-sign-on live here rather than
 in settings, because the adapter API is stable across allauth versions and can
@@ -9,12 +9,12 @@ Policy (per the maintainer's steer on issue #401):
 
 * **Hybrid login.** allauth only ever runs for the OIDC flow; regular
   username/password login is untouched (see AUTHENTICATION_BACKENDS).
-* **No local allauth signup.** LibrePhotos has its own registration; allauth must
+* **No local allauth signup.** Lumarcade has its own registration; allauth must
   never create an account through its own signup forms.
 * **Verified email only.** An SSO login may connect to — or provision — a
-  LibrePhotos account only when the identity provider asserts a *verified* email.
+  Lumarcade account only when the identity provider asserts a *verified* email.
   Linking on an unverified email would let anyone who can register that address at
-  the IdP take over an existing LibrePhotos account.
+  the IdP take over an existing Lumarcade account.
 * **Admin-provisioned by default.** A first-time SSO login creates a new account
   only when the admin has turned on OIDC_ALLOW_SIGNUP *and* configured an email
   provider (so the verified-email claim is meaningful). Otherwise SSO only logs in
@@ -76,9 +76,9 @@ def _extract_email(sociallogin: SocialLogin) -> tuple[str, bool]:
 
 
 def _account_with_email(email: str) -> User | None:
-    """The one LibrePhotos account using ``email``, or None if there is none.
+    """The one Lumarcade account using ``email``, or None if there is none.
 
-    Only an unambiguous, non-empty match counts: many LibrePhotos users have a
+    Only an unambiguous, non-empty match counts: many Lumarcade users have a
     blank email, and a social identity must never be linked to the wrong (or
     every) account. Two or more matches refuse the login outright instead of
     falling through to sign-up, which would add yet another account with the
@@ -122,7 +122,7 @@ def _describe_auth_error(
 class NoLocalSignupAccountAdapter(DefaultAccountAdapter):
     """Disable allauth's own username/password signup entirely.
 
-    LibrePhotos owns local registration; allauth is present purely to broker
+    Lumarcade owns local registration; allauth is present purely to broker
     OIDC. This closes the door on allauth ever creating a local account.
     """
 
@@ -132,7 +132,7 @@ class NoLocalSignupAccountAdapter(DefaultAccountAdapter):
 
 class SSOSocialAccountAdapter(DefaultSocialAccountAdapter):
     def _provisioning_allowed(self) -> bool:
-        """Whether a first-time SSO login may create a new LibrePhotos account."""
+        """Whether a first-time SSO login may create a new Lumarcade account."""
         return bool(site_config.OIDC_ALLOW_SIGNUP) and email_is_configured()
 
     def is_open_for_signup(
@@ -145,7 +145,7 @@ class SSOSocialAccountAdapter(DefaultSocialAccountAdapter):
 
         Runs after the IdP round-trip but before a user is logged in or created.
         """
-        # The social account is already linked to a LibrePhotos user: nothing to
+        # The social account is already linked to a Lumarcade user: nothing to
         # decide but whether that account may still sign in.
         if sociallogin.is_existing:
             if not sociallogin.user.is_active:
@@ -199,7 +199,7 @@ class SSOSocialAccountAdapter(DefaultSocialAccountAdapter):
         sociallogin: SocialLogin,
         form: BaseForm | None = None,
     ) -> User:
-        """Create the LibrePhotos account, forced non-privileged.
+        """Create the Lumarcade account, forced non-privileged.
 
         Even during first-time setup (no superuser yet) an SSO-provisioned user
         must never become a superuser or staff member.

@@ -2,7 +2,7 @@
 
 A small vision-language model: a SigLIP 2 NaFlex image tower feeding a 450M
 parameter LFM2 language model. Unlike a fixed captioner it takes a prompt, so
-the caption can be steered with what LibrePhotos already knows about the
+the caption can be steered with what Lumarcade already knows about the
 photo, a recognised person's name or the place it was taken.
 
 The export (onnx-community/LFM2.5-VL-450M-ONNX) is three graphs: the vision

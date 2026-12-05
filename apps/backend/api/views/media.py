@@ -1001,7 +1001,7 @@ class MediaServingView(APIView):
     def _carries_original(path: str) -> bool:
         """Whether a derived-media request is answered from the original file.
 
-        Thumbnails and face crops are made by LibrePhotos and carry no
+        Thumbnails and face crops are made by Lumarcade and carry no
         metadata; anything else (a video, a legacy path) is the file itself.
         """
         return not ("thumbnail" in path or "faces" in path)

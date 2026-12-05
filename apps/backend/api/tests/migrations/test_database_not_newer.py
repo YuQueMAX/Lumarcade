@@ -45,7 +45,7 @@ class DatabaseNotNewerCheckTest(TestCase):
 
         self.assertEqual(error.id, "librephotos.E002")
         self.assertEqual(error.level, checks.ERROR)
-        self.assertIn("newer LibrePhotos release", error.msg)
+        self.assertIn("newer Lumarcade release", error.msg)
         self.assertIn("api.9001_from_a_newer_release", error.msg)
         self.assertIn(api_checks.DOWNGRADE_DOCS_URL, error.hint)
         self.assertIn("db/backups", error.hint)

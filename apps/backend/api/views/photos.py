@@ -1450,7 +1450,7 @@ class RotatePhotoView(APIView):
             "flip_horizontal": false      // optional, default false
         }
 
-    A positive ``angle`` turns the photo counter-clockwise as LibrePhotos shows
+    A positive ``angle`` turns the photo counter-clockwise as Lumarcade shows
     it, a negative one clockwise: ``90`` turns it left, ``-90`` turns it right
     (the web app's clockwise button sends ``-90``). Each call composes on top of
     the photo's current rotation (#2595).

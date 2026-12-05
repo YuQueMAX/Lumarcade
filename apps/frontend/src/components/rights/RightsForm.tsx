@@ -10,7 +10,7 @@ import { WriteBackHint } from "../lightbox/WriteBackHint";
 import { LicenseSelect } from "./LicenseSelect";
 import { changedRights, makeRightsFormSchema, type RightsFormValues } from "./RightsForm.schema";
 
-/** Says that a value is the one the photo's file gives, not one set in LibrePhotos. */
+/** Says that a value is the one the photo's file gives, not one set in Lumarcade. */
 export function FromFileBadge() {
   const { t } = useTranslation();
   return (

@@ -17,7 +17,7 @@ replaces, measured on the same photos:
 The reference JSON holds those numbers for the previous model(s), measured
 the same way (``measure_search``). Without one, the script still reports
 OpenCLIP's own numbers. ``LABELLED_QUERIES`` (the relevant
-photos by file name, from the LibrePhotos ML test corpus) give precision and
+photos by file name, from the Lumarcade ML test corpus) give precision and
 recall of the ranking and of the thresholded results; queries whose photos are
 not in the corpus are skipped.
 

@@ -196,7 +196,7 @@ def region_to_display(region: Region, orientation: int) -> Region:
     """``region`` of the stored image, in the image shown under ``orientation``.
 
     Face areas in a file (``XMP:RegionInfo``) are in stored coordinates;
-    LibrePhotos' face boxes are in the displayed (thumbnail) image.
+    Lumarcade's face boxes are in the displayed (thumbnail) image.
     """
     transform = _REGION_TO_DISPLAY.get(orientation)
     return transform(*region) if transform else region

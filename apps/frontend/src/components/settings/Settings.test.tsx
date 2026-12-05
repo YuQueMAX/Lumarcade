@@ -161,7 +161,7 @@ describe("Settings face options", () => {
 describe("Settings caption context", () => {
   it("labels the card and its main switch with the caption context strings", () => {
     expect(container.textContent).toContain("Caption context");
-    expect(container.textContent).toContain("Tell the captioning model what LibrePhotos knows about a photo");
+    expect(container.textContent).toContain("Tell the captioning model what Lumarcade knows about a photo");
     expect(container.textContent).not.toContain("settings.");
   });
 });
@@ -228,7 +228,7 @@ describe("Settings write edits to files (#2281)", () => {
 
   it("says that only JPEG, PNG, TIFF and WebP files get the rotation (#2297)", () => {
     expect(optionText("Save to media file")).toContain(
-      "Rotations are only written into JPEG, PNG, TIFF and WebP files; other formats, such as HEIC, AVIF and RAW, keep their rotation in LibrePhotos."
+      "Rotations are only written into JPEG, PNG, TIFF and WebP files; other formats, such as HEIC, AVIF and RAW, keep their rotation in Lumarcade."
     );
   });
 

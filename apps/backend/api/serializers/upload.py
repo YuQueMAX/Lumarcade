@@ -20,7 +20,7 @@ class UploadExistsSerializer(serializers.Serializer[None]):
 
 
 class UploadCompleteRequest(serializers.Serializer[None]):
-    """The LibrePhotos fields of ``POST /api/upload/complete/`` (multipart).
+    """The Lumarcade fields of ``POST /api/upload/complete/`` (multipart).
 
     ``upload_id``, ``md5`` and ``filename`` belong to the vendored
     chunked-upload protocol and are read by it.

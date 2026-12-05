@@ -2,7 +2,7 @@
 
 Without a console window it is the application's only surface, so it is there
 from the first second of a start (#2316): its tooltip and its first, greyed
-menu line say what LibrePhotos is doing ("Updating the database (3 of 7)"),
+menu line say what Lumarcade is doing ("Updating the database (3 of 7)"),
 and a notification says so once when that takes long. Before, the icon only
 appeared once migrations, startup commands and sidecars were done; after an
 update that was minutes of nothing, and users double-clicked again.
@@ -14,7 +14,7 @@ item while a newer release is known: it downloads it, then restarts into it
 1.6.0.20 (LAN sharing): when the server binds the LAN the tray shows the
 LAN address, can copy it to the clipboard, offers a firewall-help message
 box, and can toggle Windows "run at logon" (HKCU Run key) so the phone keeps
-reaching LibrePhotos after a reboot.
+reaching Lumarcade after a reboot.
 """
 
 from __future__ import annotations
@@ -36,7 +36,7 @@ if TYPE_CHECKING:
 
     from librephotos.macos_app import MainThread, Termination
 
-APP_NAME = "LibrePhotos"
+APP_NAME = "Lumarcade"
 # Windows cuts a notification-area tooltip at 127 characters.
 _TOOLTIP_LIMIT = 127
 # How long a notification waits for the icon to be shown at all.
@@ -44,17 +44,17 @@ _SHOWN_TIMEOUT_SECONDS = 5.0
 
 _FIREWALL_HELP = tr(
     (
-        "If your phone cannot open LibrePhotos, Windows Firewall is probably "
+        "If your phone cannot open Lumarcade, Windows Firewall is probably "
         "blocking it.\n\n"
         "Open Windows Security -> Firewall & network protection -> "
-        "Allow an app through firewall -> Change settings -> find LibrePhotos "
+        "Allow an app through firewall -> Change settings -> find Lumarcade "
         "(or librephotos.exe) and tick Private.\n\n"
         "Then open the LAN address from the tray menu on your phone."
     ),
     (
-        "如果手机打不开 LibrePhotos，多半是 Windows 防火墙拦截了。\n\n"
+        "如果手机打不开 Lumarcade，多半是 Windows 防火墙拦截了。\n\n"
         "打开：Windows 安全中心 -> 防火墙和网络保护 -> "
-        "允许应用通过防火墙 -> 更改设置 -> 找到 LibrePhotos（或 librephotos.exe），"
+        "允许应用通过防火墙 -> 更改设置 -> 找到 Lumarcade（或 librephotos.exe），"
         "勾选「专用」。\n\n"
         "然后在手机上打开托盘菜单里的局域网地址。"
     ),
@@ -102,10 +102,10 @@ class TraySetup:
 class Tray:
     """The icon, its status line and its menu.
 
-    Menu: the status (greyed), Open LibrePhotos (the default, a plain click),
+    Menu: the status (greyed), Open Lumarcade (the default, a plain click),
     the LAN section (when bound to the LAN), the autostart toggle, the update
     item (while a newer release is known), Check for updates (once Django is
-    set up), Open data folder, Open logs, Quit LibrePhotos. Every method is
+    set up), Open data folder, Open logs, Quit Lumarcade. Every method is
     safe to call from any thread.
     """
 
@@ -175,7 +175,7 @@ class Tray:
                 pystray.MenuItem(lambda item: self._status, None, enabled=False),
                 pystray.Menu.SEPARATOR,
                 pystray.MenuItem(
-                    menu_text("Open LibrePhotos"),
+                    menu_text("Open Lumarcade"),
                     lambda icon, item: webbrowser.open(url),
                     default=True,
                 ),
@@ -212,7 +212,7 @@ class Tray:
                     visible=menu_bar is not None,
                 ),
                 pystray.Menu.SEPARATOR,
-                pystray.MenuItem(menu_text("Quit LibrePhotos"), quit_app),
+                pystray.MenuItem(menu_text("Quit Lumarcade"), quit_app),
             ),
         )
         if menu_bar is None:
@@ -363,8 +363,8 @@ class Tray:
 
     def _autostart_text(self, item: object) -> str:
         if self._autostart:
-            return menu_text("Stop starting LibrePhotos when Windows starts")
-        return menu_text("Start LibrePhotos when Windows starts")
+            return menu_text("Stop starting Lumarcade when Windows starts")
+        return menu_text("Start Lumarcade when Windows starts")
 
     def _autostart_shown(self, item: object) -> bool:
         # Only meaningful once the binary path is known (compiled build); from

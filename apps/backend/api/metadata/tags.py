@@ -152,7 +152,7 @@ class Tags:
     HEIF_MIRRORING = "QuickTime:Mirroring"
     # The orientation an XMP sidecar can hold: ExifTool cannot store
     # EXIF:Orientation in an .xmp (#2297). Written, never read: a sidecar
-    # orientation must not rotate LibrePhotos' own thumbnails (SIDECAR_EQUIVALENTS).
+    # orientation must not rotate Lumarcade's own thumbnails (SIDECAR_EQUIVALENTS).
     ORIENTATION_XMP = "XMP-tiff:Orientation"
 
     # Google's Photo Sphere XMP (XMP-GPano), which phones, 360° cameras and

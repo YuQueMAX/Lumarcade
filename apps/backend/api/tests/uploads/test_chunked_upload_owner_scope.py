@@ -2,7 +2,7 @@
 
 The vendored chunked-upload views scope ``upload_id`` lookups to
 ``request.user`` and record ``request.user`` on a new upload, but only when
-``request.user`` is authenticated. The LibrePhotos upload views are plain
+``request.user`` is authenticated. The Lumarcade upload views are plain
 Django views that authenticate the JWT themselves
 (``authenticate_upload_request``) and never set ``request.user``, so every
 upload was stored without a user and every ``upload_id`` lookup ran across all

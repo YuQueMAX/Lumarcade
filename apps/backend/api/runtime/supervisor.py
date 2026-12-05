@@ -340,7 +340,7 @@ def _probe(
         # Another program on the port that happens to answer /health:
         # healthy for it, useless for us (#2324).
         _log_error_once(
-            "Port %s answers but is not LibrePhotos' %s service%s",
+            "Port %s answers but is not Lumarcade's %s service%s",
             SERVICES[service],
             service,
             _owner_suffix(SERVICES[service]),
@@ -830,7 +830,7 @@ def probe_replica(service: str, index: int) -> tuple[Probe, dict[str, Any] | Non
     if body is None:
         port = replica_port(SERVICES[service], index)
         _log_error_once(
-            "Port %s answers but is not LibrePhotos' %s replica %s%s",
+            "Port %s answers but is not Lumarcade's %s replica %s%s",
             port,
             service,
             index,

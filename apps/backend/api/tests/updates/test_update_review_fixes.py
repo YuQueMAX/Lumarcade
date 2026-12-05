@@ -2,7 +2,7 @@
 behaviour: zips zipfile chokes on fail the update instead of leaving it busy,
 a photo folder inside the program folder blocks updating and is never
 deleted, versions are ASCII digits only, and folders on different drives
-neither stop LibrePhotos from starting nor kill the finisher."""
+neither stop Lumarcade from starting nor kill the finisher."""
 
 import io
 import json
@@ -215,8 +215,8 @@ class CrossDriveTest(SimpleTestCase):
     """os.path.commonpath raises ValueError on Windows for paths on different
     drives: "not inside", never a crash. Exercised with ntpath everywhere."""
 
-    PROGRAM = PureWindowsPath("D:/LibrePhotos-app/librephotos")
-    DATA = PureWindowsPath("C:/Users/x/AppData/Local/LibrePhotos")
+    PROGRAM = PureWindowsPath("D:/Lumarcade-app/librephotos")
+    DATA = PureWindowsPath("C:/Users/x/AppData/Local/Lumarcade")
 
     def test_inside_is_false_for_another_drive(self):
         import ntpath
@@ -280,7 +280,7 @@ class CrossDriveTest(SimpleTestCase):
         ):
             self.assertEqual(updater.finish_update(request, notify), 1)
         launch.assert_called_once_with(old, request)
-        self.assertIn("Updating LibrePhotos failed", notify.call_args.args[0])
+        self.assertIn("Updating Lumarcade failed", notify.call_args.args[0])
         self.assertIn("ValueError", (root / "update.log").read_text())
 
     def test_recovery_falls_back_to_librephotos_old(self):
@@ -305,4 +305,4 @@ class CrossDriveTest(SimpleTestCase):
             patch.object(updater, "launch_release", side_effect=OSError("x")),
         ):
             updater.recover(request, log)
-        self.assertIn("found no LibrePhotos", log.call_args.args[0])
+        self.assertIn("found no Lumarcade", log.call_args.args[0])

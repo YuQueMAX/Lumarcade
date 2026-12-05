@@ -1,4 +1,4 @@
-"""How a rescan merges what the file says with edits made in LibrePhotos.
+"""How a rescan merges what the file says with edits made in Lumarcade.
 
 One rule for every value the user can edit: the file's value is taken only
 where the file changed since the last read. Tags take a keyword the file

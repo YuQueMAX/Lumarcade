@@ -48,7 +48,7 @@ function UpgradeTasksLine({ isAdmin }: Readonly<{ isAdmin: boolean }>) {
 }
 
 /**
- * What to do after the update, or what LibrePhotos does by itself (the post's `after_update`). The
+ * What to do after the update, or what Lumarcade does by itself (the post's `after_update`). The
  * body says where to click; the dialog has the docs links.
  */
 function AfterUpdate({ releases }: Readonly<{ releases: readonly WhatsNewRelease[] }>) {

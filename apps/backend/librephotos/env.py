@@ -1,4 +1,4 @@
-"""The one place LibrePhotos reads its environment.
+"""The one place Lumarcade reads its environment.
 
 The Django process reads configuration from ``django.conf.settings``; the
 settings modules fill it in through these helpers. The few processes that never

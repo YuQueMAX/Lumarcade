@@ -109,7 +109,7 @@ def users_to_check(user: User | None) -> list[User]:
 def files_to_check(user: User, folder: str | None = None) -> QuerySet[File]:
     """The files of ``user``'s photos that a run reads, sidecars included.
 
-    Not the motion videos LibrePhotos extracted itself, nor files already
+    Not the motion videos Lumarcade extracted itself, nor files already
     flagged missing.
     """
     photos = Photo.objects.owned_by(user).exclude(removed=True)

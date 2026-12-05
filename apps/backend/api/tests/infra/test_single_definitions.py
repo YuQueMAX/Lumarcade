@@ -7,7 +7,7 @@ twice with different error handling (#2339). This module keeps each of them in
 one place:
 
 * media extensions are spelled out only in ``api/mime.py``; the few other
-  literals name files LibrePhotos writes itself (thumbnails, face crops) and
+  literals name files Lumarcade writes itself (thumbnails, face crops) and
   are listed in ``EXTENSION_LITERALS_ALLOWED``;
 * every named subset in ``api/mime.py`` stays inside its full set;
 * ``"protected_media"`` and ``"data_models"`` are spelled only by the path
@@ -39,7 +39,7 @@ MEDIA_EXTENSIONS = (
     | mime.METADATA_EXTENSIONS
 )
 MIME_MODULE = "api/mime.py"
-# Extensions of files LibrePhotos writes itself, which are not a question of
+# Extensions of files Lumarcade writes itself, which are not a question of
 # "what kind of file is this": the thumbnails and video previews it renders,
 # the face crops it saves and the transcodes it caches. Screenshot detection
 # looks for one format by name.

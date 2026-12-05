@@ -88,7 +88,7 @@ def phase(status: str | None, reason_code: str | None = None) -> Phase:
 
 
 def reason_code(lines: Iterable[str]) -> str:
-    """The last of LibrePhotos' own check errors a failed command printed
+    """The last of Lumarcade's own check errors a failed command printed
     (librephotos.E001 / E002), or ``unknown``."""
     found = UNKNOWN
     for line in lines:
@@ -156,49 +156,49 @@ DOCS = "https://docs.librephotos.com/docs/installation/upgrading"
 # backendStatus.*), so both screens say the same; a test keeps them equal.
 TEXTS: dict[str, dict[str, str]] = {
     UPDATING: {
-        "title": "LibrePhotos is updating",
+        "title": "Lumarcade is updating",
         "text": "Your photos are safe. This can take a few minutes on large "
         "libraries. This page reloads by itself.",
-        "tab": "Updating · LibrePhotos",
+        "tab": "Updating · Lumarcade",
     },
     STARTING: {
-        "title": "LibrePhotos is starting",
-        "text": "LibrePhotos is starting its services. This usually takes a few "
+        "title": "Lumarcade is starting",
+        "text": "Lumarcade is starting its services. This usually takes a few "
         "seconds, and this page reloads by itself.",
-        "tab": "Starting · LibrePhotos",
+        "tab": "Starting · Lumarcade",
     },
     "E001": {
-        "title": "This LibrePhotos is too old to update in one step",
+        "title": "This Lumarcade is too old to update in one step",
         "text": "Your photos and settings are unchanged. Install version 1.1.0 "
         "first, start it once, then update again.",
         "details": "The database is older than LibrePhotos 2026w10, the oldest "
         "release this version can update from (reason code E001).",
         "docs": f"{DOCS}#old-releases",
-        "tab": "Update failed · LibrePhotos",
+        "tab": "Update failed · Lumarcade",
     },
     "E002": {
-        "title": "This database belongs to a newer LibrePhotos",
+        "title": "This database belongs to a newer Lumarcade",
         "text": "Your photos and settings are unchanged. The database was already "
         "updated by a newer release. Install that release or a newer one again.",
-        "details": "A newer LibrePhotos release has already updated this database, "
+        "details": "A newer Lumarcade release has already updated this database, "
         "and this older release cannot run on it (reason code E002).",
         "docs": f"{DOCS}#downgrade",
-        "tab": "Update failed · LibrePhotos",
+        "tab": "Update failed · Lumarcade",
     },
     UNKNOWN: {
         "title": "The update could not finish",
-        "text": "LibrePhotos did not start. Your photos are unchanged. The reason "
+        "text": "Lumarcade did not start. Your photos are unchanged. The reason "
         "is in the logs folder: command_migrate.log (Docker) or console.log "
         "(Windows app).",
         "details": "The database update stopped with an error. The log named "
         "above says which step failed and why.",
         "docs": f"{DOCS}#updating-screen",
-        "tab": "Update failed · LibrePhotos",
+        "tab": "Update failed · Lumarcade",
     },
 }
 SLOW_TEXT = (
     "Still working? Large libraries can take longer. If nothing changes for an "
-    "hour, ask the person who set up LibrePhotos to look at the log."
+    "hour, ask the person who set up Lumarcade to look at the log."
 )
 
 
@@ -208,7 +208,7 @@ def _texts_key(current: Phase) -> str:
     return current["status"]
 
 
-# The LibrePhotos logo (three stacked diamonds, apps/frontend/public/logo.png)
+# The Lumarcade logo (three stacked diamonds, apps/frontend/public/logo.png)
 # drawn in the text colour, so it works in dark mode too.
 _LOGO = (
     '<svg class="logo" viewBox="0 0 1300 1300" aria-hidden="true" fill="none" '
@@ -328,7 +328,7 @@ _PAGE = """<!doctype html>
 </head>
 <body data-status="{status}" data-reason="{reason}">
 <main id="main" role="{role}" aria-live="polite">
-<div class="brand">{logo}<span>LibrePhotos</span></div>
+<div class="brand">{logo}<span>Lumarcade</span></div>
 <div class="icon" aria-hidden="true"><div class="spin"></div><div class="mark">!</div></div>
 <h1 id="title">{title}</h1>
 <p id="text" class="dim">{text}</p>
@@ -492,7 +492,7 @@ class _Handler(BaseHTTPRequestHandler):
     timeout = _REQUEST_TIMEOUT_SECONDS
 
     def version_string(self) -> str:
-        return "LibrePhotos"
+        return "Lumarcade"
 
     def log_message(self, format: str, *args: object) -> None:
         # The healthchecks ask every few seconds; their lines would bury the
@@ -585,7 +585,7 @@ def serve_in_thread(
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python -m librephotos.startup_page",
-        description="Answer on the server's port while LibrePhotos starts.",
+        description="Answer on the server's port while Lumarcade starts.",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 

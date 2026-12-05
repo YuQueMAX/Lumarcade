@@ -67,7 +67,7 @@ class HealthIdentityTest(SimpleTestCase):
         with self.assertLogs("api.runtime.supervisor", "ERROR") as logs:
             self.assertFalse(self.healthy({"status": "OK", "service": "tags"}))
         self.assertIn(
-            f"Port {sidecars.SERVICES['exif']} answers but is not LibrePhotos' exif "
+            f"Port {sidecars.SERVICES['exif']} answers but is not Lumarcade's exif "
             "service (nginx.exe, process ID 77)",
             logs.output[0],
         )

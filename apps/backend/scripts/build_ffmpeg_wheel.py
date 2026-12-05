@@ -37,7 +37,7 @@ def payload(stage: Path) -> dict[str, tuple[bytes, int]]:
 def metadata(version: str, source_url: str) -> bytes:
     return (
         f"Metadata-Version: 2.1\nName: ffmpeg-bin\nVersion: {version}\n"
-        f"Summary: ffmpeg and ffprobe {version}, a minimal GPL build for LibrePhotos\n"
+        f"Summary: ffmpeg and ffprobe {version}, a minimal GPL build for Lumarcade\n"
         "License: GPL-2.0-or-later\n"
         f"Project-URL: Source, {source_url}\n"
     ).encode()

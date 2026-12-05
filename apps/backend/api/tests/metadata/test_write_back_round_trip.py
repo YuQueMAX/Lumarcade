@@ -1,6 +1,6 @@
 """Every metadata write-back path, written and read back with real ExifTool (#2288).
 
-Each test writes through LibrePhotos' own code and reads the result back
+Each test writes through Lumarcade's own code and reads the result back
 through the code the scan uses (``get_metadata`` answered by the exif service
 in process, ``extract_date_time``, ``face_extractor.extract_from_exif``), in
 both write modes, and checks that nothing is written while sync is Off. Every
@@ -844,7 +844,7 @@ class KeywordRoundTripTest(RealExifToolTestCase):
         self.assertEqual(["Original"], self._file_keywords(path))
 
     def test_removing_the_last_keyword_creates_no_sidecar(self):
-        # ExifTool cannot store an empty list; the removal stays in LibrePhotos.
+        # ExifTool cannot store an empty list; the removal stays in Lumarcade.
         path = self.make_image(".jpg")
         photo = self._photo(path, SIDECAR, "Holiday")
 
@@ -1972,7 +1972,7 @@ TURNED_HALF = ("landscape", "white", "blue", "green", "red")
 
 
 class RotationRoundTripTest(RealExifToolTestCase):
-    """``rotate_photo``: LibrePhotos' thumbnail against a viewer's render of the result.
+    """``rotate_photo``: Lumarcade's thumbnail against a viewer's render of the result.
 
     A viewer applies the sidecar's Orientation when there is one, the file's
     own EXIF Orientation otherwise; ``shown_layout`` renders that with libvips'
@@ -2065,7 +2065,7 @@ class RotationRoundTripTest(RealExifToolTestCase):
         self.assertWritesLanded(expected=2)
 
     def test_every_orientation_turned_either_way_matches_the_thumbnail(self):
-        """A viewer applying the sidecar shows what LibrePhotos' thumbnail shows."""
+        """A viewer applying the sidecar shows what Lumarcade's thumbnail shows."""
         for start in range(1, 9):
             with self.subTest(orientation=start):
                 photo, path = self._rotated_photo(".jpg", SIDECAR, start)

@@ -19,7 +19,7 @@ function AppShellPublicWithoutHeader() {
         minHeight: "100dvh",
       }}
     >
-      {/* Over the login and the app alike: "LibrePhotos is updating" and friends (#2310). */}
+      {/* Over the login and the app alike: "Lumarcade is updating" and friends (#2310). */}
       <BackendStatusGate>
         <Outlet />
       </BackendStatusGate>

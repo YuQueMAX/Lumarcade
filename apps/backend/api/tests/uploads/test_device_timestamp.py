@@ -1,6 +1,6 @@
 """The upload's date fallback for files without a date (#2255).
 
-LibrePhotos stores a capture time as the local wall clock labelled UTC. The
+Lumarcade stores a capture time as the local wall clock labelled UTC. The
 mobile app sends ``device_created_at`` as epoch milliseconds, an instant with
 no zone, so the upload turns it into the wall clock of ``device_tz_offset``
 (minutes east of UTC) or of the owner's default time zone.

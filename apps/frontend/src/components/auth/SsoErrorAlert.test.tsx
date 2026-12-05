@@ -63,11 +63,11 @@ describe("SsoErrorAlert", () => {
 
   it("names a shared email address", () => {
     expect(renderAt("?sso_error=email_ambiguous").textContent).toContain(
-      "More than one LibrePhotos account uses this email address."
+      "More than one Lumarcade account uses this email address."
     );
   });
 
   it("says the account is turned off", () => {
-    expect(renderAt("?sso_error=account_inactive").textContent).toContain("This LibrePhotos account is turned off.");
+    expect(renderAt("?sso_error=account_inactive").textContent).toContain("This Lumarcade account is turned off.");
   });
 });

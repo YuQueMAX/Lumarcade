@@ -59,7 +59,7 @@
     "serveradressplaceholder": "https://",
     "nextcloudcancel": "取消",
     "rescanphotosdescription": "重新掃描所有文件",
-    "missingphotosdescription": "每次掃描時，LibrePhotos 都會檢查文件是否仍在同一位置或是否已移動。 若文件不存在，它們將被標記為丟失狀態。",
+    "missingphotosdescription": "每次掃描時，Lumarcade 都會檢查文件是否仍在同一位置或是否已移動。 若文件不存在，它們將被標記為丟失狀態。",
     "eventsalbumsdescription": "後台服務器會先按照拍攝時間對照片進行分組。 如果在 12 小時內連續拍攝的兩張照片，則這兩張照片將被視為來自同一事件。 以這種方式組合在一起後，它也會自動為這張專輯生成一個標題。",
     "eventalbumsregeneratedescription": "自動生成的相冊在標題中有人名。 如果您在製作事件相冊後訓練了面部分類器，則可以為現有的事件相冊生成新標題，以反映與照片中面部相關的新名稱。",
     "semanticsearch": {

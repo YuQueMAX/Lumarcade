@@ -7,7 +7,7 @@ type Props = Readonly<{
 }>;
 
 /**
- * The LibrePhotos mark in its own colours: the dark logo on a light page, the white one on a dark
+ * The Lumarcade mark in its own colours: the dark logo on a light page, the white one on a dark
  * page. Decorative: the wordmark or heading next to it names the app.
  */
 export function Logo({ size }: Props): React.JSX.Element {

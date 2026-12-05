@@ -1,6 +1,6 @@
 /**
  * What keeping a library in a commercial cloud would cost: the thank-you dialog and Rewind compare
- * it with LibrePhotos. US list prices, yearly, checked in November 2026 against the providers' plan
+ * it with Lumarcade. US list prices, yearly, checked in November 2026 against the providers' plan
  * pages; update them (and CLOUD_PRICES_CHECKED) when a release goes out. Only storage is compared,
  * plan for plan: the smallest plan of each provider that holds the library.
  */

@@ -47,7 +47,7 @@ function writeErrorOf(data: unknown): string | null {
 }
 
 /**
- * The QueryClient's MutationCache `onSuccess`: an edit that LibrePhotos saved but ExifTool could not
+ * The QueryClient's MutationCache `onSuccess`: an edit that Lumarcade saved but ExifTool could not
  * write to the file or its sidecar (face tags, a drawn face, a rotation) gets a warning with the
  * server's reason, whichever page the edit came from (#2564). The hook's "done" toast stays: the edit
  * itself did save.

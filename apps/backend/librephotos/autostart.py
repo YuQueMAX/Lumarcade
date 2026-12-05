@@ -20,7 +20,8 @@ import sys
 import types
 
 RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
-VALUE_NAME = "LibrePhotos"
+VALUE_NAME = "Lumarcade"
+LEGACY_VALUE_NAME = "LibrePhotos"
 
 
 def _winreg() -> types.ModuleType:  # pragma: no cover - thin platform shim
@@ -51,11 +52,19 @@ def enable(executable: str, data_dir: str | None = None, lan: bool = False) -> N
         winreg.KEY_SET_VALUE | winreg.KEY_QUERY_VALUE,
     )
     try:
+        _delete(winreg, key, LEGACY_VALUE_NAME)
         winreg.SetValueEx(
             key, VALUE_NAME, 0, winreg.REG_SZ, build_command(executable, data_dir, lan)
         )
     finally:
         winreg.CloseKey(key)
+
+
+def _delete(winreg: types.ModuleType, key: object, name: str) -> None:
+    try:
+        winreg.DeleteValue(key, name)
+    except FileNotFoundError, OSError:
+        pass
 
 
 def disable() -> None:
@@ -72,9 +81,8 @@ def disable() -> None:
     except FileNotFoundError:
         return
     try:
-        winreg.DeleteValue(key, VALUE_NAME)
-    except FileNotFoundError:
-        return
+        _delete(winreg, key, VALUE_NAME)
+        _delete(winreg, key, LEGACY_VALUE_NAME)
     finally:
         winreg.CloseKey(key)
 
@@ -95,7 +103,10 @@ def is_enabled() -> bool:
     try:
         winreg.QueryValueEx(key, VALUE_NAME)
     except FileNotFoundError, OSError:
-        return False
+        try:
+            winreg.QueryValueEx(key, LEGACY_VALUE_NAME)
+        except FileNotFoundError, OSError:
+            return False
     finally:
         winreg.CloseKey(key)
     return True

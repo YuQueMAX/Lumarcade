@@ -479,7 +479,7 @@ CONSTANCE_CONFIG = {
     # UPDATE_CHECK environment variable) is a hard off above this switch.
     "UPDATE_CHECK": (
         True,
-        "Ask github.com once a day which LibrePhotos release is the newest, and"
+        "Ask github.com once a day which Lumarcade release is the newest, and"
         " tell admins when it is newer than this server. Nothing about this"
         " server is sent.",
         bool,
@@ -664,7 +664,7 @@ CONSTANCE_CONFIG = {
     ),
     "OIDC_ALLOW_SIGNUP": (
         False,
-        "Allow a first-time SSO login to create a new LibrePhotos account. When "
+        "Allow a first-time SSO login to create a new Lumarcade account. When "
         "off, SSO only logs in users that already exist (admin-provisioned). "
         "Auto-creation additionally requires a configured email provider so the "
         "identity provider's verified-email claim can be trusted.",
@@ -730,9 +730,9 @@ REST_FRAMEWORK = {
 }
 
 SPECTACULAR_SETTINGS = {
-    "TITLE": "LibrePhotos API",
+    "TITLE": "Lumarcade API",
     "DESCRIPTION": (
-        "The REST API of the LibrePhotos backend, used by the web app and the "
+        "The REST API of the Lumarcade backend, used by the web app and the "
         "mobile app. Generated from the DRF serializers and views; "
         "packages/api-client checks its zod schemas against it."
     ),
@@ -925,7 +925,7 @@ DEFAULT_FAVORITE_MIN_RATING = 4
 MAILERS = {"default": {"BACKEND": "api.accounts.mail.DynamicEmailBackend"}}
 # Fallback from-address when the admin has not set one; the stored config value
 # takes precedence (see EmailConfig.effective_from_email).
-DEFAULT_FROM_EMAIL = env_str("DEFAULT_FROM_EMAIL", "LibrePhotos <no-reply@localhost>")
+DEFAULT_FROM_EMAIL = env_str("DEFAULT_FROM_EMAIL", "Lumarcade <no-reply@localhost>")
 
 # Base URL of the frontend, used to build the link in the password-reset email.
 # Falls back to the request's own origin when not set (see PasswordResetView).
@@ -934,7 +934,7 @@ FRONTEND_BASE_URL = env_str("FRONTEND_BASE_URL", "")
 # ---------------------------------------------------------------------------
 # django-allauth (OIDC / SSO) — see api/accounts/adapters.py and api/views/sso.py
 # ---------------------------------------------------------------------------
-# LibrePhotos authenticates with JWT, not sessions. allauth runs the OIDC
+# Lumarcade authenticates with JWT, not sessions. allauth runs the OIDC
 # redirect/callback dance server-side (establishing a short-lived Django
 # session); LOGIN_REDIRECT_URL then hands off to the JWT bridge, which mints the
 # same simplejwt access/refresh the password login issues, sets the cookies
@@ -949,7 +949,7 @@ SOCIALACCOUNT_ADAPTER = "api.accounts.adapters.SSOSocialAccountAdapter"
 ACCOUNT_ADAPTER = "api.accounts.adapters.NoLocalSignupAccountAdapter"
 
 # We never drive password signup/login or verification emails through allauth —
-# LibrePhotos keeps its own login and (separately) its own password reset. Trust
+# Lumarcade keeps its own login and (separately) its own password reset. Trust
 # the IdP's verified-email claim; the adapter enforces it explicitly.
 ACCOUNT_EMAIL_VERIFICATION = "none"
 SOCIALACCOUNT_EMAIL_VERIFICATION = "none"
@@ -966,12 +966,12 @@ SOCIALACCOUNT_STORE_TOKENS = False
 # allauth.urls also mounts allauth's own session-based account views: a second
 # login form, a signup form, and — worst — a second password-reset flow that
 # would bypass the throttling and address-enumeration protections on
-# LibrePhotos' own reset endpoint. This drops those routes (signup, password
+# Lumarcade's own reset endpoint. This drops those routes (signup, password
 # reset/change/set, email management) while leaving account_login/logout
 # resolvable, so allauth's internal reverse() calls still work, and it refuses
 # non-GET requests to the login view it does keep.
 #
-# Note this disables *allauth's* local authentication, not LibrePhotos': the
+# Note this disables *allauth's* local authentication, not Lumarcade's: the
 # username/password login is our own simplejwt endpoint and is untouched, so
 # hybrid login still works as the maintainer asked.
 SOCIALACCOUNT_ONLY = True

@@ -10,7 +10,7 @@ per-user data directory.
 
     librephotos.exe                     start everything and open the browser;
                                         lives in the notification area (tray)
-    librephotos.exe run --port 8000 --data-dir D:\\LibrePhotos --no-browser
+    librephotos.exe run --port 8000 --data-dir D:\\Lumarcade --no-browser
     librephotos.exe manage <command>    any manage.py command, e.g. createadmin
     librephotos.exe service <name>      one sidecar (api.runtime.supervisor starts these)
     librephotos.exe finish-update ...   (internal) an update's folder swap, see librephotos/updater.py
@@ -59,7 +59,8 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
-APP_DIR_NAME = "LibrePhotos"
+APP_DIR_NAME = "Lumarcade"
+LEGACY_APP_DIR_NAME = "LibrePhotos"
 DEFAULT_PORT = 8000
 # The port the message about a taken one suggests instead (#2323).
 ALTERNATIVE_PORT = 8080
@@ -306,7 +307,25 @@ def default_data_dir() -> str:
         base = os.path.join(home, "Library", "Application Support")
     else:
         base = os.environ.get("XDG_DATA_HOME") or os.path.join(home, ".local", "share")
-    return os.path.join(base, APP_DIR_NAME)
+    return adopt_legacy_data_dir(
+        os.path.join(base, LEGACY_APP_DIR_NAME), os.path.join(base, APP_DIR_NAME)
+    )
+
+
+def adopt_legacy_data_dir(legacy: str, wanted: str) -> str:
+    """``wanted``, after moving a data folder the builds before the rename used.
+
+    The library, users and settings stay; only the folder's name changes. When
+    the move fails (another instance holds the folder), the old path is used
+    as it is, so a running install keeps working.
+    """
+    if os.path.exists(wanted) or not os.path.isdir(legacy):
+        return wanted
+    try:
+        os.rename(legacy, wanted)
+    except OSError:
+        return legacy
+    return wanted
 
 
 def apply_build_info(root: str) -> None:
@@ -422,7 +441,7 @@ def child_command(*args: str, role: str | None = None) -> list[str]:
 
 # The job object of _take_children_down_with_us, once it holds this process.
 _job_handles: list[int] = []
-# JobObjectBasicProcessIdList; room for more processes than LibrePhotos starts.
+# JobObjectBasicProcessIdList; room for more processes than Lumarcade starts.
 _JOB_PROCESS_ID_LIST = 3
 _JOB_PROCESS_ID_ROOM = 1024
 
@@ -569,7 +588,7 @@ def _take_children_down_with_us() -> None:
         print(
             "Could not bind child processes to this one "
             f"(Windows error {ctypes.get_last_error()}); "
-            "stop LibrePhotos with Ctrl-C so the sidecars are shut down too",
+            "stop Lumarcade with Ctrl-C so the sidecars are shut down too",
             flush=True,
         )
     else:
@@ -609,30 +628,29 @@ def _tray_image() -> Image.Image:
     )
 
 
-# What the tray icon says while LibrePhotos starts (#2316): its tooltip and the
+# What the tray icon says while Lumarcade starts (#2316): its tooltip and the
 # first, greyed line of its menu.
 STATUS_STARTING = "Starting..."
 STATUS_DATABASE_UPDATE = "Updating the database ({done} of {total})"
 STATUS_DATABASE_SETUP = "Setting up the database ({done} steps done)"
 STATUS_SERVICES = "Starting services..."
 STATUS_RUNNING = "Running at {url}"
-STATUS_WAITING = "Waiting for LibrePhotos to finish starting..."
+STATUS_WAITING = "Waiting for Lumarcade to finish starting..."
 # Notifications, once each: (title, text).
 NOTICE_UPDATE = (
     "Updating the database",
-    "LibrePhotos is updating its database after the update. "
-    "This can take a few minutes.",
+    "Lumarcade is updating its database after the update. This can take a few minutes.",
 )
 NOTICE_SETUP = (
     "Setting up the database",
-    "LibrePhotos is setting up its database. The first start takes a minute or two.",
+    "Lumarcade is setting up its database. The first start takes a minute or two.",
 )
 NOTICE_ALREADY_STARTING = (
-    "LibrePhotos is already starting",
+    "Lumarcade is already starting",
     "It opens in your browser when it is ready.",
 )
 NOTICE_MOVED = (
-    "LibrePhotos now runs from the installed version",
+    "Lumarcade now runs from the installed version",
     "The folder you unzipped it into, {old}, is no longer used. Delete it once "
     "everything works.",
 )
@@ -644,11 +662,11 @@ _OTHER_INSTANCE_POLL_SECONDS = 2.0
 
 
 class StartupCancelledError(Exception):
-    """Quit was chosen in the tray while LibrePhotos was still starting."""
+    """Quit was chosen in the tray while Lumarcade was still starting."""
 
 
 class Startup:
-    """One start of LibrePhotos: its tray icon, the start-up page, the
+    """One start of Lumarcade: its tray icon, the start-up page, the
     start-up child it waits for, the server once there is one, and whether
     Quit was chosen.
 
@@ -698,7 +716,7 @@ class Startup:
                 )
             )
         except Exception as error:
-            # pystray missing, no desktop session: LibrePhotos runs anyway.
+            # pystray missing, no desktop session: Lumarcade runs anyway.
             print(f"No notification area icon: {error!r}", flush=True)
 
     def _menu_bar(self) -> MenuBar | None:
@@ -740,7 +758,7 @@ class Startup:
         self.phase.set(status, reason_code)
 
     def status(self, text: str) -> None:
-        print(f"LibrePhotos: {text}", flush=True)
+        print(f"Lumarcade: {text}", flush=True)
         if self.tray is not None:
             self.tray.set_status(text)
 
@@ -760,7 +778,7 @@ class Startup:
         from librephotos import move_to_installed
 
         if self.launch is None:
-            raise OSError("LibrePhotos was not started through main()")
+            raise OSError("Lumarcade was not started through main()")
         executable = standalone_executable()
         if executable is None:
             raise OSError("only the compiled app moves to the installed version")
@@ -801,7 +819,7 @@ class Startup:
         from librephotos import updater
 
         if self.launch is None:
-            raise OSError("LibrePhotos was not started through main()")
+            raise OSError("Lumarcade was not started through main()")
         left_job = updater.start_finisher(
             staged,
             program_folder(),
@@ -887,7 +905,7 @@ def _report_failure(message: str) -> None:
         ctypes.windll.user32.MessageBoxW(
             None,
             f"{message}\n\nDetails: {log}\nThe start before this one: {previous}",
-            "LibrePhotos",
+            "Lumarcade",
             0x10,
         )
 
@@ -902,7 +920,7 @@ def _tell(message: str) -> None:
     if sys.platform == "win32" and not _has_console_window():
         import ctypes
 
-        ctypes.windll.user32.MessageBoxW(None, message, "LibrePhotos", 0x10)
+        ctypes.windll.user32.MessageBoxW(None, message, "Lumarcade", 0x10)
 
 
 def _alert_without_terminal(message: str) -> None:
@@ -912,7 +930,7 @@ def _alert_without_terminal(message: str) -> None:
         macos_app.alert(message)
 
 
-# A line of Django's system check output naming one of LibrePhotos' own errors
+# A line of Django's system check output naming one of Lumarcade's own errors
 # (api/checks.py): "?: (librephotos.E002) The database 'default' was ...".
 _CHECK_ERROR_LINE = re.compile(r"\(librephotos\.E\d{3}\)\s*(.+)")
 _COMMAND_ERROR_PREFIX = "CommandError: "
@@ -1007,7 +1025,7 @@ def run_startup_step(
 
 
 def port_unavailable_message(port: int, error: OSError | None) -> str:
-    """The message box text for a web server port LibrePhotos cannot listen on.
+    """The message box text for a web server port Lumarcade cannot listen on.
 
     Names the program holding it when the OS says (#2323): "port in use" alone
     leaves the user to find out which of their programs that is.
@@ -1017,9 +1035,9 @@ def port_unavailable_message(port: int, error: OSError | None) -> str:
     example = ALTERNATIVE_PORT if port != ALTERNATIVE_PORT else ALTERNATIVE_PORT + 1
     command, system = run_command_hint()
     another_port = (
-        "start LibrePhotos on another port, for example with "
+        "start Lumarcade on another port, for example with "
         f'"{command} run --port {example}" (see "Using another port" in '
-        f"the LibrePhotos documentation for {system})."
+        f"the Lumarcade documentation for {system})."
     )
     owner = port_owner(port)
     if owner is not None or error is None or error.errno == errno.EADDRINUSE:
@@ -1029,11 +1047,11 @@ def port_unavailable_message(port: int, error: OSError | None) -> str:
             program = f" ({name}, process ID {owner.pid})"
         return (
             f"Port {port} is already used by another program{program}. "
-            "LibrePhotos needs it to show its pages.\n\n"
-            f"Close that program and start LibrePhotos again, or {another_port}"
+            "Lumarcade needs it to show its pages.\n\n"
+            f"Close that program and start Lumarcade again, or {another_port}"
         )
     return (
-        f"LibrePhotos cannot use port {port}: {error.strerror or error}.\n\n"
+        f"Lumarcade cannot use port {port}: {error.strerror or error}.\n\n"
         f"{system} keeps some ports for itself or for other programs; {another_port}"
     )
 
@@ -1066,7 +1084,7 @@ def check_sidecar_ports() -> None:
     next scan then misses what it does (thumbnails of RAW files, dates and
     places, faces, tags), with the reason only in console.log (#2324). This
     instance has not started any sidecar yet, so whatever listens there is
-    someone else: another program, or a LibrePhotos with another data folder.
+    someone else: another program, or a Lumarcade with another data folder.
     Needs Django set up: whether a sidecar is enabled is a site setting.
     """
     from api.runtime.ports import bind_error, port_owner
@@ -1088,11 +1106,11 @@ def check_sidecar_ports() -> None:
         return
     listing = "\n".join(blocked)
     raise StartupError(
-        "Ports LibrePhotos needs for its background services are already used "
+        "Ports Lumarcade needs for its background services are already used "
         f"by other programs:\n\n{listing}\n\n"
-        "Close those programs and start LibrePhotos again, or move the services "
+        "Close those programs and start Lumarcade again, or move the services "
         f"to free ports, for example with {first_variable} (see "
-        '"Using another port" in the LibrePhotos documentation for '
+        '"Using another port" in the Lumarcade documentation for '
         f"{run_command_hint()[1]})."
     )
 
@@ -1136,7 +1154,7 @@ def run_server(
     and only waits for the first one to answer.
 
     From the port check on, the start-up page answers on the port (#2310),
-    so the browser opens at once and says "LibrePhotos is updating" (or why
+    so the browser opens at once and says "Lumarcade is updating" (or why
     it failed) instead of waiting for the server.
     """
     import django
@@ -1158,9 +1176,9 @@ def run_server(
         _wait_for_other_instance(data_dir, url, open_browser, tray, startup)
         return
     if _already_running(url):
-        # LibrePhotos from another data folder on this port: show it instead
+        # Lumarcade from another data folder on this port: show it instead
         # of failing on its port where nobody would see it.
-        print(f"LibrePhotos is already running at {url}", flush=True)
+        print(f"Lumarcade is already running at {url}", flush=True)
         if open_browser:
             webbrowser.open(url)
         return
@@ -1222,7 +1240,7 @@ def _wait_for_other_instance(
     """Another process holds the data folder: wait for it to answer, then
     open the browser on it. Changes nothing on disk (#2316)."""
     other = instance_lock.holder_url(data_dir) or url
-    print(f"LibrePhotos is already starting from {data_dir} at {other}", flush=True)
+    print(f"Lumarcade is already starting from {data_dir} at {other}", flush=True)
     if not _already_running(other):
         if tray:
             startup.show_tray(other, STATUS_WAITING)
@@ -1231,7 +1249,7 @@ def _wait_for_other_instance(
         while not _already_running(other):
             if time.monotonic() >= deadline:
                 raise StartupError(
-                    "LibrePhotos is already starting from this data folder, "
+                    "Lumarcade is already starting from this data folder, "
                     f"but it has not answered at {other} for "
                     f"{OTHER_INSTANCE_TIMEOUT_SECONDS / 60:.0f} minutes."
                 )
@@ -1302,12 +1320,12 @@ def prepare_database(startup: Startup | None = None) -> None:
     # not happen -- the one start that most needs a copy.
     run_startup_step(
         ["rename_local_migrations", "--apply"],
-        "LibrePhotos could not update its database, so it did not start.",
+        "Lumarcade could not update its database, so it did not start.",
         startup,
     )
     lines = run_startup_step(
         ["backup_database", "--if-pending-migrations"],
-        "LibrePhotos could not back up your database before updating it, "
+        "Lumarcade could not back up your database before updating it, "
         "so it did not start.",
         startup,
     )
@@ -1317,7 +1335,7 @@ def prepare_database(startup: Startup | None = None) -> None:
         startup.status(STATUS_DATABASE_UPDATE.format(done=0, total=total))
     run_startup_step(
         ["migrate", "--noinput"],
-        "LibrePhotos could not update its database, so it did not start.",
+        "Lumarcade could not update its database, so it did not start.",
         startup,
         MigrationProgress(startup, total),
     )
@@ -1335,8 +1353,8 @@ def _serve(
     it reloads into the app once the server answers."""
     stopped = threading.Event()
     try:
-        _set_console_title(f"LibrePhotos - {url} - close this window to stop")
-        print(f"LibrePhotos is starting at {url}", flush=True)
+        _set_console_title(f"Lumarcade - {url} - close this window to stop")
+        print(f"Lumarcade is starting at {url}", flush=True)
         threading.Thread(
             target=_say_when_running,
             args=(server, url, startup, stopped),
@@ -1384,7 +1402,7 @@ def enable_updater(startup: Startup, url: str) -> None:
             moves,
         )
     except Exception:
-        # An updater problem must never keep LibrePhotos from starting: the
+        # An updater problem must never keep Lumarcade from starting: the
         # update steps in the docs still work.
         logger.exception("The built-in updater is off")
 
@@ -1440,7 +1458,7 @@ def forward_to_installed(data_dir: str, launch: Launch) -> bool:
     )
     if target is None:
         return False
-    print(f"LibrePhotos moved to {target.parent}; starting it there", flush=True)
+    print(f"Lumarcade moved to {target.parent}; starting it there", flush=True)
     subprocess.Popen([str(target), *launch.argv], env=launch.environ, cwd=launch.cwd)
     return True
 
@@ -1456,7 +1474,7 @@ def _shutdown(cluster: subprocess.Popen[bytes] | None) -> None:
     """Stop this instance's sidecars and job cluster, and nobody else's.
 
     stop_service alone stops every process running a sidecar, whichever
-    LibrePhotos started it (#2316): a second instance on its way out took the
+    Lumarcade started it (#2316): a second instance on its way out took the
     first one's sidecars down with it.
     """
     from api.runtime.supervisor import SERVICES, stop_extra_replicas, stop_service
@@ -1488,7 +1506,7 @@ def own_process_ids() -> set[int]:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="librephotos", description="LibrePhotos standalone"
+        prog="librephotos", description="Lumarcade standalone"
     )
     parser.add_argument(
         "--data-dir",
@@ -1544,7 +1562,7 @@ def build_parser() -> argparse.ArgumentParser:
         sub.add_parser("finish-move", help="(internal) move to the installed version")
     )
     login = sub.add_parser(
-        "start-at-login", help="macOS: open LibrePhotos when you log in, or stop it"
+        "start-at-login", help="macOS: open Lumarcade when you log in, or stop it"
     )
     login.add_argument("state", choices=("on", "off", "status"))
 
@@ -1616,7 +1634,7 @@ def main(argv: list[str] | None = None) -> None:
             lan.configure(args.host, args.port, "https" if tls else "http")
             run_app(args, startup, tls=tls)
         except StartupCancelledError:
-            print("LibrePhotos was quit while it was starting", flush=True)
+            print("Lumarcade was quit while it was starting", flush=True)
         except instance_lock.InstanceLockError as error:
             # "[Errno 13] Permission denied" names nothing the user can act
             # on: say which file, and the two causes worth trying.
@@ -1645,7 +1663,7 @@ def run_app(
             tls=tls,
         )
     except StartupCancelledError:
-        print("LibrePhotos was quit while it was starting", flush=True)
+        print("Lumarcade was quit while it was starting", flush=True)
     except StartupError as error:
         startup.set_phase(startup_page.FAILED, error.reason_code)
         _report_failure(str(error))
@@ -1655,7 +1673,7 @@ def run_app(
 
         traceback.print_exc()
         startup.set_phase(startup_page.FAILED)
-        _report_failure(f"LibrePhotos could not start: {error}")
+        _report_failure(f"Lumarcade could not start: {error}")
         raise SystemExit(1) from error
     finally:
         startup.close()
@@ -1720,14 +1738,14 @@ def start_at_login(state: str, launch: Launch) -> int:
 
     home = login_item_home()
     if not release_layout.current().is_bundle or standalone_executable() is None:
-        print("Opening LibrePhotos at login is for the installed Mac app", flush=True)
+        print("Opening Lumarcade at login is for the installed Mac app", flush=True)
         return 2
     if state == "on":
         path = login_item.enable(program_folder(), home, login_item_where(launch))
-        print(f"LibrePhotos opens when you log in ({path})", flush=True)
+        print(f"Lumarcade opens when you log in ({path})", flush=True)
     elif state == "off":
         login_item.disable(home)
-        print("LibrePhotos no longer opens when you log in", flush=True)
+        print("Lumarcade no longer opens when you log in", flush=True)
     else:
         print("on" if login_item.is_enabled(home) else "off", flush=True)
     return 0

@@ -5,7 +5,7 @@ The model is LAION's ViT-B/32 trained on DataComp-XL
 zero-shot), exported by ``scripts/build_openclip_onnx.py`` as two graphs that
 return the raw, unnormalised 512-d projections: ``visual.onnx`` (the image
 tower) and ``textual.onnx`` (the text tower). It is the only image-text model
-LibrePhotos runs: one image-tower run per photo gives its tags and its
+Lumarcade runs: one image-tower run per photo gives its tags and its
 semantic-search embedding.
 
 Tagging embeds every thing of ``tags.txt`` once with the text tower (cached
