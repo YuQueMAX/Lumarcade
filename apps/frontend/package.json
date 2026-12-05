@@ -106,6 +106,7 @@
   },
   "resolutions": {
     "react-i18next": "^17.0.0",
-    "nwsapi": "2.2.13"
+    "nwsapi": "2.2.13",
+    "cross-spawn": "^7.1.0"
   }
 }
