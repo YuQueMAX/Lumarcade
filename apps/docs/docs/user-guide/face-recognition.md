@@ -17,6 +17,8 @@ The face dashboard is the **Faces** page, where you label, confirm and clean up 
 
 On a phone, People is under the **Albums** tab at the bottom of the screen. Up to 1.5.x, the dashboard was opened with **Manage faces** in the People page's menu.
 
+The dashboard leaves out faces whose crop is under 24 pixels tall. Those are background faces in low-resolution videos: enlarged into a tile they are only a blur, and they made a group unreadable. The faces stay in the database, so raising the minimum face size and scanning again, or labelling the group, still counts them.
+
 ## Label a face
 
 To label a face, select it and click the tag button in the toolbar (**Add to an existing face ID or create a new face ID**), or choose **Label as…** in the face's **⋮** menu. A pop-up titled **Label faces** will show up where you can either search for an already existing person or add a new person. We want to add a new person, so type the name into the **Person name** field under **New person** and click **Add person** (the button stays disabled until you enter a name that does not already exist). Now the face is associated with the person.

@@ -18,7 +18,7 @@ A private space keeps things out of the app, not off the disk. It is not encrypt
 2. Choose a passphrase of at least 8 characters and save it.
 3. Unlock with it, then create an album and upload photos or videos.
 
-The passphrase is stored hashed, and it is separate from your account password. Unlocking lasts 30 minutes; **Lock** ends it immediately, and so does closing the browser session. Five wrong attempts pause unlocking for five minutes.
+The passphrase is stored hashed, and it is separate from your account password. Unlocking lasts three minutes without activity; **Lock** ends it immediately, and so does closing the browser session. Five wrong attempts pause unlocking for five minutes.
 
 ## What it does
 
@@ -28,10 +28,15 @@ The passphrase is stored hashed, and it is separate from your account password. 
 - **Video** plays with seeking, because the same byte-range support serves it.
 - **Deleting** an item or album deletes its copy in the private space. Deleting your account deletes the whole space.
 
+## Moving library photos in
+
+<Since version="1.7.0.37" /> Select photos or videos anywhere in the library, open **More**, and choose **Move to the private space**. They leave the timeline, albums, search and sharing, and appear in the private space without being copied.
+
+The album is optional: the dialog starts on your first private album, and if the space has no album yet it creates one named **Private space**. You can clear the picker to use that default.
+
 ## What it does not do
 
 - It does not encrypt files, and it does not protect them from someone with access to this computer or its backups.
-- It cannot take an existing library photo into the space in this version; adding photos and videos is by upload.
 - It has no sharing, public links, search or mobile sync.
 
 ## If you forget the passphrase

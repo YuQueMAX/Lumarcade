@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+﻿import { expect, test } from "@playwright/test";
 
 const PHONE = { width: 390, height: 844 };
 
@@ -27,6 +27,29 @@ test.describe("the phone's optimised paths", () => {
     await expect(page.getByRole("button", { name: "All", exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: "Open", exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: "Failed", exact: true })).toBeVisible();
+  });
+
+  test("a fast scroll keeps its day requests and touch targets in budget", async ({ page }) => {
+    const dayRequests: string[] = [];
+    page.on("request", request => {
+      if (/\/api\/days\/\d+\/photos\//.test(request.url())) dayRequests.push(request.url());
+    });
+
+    await page.goto("/");
+    await expect(page.getByRole("heading", { name: "Photos" })).toBeVisible();
+    for (let step = 0; step < 20; step += 1) {
+      await page.evaluate(() => window.scrollBy(0, 5000));
+      await page.waitForTimeout(30);
+    }
+    await page.waitForTimeout(800);
+
+    expect(dayRequests.length).toBeLessThanOrEqual(24);
+    const smallControls = await page.locator("footer button, footer a").evaluateAll(elements =>
+      elements
+        .map(element => element.getBoundingClientRect())
+        .filter(box => box.width > 0 && (box.width < 36 || box.height < 36)).length
+    );
+    expect(smallControls).toBe(0);
   });
 });
 

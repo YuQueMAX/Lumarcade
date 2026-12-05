@@ -292,6 +292,12 @@ Your **Write edits to files** setting (Settings → Metadata) controls whether t
 
 <Since version="1.4.0" /> Up to 1.3.0, a rotation never reached the sidecar, and **Save to media file** wrote a wrong EXIF Orientation into HEIC, AVIF and RAW originals (often the opposite turn), replacing the camera's own value. LibrePhotos' own thumbnails were not affected. If another app shows such a file turned the wrong way, set its orientation there or with `exiftool -Orientation=...`.
 
+### Video playback
+
+Videos open with the browser's own controls: play/pause, seeking, volume and fullscreen. The top-right menu picks a playback speed (0.5×, 1×, 1.5× or 2×), and where the browser supports it, **Picture in picture**.
+
+When you leave a video and open it again, a note offers to continue from where you stopped. The position is kept per browser.
+
 ## Photo Details Sidebar
 
 The sidebar displays detailed information about the current photo and provides quick access to related content.
