@@ -40,6 +40,13 @@
   border-bottom: 1px solid var(--mantine-color-default-border);
 }
 
+@media (max-width: 47.99em) {
+  .chipBar {
+    margin-inline: -12px;
+    padding-inline: 12px;
+  }
+}
+
 /* A fade at the right edge says there are more chips. */
 .chipScroll {
   mask-image: linear-gradient(to right, black calc(100% - 24px), transparent);
