@@ -38,6 +38,8 @@ export const STORAGE_KEYS = {
   sidebarPinned: "lp:sidebar.pinned.v1",
   // Whether the sidebar lists the recent albums
   sidebarRecentAlbums: "lp:sidebar.recentAlbums.v1",
+  // The vertical Reels feed's 5-minute resume snapshot (orientation, queue, index, mute).
+  reelsSession: "lp:reels.session.v1",
   // The private space's unlock grant and when it was last used (2026-12-02): three minutes
   // of no activity and the space asks for the passphrase again.
   vaultGrant: "lp:vault.grant.v1",

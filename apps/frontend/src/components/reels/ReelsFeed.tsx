@@ -1,14 +1,18 @@
-import { ActionIcon, Button, Loader, Text } from "@mantine/core";
-import { IconArrowLeft, IconVideo } from "@tabler/icons-react";
+import { Button, Loader, Text } from "@mantine/core";
+import { IconVideo } from "@tabler/icons-react";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ErrorState } from "../common/ErrorState";
 import classes from "./ReelsFeed.module.css";
 import { ReelSlide, type ReelSlot } from "./ReelSlide";
+import { clearReelsSession, loadReelsSession, saveReelsSession } from "./reelsSession";
+import { ReelsTopBar } from "./ReelsTopBar";
 import { useAutoAdvanceCountdown } from "./useAutoAdvanceCountdown";
 import { useReelsQueue, type ReelsBatchFetcher, type ReelsOrientation } from "./useReelsQueue";
 
-const ORIENTATIONS: readonly ReelsOrientation[] = ["all", "portrait", "landscape"];
+const WHEEL_THRESHOLD_PX = 24;
+const WHEEL_COOLDOWN_MS = 380;
+const TOP_BAR_IDLE_MS = 3000;
 
 type ReelsFeedProps = {
   onBack: () => void;
@@ -22,20 +26,100 @@ function slotFor(index: number, activeIndex: number): ReelSlot {
   return "far";
 }
 
+function useTopBarAutoFade(alwaysVisible: boolean) {
+  const [visible, setVisible] = useState(true);
+  const hoveredRef = useRef(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const scheduleHide = useCallback(() => {
+    if (timerRef.current !== null) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    if (hoveredRef.current || alwaysVisible) return;
+    timerRef.current = setTimeout(() => {
+      if (!hoveredRef.current) setVisible(false);
+    }, TOP_BAR_IDLE_MS);
+  }, [alwaysVisible]);
+
+  const reveal = useCallback(() => {
+    setVisible(true);
+    scheduleHide();
+  }, [scheduleHide]);
+
+  const setHovered = useCallback(
+    (hovered: boolean) => {
+      hoveredRef.current = hovered;
+      if (hovered) {
+        setVisible(true);
+        if (timerRef.current !== null) {
+          clearTimeout(timerRef.current);
+          timerRef.current = null;
+        }
+      } else {
+        scheduleHide();
+      }
+    },
+    [scheduleHide]
+  );
+
+  useEffect(() => {
+    if (alwaysVisible) {
+      setVisible(true);
+      if (timerRef.current !== null) {
+        clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
+      return undefined;
+    }
+    scheduleHide();
+    return () => {
+      if (timerRef.current !== null) {
+        clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
+    };
+  }, [alwaysVisible, scheduleHide]);
+
+  return { visible: visible || alwaysVisible, reveal, setHovered };
+}
+
 export function ReelsFeed({ onBack, fetcher }: ReelsFeedProps) {
   const { t } = useTranslation();
-  const [orientation, setOrientation] = useState<ReelsOrientation>("all");
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [restoredSession] = useState(() => loadReelsSession());
+  const [orientation, setOrientation] = useState<ReelsOrientation>(() => restoredSession?.orientation ?? "all");
+  const [activeIndex, setActiveIndex] = useState(() => restoredSession?.activeIndex ?? 0);
+  const [muted, setMuted] = useState(() => restoredSession?.muted ?? true);
 
   const scrollerRef = useRef<HTMLDivElement | null>(null);
   const slideRefs = useRef<Array<HTMLDivElement | null>>([]);
-  const activeIndexRef = useRef(0);
+  const activeIndexRef = useRef(activeIndex);
   activeIndexRef.current = activeIndex;
   const itemsLengthRef = useRef(0);
   const pendingAdvanceRef = useRef(false);
+  const lastWheelAtRef = useRef(0);
+  const restoredScrollDoneRef = useRef(false);
 
-  const queue = useReelsQueue(orientation, activeIndex, fetcher);
+  const queue = useReelsQueue(orientation, activeIndex, fetcher, restoredSession);
   itemsLengthRef.current = queue.items.length;
+  const topBar = useTopBarAutoFade(queue.isInitialLoading || queue.items.length === 0);
+
+  useEffect(() => {
+    if (restoredScrollDoneRef.current) return;
+    if (!restoredSession || restoredSession.activeIndex <= 0) {
+      restoredScrollDoneRef.current = true;
+      return;
+    }
+    if (queue.items.length > restoredSession.activeIndex) {
+      restoredScrollDoneRef.current = true;
+      slideRefs.current[restoredSession.activeIndex]?.scrollIntoView({ behavior: "auto", block: "start" });
+    }
+  }, [queue.items.length, restoredSession]);
+
+  useEffect(() => {
+    if (queue.isInitialLoading || queue.items.length === 0) return;
+    saveReelsSession({ orientation, items: queue.items, activeIndex, seenIds: [...queue.seenIds], muted });
+  }, [orientation, queue.items, queue.seenIds, queue.isInitialLoading, activeIndex, muted]);
 
   const scrollToIndex = useCallback((nextIndex: number) => {
     const clamped = Math.max(0, Math.min(nextIndex, itemsLengthRef.current - 1));
@@ -50,14 +134,12 @@ export function ReelsFeed({ onBack, fetcher }: ReelsFeedProps) {
       pendingAdvanceRef.current = false;
       scrollToIndex(nextIndex);
     } else {
-      // Next batch is still loading: advance automatically as soon as it lands.
       pendingAdvanceRef.current = true;
     }
   }, [scrollToIndex]);
 
   const countdown = useAutoAdvanceCountdown(handleAdvanceComplete, 5);
 
-  // Fulfill a pending auto-advance once newly prefetched items arrive.
   useEffect(() => {
     if (!pendingAdvanceRef.current) return;
     const nextIndex = activeIndexRef.current + 1;
@@ -76,13 +158,13 @@ export function ReelsFeed({ onBack, fetcher }: ReelsFeedProps) {
     (next: ReelsOrientation) => {
       if (next === orientation) return;
       cancelCountdown();
+      clearReelsSession();
       setActiveIndex(0);
       setOrientation(next);
-      if (scrollerRef.current) {
-        scrollerRef.current.scrollTop = 0;
-      }
+      topBar.reveal();
+      if (scrollerRef.current) scrollerRef.current.scrollTop = 0;
     },
-    [orientation, cancelCountdown]
+    [orientation, cancelCountdown, topBar]
   );
 
   const handlePlayNow = useCallback(() => {
@@ -90,15 +172,24 @@ export function ReelsFeed({ onBack, fetcher }: ReelsFeedProps) {
     handleAdvanceComplete();
   }, [cancelCountdown, handleAdvanceComplete]);
 
-  const handleVideoEnded = useCallback(() => {
-    countdown.start();
-  }, [countdown]);
+  const handleWheel = useCallback(
+    (event: React.WheelEvent<HTMLDivElement>) => {
+      if (Math.abs(event.deltaY) < WHEEL_THRESHOLD_PX) return;
+      event.preventDefault();
+      const now = Date.now();
+      if (now - lastWheelAtRef.current < WHEEL_COOLDOWN_MS) return;
+      const nextIndex = activeIndexRef.current + (event.deltaY > 0 ? 1 : -1);
+      if (nextIndex < 0 || nextIndex >= itemsLengthRef.current) return;
+      lastWheelAtRef.current = now;
+      cancelCountdown();
+      scrollToIndex(nextIndex);
+    },
+    [cancelCountdown, scrollToIndex]
+  );
 
-  // Track which slide is snapped in view during manual touch/wheel scrolling.
   useEffect(() => {
     const scroller = scrollerRef.current;
     if (!scroller || typeof IntersectionObserver === "undefined" || queue.items.length === 0) return undefined;
-
     const observer = new IntersectionObserver(
       entries => {
         for (const entry of entries) {
@@ -114,14 +205,12 @@ export function ReelsFeed({ onBack, fetcher }: ReelsFeedProps) {
       },
       { root: scroller, threshold: 0.6 }
     );
-
     for (const node of slideRefs.current) {
       if (node) observer.observe(node);
     }
     return () => observer.disconnect();
   }, [queue.items.length, cancelCountdown]);
 
-  // Keyboard navigation: ArrowDown / PageDown, ArrowUp / PageUp, Escape.
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.defaultPrevented) return;
@@ -132,15 +221,13 @@ export function ReelsFeed({ onBack, fetcher }: ReelsFeedProps) {
       if (event.key === "ArrowDown" || event.key === "PageDown") {
         event.preventDefault();
         cancelCountdown();
-        if (activeIndexRef.current + 1 < itemsLengthRef.current) {
-          scrollToIndex(activeIndexRef.current + 1);
-        }
+        topBar.reveal();
+        if (activeIndexRef.current + 1 < itemsLengthRef.current) scrollToIndex(activeIndexRef.current + 1);
       } else if (event.key === "ArrowUp" || event.key === "PageUp") {
         event.preventDefault();
         cancelCountdown();
-        if (activeIndexRef.current > 0) {
-          scrollToIndex(activeIndexRef.current - 1);
-        }
+        topBar.reveal();
+        if (activeIndexRef.current > 0) scrollToIndex(activeIndexRef.current - 1);
       } else if (event.key === "Escape") {
         event.preventDefault();
         cancelCountdown();
@@ -149,42 +236,26 @@ export function ReelsFeed({ onBack, fetcher }: ReelsFeedProps) {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [cancelCountdown, scrollToIndex, onBack]);
+  }, [cancelCountdown, scrollToIndex, onBack, topBar]);
 
   return (
-    <div className={classes.root}>
-      <div className={classes.topBar}>
-        <ActionIcon
-          variant="subtle"
-          size="lg"
-          radius="xl"
-          aria-label={t("reels.back")}
-          className={classes.backButton}
-          onClick={() => {
-            cancelCountdown();
-            onBack();
-          }}
-        >
-          <IconArrowLeft size={20} />
-        </ActionIcon>
-
-        <div className={classes.filterGroup} role="group" aria-label={t("reels.title")}>
-          {ORIENTATIONS.map(value => {
-            const active = orientation === value;
-            return (
-              <button
-                key={value}
-                type="button"
-                aria-pressed={active}
-                className={active ? `${classes.filterChip} ${classes.filterChipActive}` : classes.filterChip}
-                onClick={() => handleOrientationChange(value)}
-              >
-                {t(`reels.orientation.${value}`)}
-              </button>
-            );
-          })}
-        </div>
-      </div>
+    <div
+      data-testid="reels-root"
+      className={classes.root}
+      onPointerMove={topBar.reveal}
+      onMouseMove={topBar.reveal}
+      onTouchStart={topBar.reveal}
+    >
+      <ReelsTopBar
+        visible={topBar.visible}
+        orientation={orientation}
+        onBack={() => {
+          cancelCountdown();
+          onBack();
+        }}
+        onOrientationChange={handleOrientationChange}
+        onHoverChange={topBar.setHovered}
+      />
 
       {queue.isInitialLoading ? (
         <div className={classes.centerState}>
@@ -207,7 +278,7 @@ export function ReelsFeed({ onBack, fetcher }: ReelsFeedProps) {
           )}
         </div>
       ) : (
-        <div ref={scrollerRef} className={classes.scroller}>
+        <div ref={scrollerRef} data-testid="reels-scroller" className={classes.scroller} onWheel={handleWheel}>
           {queue.items.map((entry, index) => (
             <div
               key={entry.key}
@@ -220,7 +291,10 @@ export function ReelsFeed({ onBack, fetcher }: ReelsFeedProps) {
               <ReelSlide
                 photo={entry.photo}
                 slot={slotFor(index, activeIndex)}
-                onEnded={handleVideoEnded}
+                muted={muted}
+                preloadNext={index === activeIndex + 1}
+                onMutedChange={setMuted}
+                onEnded={countdown.start}
                 onPlay={cancelCountdown}
               />
             </div>

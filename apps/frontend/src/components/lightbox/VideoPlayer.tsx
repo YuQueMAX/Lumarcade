@@ -1,6 +1,6 @@
 import type { MediaDiagnostics } from "@librephotos/api-client";
-import { ActionIcon, Alert, Button, Center, Code, Group, Loader, Menu, Stack, Text, Tooltip } from "@mantine/core";
-import { IconCopy as CopyIcon, IconGauge, IconPictureInPicture } from "@tabler/icons-react";
+import { ActionIcon, Alert, Button, Center, Code, Group, Loader, Stack, Text, Tooltip } from "@mantine/core";
+import { IconCopy as CopyIcon } from "@tabler/icons-react";
 import type { TFunction } from "i18next";
 import React, { memo, useCallback, useEffect, useEffectEvent, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -13,9 +13,10 @@ import { useVideoShortcuts } from "./playPause";
 import { useVideoPlayback, useVideoPlaybackState } from "./useVideoPlayback";
 import { useVideoStart } from "./useVideoStart";
 import type { DiagnosticFact, VideoErrorKind } from "./videoFailure";
-import { classifyVideoFailure, factToText, formatSeekDistance, REMEDY_KEYS } from "./videoFailure";
+import { classifyVideoFailure, factToText, REMEDY_KEYS } from "./videoFailure";
 import { shownError } from "./videoPlayback";
 import classes from "./VideoPlayer.module.css";
+import { PlaybackMenu, SeekHintOverlay } from "./VideoPlayerOverlays";
 import type { VideoStart } from "./videoStart";
 import { VideoStartNote } from "./VideoStartNote";
 
@@ -53,6 +54,8 @@ type VideoPlayerProps = {
    * page, an embedded clip) or when the caller has none.
    */
   photoId?: string;
+  muted?: boolean;
+  onMutedChange?: (muted: boolean) => void;
 };
 
 /**
@@ -106,62 +109,6 @@ function diagnosticFactsOf(t: TFunction, diagnostics: MediaDiagnostics | undefin
  * the video. Reporting every failure as "unsupported or unavailable" is what
  * made issue #714 unsolvable from a bug report for years.
  */
-function PlaybackMenu({ videoRef }: Readonly<{ videoRef: React.RefObject<HTMLVideoElement | null> }>) {
-  const { t } = useTranslation();
-  return (
-    <Menu position="bottom-end" withinPortal>
-      <Menu.Target>
-        <ActionIcon
-          variant="light"
-          color="gray"
-          size="sm"
-          aria-label={t("lightbox.video.speed")}
-          className={classes.speed}
-        >
-          <IconGauge size={16} />
-        </ActionIcon>
-      </Menu.Target>
-      <Menu.Dropdown>
-        {[0.5, 1, 1.5, 2].map(rate => (
-          <Menu.Item
-            key={rate}
-            onClick={() => {
-              if (videoRef.current) videoRef.current.playbackRate = rate;
-            }}
-          >
-            {rate === 1 ? t("lightbox.video.speednormal") : `${rate}×`}
-          </Menu.Item>
-        ))}
-        {document.pictureInPictureEnabled && (
-          <Menu.Item
-            leftSection={<IconPictureInPicture size={14} />}
-            onClick={() => void videoRef.current?.requestPictureInPicture()}
-          >
-            {t("lightbox.video.pip")}
-          </Menu.Item>
-        )}
-      </Menu.Dropdown>
-    </Menu>
-  );
-}
-
-function SeekHintOverlay({ hint }: Readonly<{ hint: { seconds: number } | "unavailable" | null }>) {
-  const { t } = useTranslation();
-  if (hint === null) return null;
-  return (
-    <Center style={{ position: "absolute", inset: 0, zIndex: 2, pointerEvents: "none" }}>
-      <Text
-        size="xl"
-        fw={600}
-        c="white"
-        style={{ background: "var(--app-scrim-black-65)", borderRadius: 8, padding: "8px 16px" }}
-      >
-        {hint === "unavailable" ? t("lightbox.video.seekunavailable") : formatSeekDistance(hint.seconds)}
-      </Text>
-    </Center>
-  );
-}
-
 export const VideoPlayer = memo(function VideoPlayer({
   url,
   fallbackUrl,
@@ -176,6 +123,8 @@ export const VideoPlayer = memo(function VideoPlayer({
   convertible = true,
   start,
   photoId,
+  muted,
+  onMutedChange,
 }: VideoPlayerProps) {
   const { t } = useTranslation();
   const { data: auth } = useAccessToken();
@@ -420,16 +369,12 @@ export const VideoPlayer = memo(function VideoPlayer({
             position: "absolute",
             inset: 0,
             zIndex: 1,
-            // A faint scrim, never an opaque poster: the <video> element under
-            // it already shows the poster (or the first frame), and a covering
-            // layer hid the picture while a paused video loaded (1.6.0.25).
             background: "var(--app-scrim-black-25)",
             borderRadius: "8px",
           }}
         >
           <Stack align="center" gap="sm">
             <Loader color="white" size="lg" />
-            {/* A conversion can take many seconds to start; say why it waits. */}
             {src.includes("transcode=1") && (
               <Text
                 size="sm"
@@ -459,6 +404,12 @@ export const VideoPlayer = memo(function VideoPlayer({
         poster={posterUrl}
         controls={controls}
         autoPlay={playing}
+        muted={muted}
+        onVolumeChange={
+          onMutedChange
+            ? event => onMutedChange(event.currentTarget.muted || event.currentTarget.volume === 0)
+            : undefined
+        }
         onCanPlay={handleCanPlay}
         onLoadedMetadata={videoStart.onLoadedMetadata}
         onTimeUpdate={resumePlayback.onTimeUpdate}

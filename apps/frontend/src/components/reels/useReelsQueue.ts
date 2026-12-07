@@ -24,8 +24,15 @@ const BATCH_SIZE = 8;
 const MAX_EXCLUDE = 200;
 const PREFETCH_THRESHOLD = 2;
 
+export type ReelsInitialSnapshot = {
+  orientation: ReelsOrientation;
+  items: ReelsEntry[];
+  seenIds: string[];
+};
+
 export type ReelsQueueState = {
   items: ReelsEntry[];
+  seenIds: readonly string[];
   isInitialLoading: boolean;
   isFetchingMore: boolean;
   error: unknown;
@@ -37,24 +44,31 @@ export type ReelsQueueState = {
  * - draws 8 videos per batch, skipping up to the last 200 shown ids;
  * - prefetches when remaining unseen items drop to 2 or fewer;
  * - wraps around cleanly once the current orientation has been exhausted;
- * - discards stale in-flight responses whenever orientation changes.
+ * - discards stale in-flight responses whenever orientation changes;
+ * - can hydrate immediately from a 5-minute session snapshot without refetching.
  */
 export function useReelsQueue(
   orientation: ReelsOrientation,
   activeIndex: number,
-  fetcher: ReelsBatchFetcher = fetchReelsBatch
+  fetcher: ReelsBatchFetcher = fetchReelsBatch,
+  initialSnapshot: ReelsInitialSnapshot | null = null
 ): ReelsQueueState {
-  const [items, setItems] = useState<ReelsEntry[]>([]);
-  const [isInitialLoading, setIsInitialLoading] = useState(true);
+  const hasMatchingInitial =
+    initialSnapshot !== null && initialSnapshot.orientation === orientation && initialSnapshot.items.length > 0;
+
+  const [items, setItems] = useState<ReelsEntry[]>(() => (hasMatchingInitial ? initialSnapshot.items : []));
+  const [seenIds, setSeenIds] = useState<string[]>(() => (hasMatchingInitial ? initialSnapshot.seenIds : []));
+  const [isInitialLoading, setIsInitialLoading] = useState(!hasMatchingInitial);
   const [isFetchingMore, setIsFetchingMore] = useState(false);
   const [error, setError] = useState<unknown>(null);
 
   const generationRef = useRef(0);
-  const entrySeqRef = useRef(0);
+  const entrySeqRef = useRef(hasMatchingInitial ? initialSnapshot.items.length : 0);
+  const hydratedOrientationRef = useRef<ReelsOrientation | null>(hasMatchingInitial ? orientation : null);
   const inFlightRef = useRef(false);
   const exhaustedRef = useRef(false);
-  const seenIdsRef = useRef<string[]>([]);
-  const itemsLengthRef = useRef(0);
+  const seenIdsRef = useRef<string[]>(hasMatchingInitial ? initialSnapshot.seenIds : []);
+  const itemsLengthRef = useRef(hasMatchingInitial ? initialSnapshot.items.length : 0);
   const fetcherRef = useRef(fetcher);
   fetcherRef.current = fetcher;
 
@@ -102,8 +116,9 @@ export function useReelsQueue(
 
         const seenSet = new Set(seenIdsRef.current);
         const fresh = wrapped ? batch : batch.filter(video => !seenSet.has(video.id));
-        const nextSeen = [...seenIdsRef.current, ...fresh.map(video => video.id)];
-        seenIdsRef.current = nextSeen.slice(-MAX_EXCLUDE);
+        const nextSeen = [...seenIdsRef.current, ...fresh.map(video => video.id)].slice(-MAX_EXCLUDE);
+        seenIdsRef.current = nextSeen;
+        setSeenIds(nextSeen);
 
         if (fresh.length > 0) {
           const entries: ReelsEntry[] = fresh.map(photo => {
@@ -128,14 +143,19 @@ export function useReelsQueue(
     [orientation]
   );
 
-  // Reset and draw the first batch whenever orientation changes.
+  // Reset and draw the first batch whenever orientation changes (skip once if hydrated from session).
   useEffect(() => {
+    if (hydratedOrientationRef.current === orientation) {
+      hydratedOrientationRef.current = null;
+      return;
+    }
     generationRef.current += 1;
     inFlightRef.current = false;
     exhaustedRef.current = false;
     seenIdsRef.current = [];
     itemsLengthRef.current = 0;
     setItems([]);
+    setSeenIds([]);
     setError(null);
     setIsFetchingMore(false);
     setIsInitialLoading(true);
@@ -158,6 +178,7 @@ export function useReelsQueue(
 
   return {
     items,
+    seenIds,
     isInitialLoading,
     isFetchingMore,
     error,

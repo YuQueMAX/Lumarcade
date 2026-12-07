@@ -4,10 +4,12 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import i18n from "../../i18n";
 import { ReelsFeed } from "./ReelsFeed";
+import { clearReelsSession } from "./reelsSession";
 import type { ReelsBatchFetcher, ReelsPhoto } from "./useReelsQueue";
 
 const playerStubs = vi.hoisted(() => ({
   onEndedById: new Map<string, (() => void) | undefined>(),
+  onMutedChangeById: new Map<string, ((muted: boolean) => void) | undefined>(),
 }));
 
 vi.mock("../lightbox/VideoPlayer", () => ({
@@ -15,15 +17,20 @@ vi.mock("../lightbox/VideoPlayer", () => ({
     photoId,
     url,
     fallbackUrl,
+    muted,
+    onMutedChange,
     onEnded,
   }: {
     photoId?: string;
     url: string;
     fallbackUrl?: string;
+    muted?: boolean;
+    onMutedChange?: (muted: boolean) => void;
     onEnded?: () => void;
   }) => {
     if (photoId) {
       playerStubs.onEndedById.set(photoId, onEnded);
+      playerStubs.onMutedChangeById.set(photoId, onMutedChange);
     }
     return (
       <div
@@ -31,6 +38,7 @@ vi.mock("../lightbox/VideoPlayer", () => ({
         data-photo-id={photoId}
         data-url={url}
         data-fallback-url={fallbackUrl ?? ""}
+        data-muted={String(muted ?? false)}
       />
     );
   },
@@ -64,7 +72,10 @@ beforeAll(async () => {
 
 beforeEach(() => {
   vi.useFakeTimers();
+  vi.setSystemTime(1_700_000_000_000);
+  clearReelsSession();
   playerStubs.onEndedById.clear();
+  playerStubs.onMutedChangeById.clear();
   class StubIntersectionObserver {
     observe() {}
     unobserve() {}
@@ -81,6 +92,7 @@ afterEach(async () => {
     root = undefined;
   }
   container?.remove();
+  clearReelsSession();
   vi.useRealTimers();
   vi.unstubAllGlobals();
 });
@@ -100,7 +112,7 @@ async function renderFeed(fetcher: ReelsBatchFetcher, onBack = vi.fn<() => void>
 }
 
 describe("ReelsFeed", () => {
-  it("mounts VideoPlayer only for the active slide, renders a poster for the neighbor, and unmounts distant slides", async () => {
+  it("mounts VideoPlayer muted by default, preloads next metadata, and unmounts distant slides", async () => {
     const videos = ["v1", "v2", "v3", "v4"].map(makeVideo);
     const fetcher = vi.fn<ReelsBatchFetcher>().mockResolvedValue(videos);
 
@@ -109,15 +121,90 @@ describe("ReelsFeed", () => {
     const players = container.querySelectorAll('[data-testid="reels-video-player"]');
     expect(players).toHaveLength(1);
     expect(players[0]?.getAttribute("data-photo-id")).toBe("v1");
+    expect(players[0]?.getAttribute("data-muted")).toBe("true");
     expect(players[0]?.getAttribute("data-fallback-url")).toContain("transcode=1");
 
     const posters = container.querySelectorAll('[data-testid="reels-poster"]');
     expect(posters).toHaveLength(1);
     expect(posters[0]?.getAttribute("src")).toContain("hash-v2");
 
-    // No bottom-left metadata text like date or duration.
-    expect(container.textContent).not.toContain("2026-01-01");
-    expect(container.textContent).not.toContain("00:15");
+    const preloads = container.querySelectorAll('[data-testid="reels-preload"]');
+    expect(preloads).toHaveLength(1);
+    expect(preloads[0]?.getAttribute("preload")).toBe("metadata");
+  });
+
+  it("remembers unmute state across slides and restores the 5-minute session on re-entry", async () => {
+    const videos = ["v1", "v2", "v3", "v4", "v5"].map(makeVideo);
+    const fetcher = vi.fn<ReelsBatchFetcher>().mockResolvedValue(videos);
+
+    await renderFeed(fetcher);
+
+    await act(async () => {
+      playerStubs.onMutedChangeById.get("v1")?.(false);
+    });
+    await act(async () => {
+      window.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown" }));
+    });
+    expect(container.querySelector('[data-testid="reels-video-player"]')?.getAttribute("data-photo-id")).toBe("v2");
+    expect(container.querySelector('[data-testid="reels-video-player"]')?.getAttribute("data-muted")).toBe("false");
+
+    // Leave and come back 2 minutes later: restores v2 and unmuted state without refetching.
+    await act(async () => {
+      root?.unmount();
+    });
+    root = undefined;
+    container.remove();
+
+    vi.advanceTimersByTime(2 * 60 * 1000);
+    const fetcher2 = vi.fn<ReelsBatchFetcher>().mockResolvedValue([makeVideo("fresh")]);
+    await renderFeed(fetcher2);
+
+    expect(fetcher2).not.toHaveBeenCalled();
+    const restoredPlayer = container.querySelector('[data-testid="reels-video-player"]');
+    expect(restoredPlayer?.getAttribute("data-photo-id")).toBe("v2");
+    expect(restoredPlayer?.getAttribute("data-muted")).toBe("false");
+  });
+
+  it("steps exactly one slide per desktop wheel cooldown", async () => {
+    const videos = ["v1", "v2", "v3", "v4"].map(makeVideo);
+    const fetcher = vi.fn<ReelsBatchFetcher>().mockResolvedValue(videos);
+
+    await renderFeed(fetcher);
+    const scroller = container.querySelector('[data-testid="reels-scroller"]');
+    expect(scroller).not.toBeNull();
+
+    await act(async () => {
+      scroller?.dispatchEvent(new WheelEvent("wheel", { deltaY: 120, bubbles: true, cancelable: true }));
+      scroller?.dispatchEvent(new WheelEvent("wheel", { deltaY: 120, bubbles: true, cancelable: true }));
+    });
+    expect(container.querySelector('[data-testid="reels-video-player"]')?.getAttribute("data-photo-id")).toBe("v2");
+
+    await act(async () => {
+      vi.advanceTimersByTime(400);
+      scroller?.dispatchEvent(new WheelEvent("wheel", { deltaY: 120, bubbles: true, cancelable: true }));
+    });
+    expect(container.querySelector('[data-testid="reels-video-player"]')?.getAttribute("data-photo-id")).toBe("v3");
+  });
+
+  it("auto-fades the top bar after 3 seconds of idle and reveals it on pointer movement", async () => {
+    const videos = ["v1", "v2", "v3", "v4"].map(makeVideo);
+    const fetcher = vi.fn<ReelsBatchFetcher>().mockResolvedValue(videos);
+
+    await renderFeed(fetcher);
+    const topBar = container.querySelector('[data-testid="reels-topbar"]');
+    expect(topBar?.getAttribute("data-visible")).toBe("true");
+
+    await act(async () => {
+      vi.advanceTimersByTime(3000);
+    });
+    expect(topBar?.getAttribute("data-visible")).toBe("false");
+
+    await act(async () => {
+      container
+        .querySelector('[data-testid="reels-root"]')
+        ?.dispatchEvent(new MouseEvent("mousemove", { bubbles: true }));
+    });
+    expect(topBar?.getAttribute("data-visible")).toBe("true");
   });
 
   it("shows a 5-second countdown on video end and auto-advances when it reaches 0", async () => {
@@ -231,7 +318,6 @@ describe("ReelsFeed", () => {
       playerStubs.onEndedById.get("v1")?.();
       vi.advanceTimersByTime(5000);
     });
-    // Still on v1 because v2 hasn't arrived yet.
     expect(container.querySelector('[data-testid="reels-video-player"]')?.getAttribute("data-photo-id")).toBe("v1");
 
     await act(async () => {
