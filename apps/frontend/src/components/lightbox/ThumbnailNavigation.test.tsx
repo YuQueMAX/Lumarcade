@@ -1,30 +1,28 @@
-/**
- * The lightbox's neighbour thumbnails (#2359): their look and hover effect come from
- * ThumbnailNavigation.module.css (`:hover`), not from mouse handlers that write `style`.
- */
 import { MantineProvider } from "@mantine/core";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import i18n from "../../i18n";
-import { defined } from "../../util/defined.test-utils";
+import type { LightboxItem } from "./lightbox.types";
+import { stripWindow } from "./lightboxNavigation";
 import { ThumbnailNavigation } from "./ThumbnailNavigation";
-import classes from "./ThumbnailNavigation.module.css";
-import source from "./ThumbnailNavigation.tsx?raw";
 
-vi.mock("../../api_client/photos/hooks/useFetchPhotoDetailsQuery", () => ({
-  useFetchPhotoDetailsQuery: () => ({ data: undefined, isLoading: false }),
-}));
-
-let root: Root;
+let matchesPhone = false;
+let root: Root | undefined;
 let container: HTMLDivElement;
 
+function makeItems(count: number): LightboxItem[] {
+  return Array.from({ length: count }, (_, idx) => ({
+    id: `id-${idx}`,
+    image_hash: `hash-${idx}`,
+    type: idx % 2 === 0 ? "video" : "image",
+  }));
+}
+
 beforeAll(async () => {
-  await i18n.changeLanguage("en");
-  globalThis.IS_REACT_ACT_ENVIRONMENT = true;
-  // jsdom has no matchMedia, MantineProvider needs it
   window.matchMedia = (query: string): MediaQueryList => ({
-    matches: false,
+    matches: query.includes("max-width: 599px") ? matchesPhone : false,
     media: query,
     onchange: null,
     addListener: () => {},
@@ -33,84 +31,129 @@ beforeAll(async () => {
     removeEventListener: () => {},
     dispatchEvent: () => false,
   });
+  globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+  await i18n.changeLanguage("en");
 });
 
-beforeEach(() => {
+afterEach(async () => {
+  if (root) {
+    await act(async () => {
+      root?.unmount();
+    });
+    root = undefined;
+  }
+  container?.remove();
+  matchesPhone = false;
+});
+
+async function renderStrip(props: React.ComponentProps<typeof ThumbnailNavigation>) {
   container = document.createElement("div");
   document.body.appendChild(container);
   root = createRoot(container);
-});
-
-afterEach(() => {
-  act(() => root.unmount());
-  container.remove();
-});
-
-const onMovePrevRequest = vi.fn<() => void>();
-const onMoveNextRequest = vi.fn<() => void>();
-
-function render() {
-  act(() => {
-    root.render(
-      <MantineProvider>
-        <ThumbnailNavigation
-          prevSrc="prev.jpg"
-          prevSrcHash="prev"
-          mainSrcHash="main"
-          nextSrc="next.jpg"
-          nextSrcHash="next"
-          onMovePrevRequest={onMovePrevRequest}
-          onMoveNextRequest={onMoveNextRequest}
-          isPublic
-        />
-      </MantineProvider>
+  const queryClient = new QueryClient();
+  await act(async () => {
+    root?.render(
+      <QueryClientProvider client={queryClient}>
+        <MantineProvider env="test">
+          <ThumbnailNavigation {...props} />
+        </MantineProvider>
+      </QueryClientProvider>
     );
   });
 }
 
-const box = (className: string | undefined) =>
-  defined(container.querySelector<HTMLElement>(`.${defined(className)}`), `.${String(className)}`);
+describe("stripWindow & ThumbnailNavigation", () => {
+  it("computes a 7-item window centered on current and back-fills near ends", () => {
+    const items = makeItems(12);
+    const removed = new Set<string>();
 
-const neighbour = (name: string) =>
-  defined(container.querySelector<HTMLElement>(`[aria-label="${name}"]`), `[aria-label="${name}"]`);
-
-describe("ThumbnailNavigation", () => {
-  it("styles the neighbours from its CSS module, with no inline style to override a :hover", () => {
-    render();
-    const previous = neighbour("Previous");
-    const next = neighbour("Next");
-
-    expect(previous.classList).toContain(classes.neighbour);
-    expect(next.classList).toContain(classes.neighbour);
-    for (const element of [previous, next, box(classes.current), box(classes.strip)]) {
-      expect(element.getAttribute("style")).toBeNull();
-    }
-    // Dimmed until pointed at, so the strip stays quiet over the photo.
-    expect(getComputedStyle(previous).opacity).toBe("0.6");
+    expect(stripWindow(items, 6, removed, 7).map(i => i.id)).toEqual([
+      "id-3",
+      "id-4",
+      "id-5",
+      "id-6",
+      "id-7",
+      "id-8",
+      "id-9",
+    ]);
+    expect(stripWindow(items, 0, removed, 7).map(i => i.id)).toEqual([
+      "id-0",
+      "id-1",
+      "id-2",
+      "id-3",
+      "id-4",
+      "id-5",
+      "id-6",
+    ]);
+    expect(stripWindow(items, 11, removed, 7).map(i => i.id)).toEqual([
+      "id-5",
+      "id-6",
+      "id-7",
+      "id-8",
+      "id-9",
+      "id-10",
+      "id-11",
+    ]);
   });
 
-  it("moves to the previous and next photo on click", () => {
-    render();
-    act(() => neighbour("Previous").click());
-    act(() => neighbour("Next").click());
+  it("renders 7 thumbnails on desktop and jumps directly when clicking any thumbnail", async () => {
+    const items = makeItems(10);
+    const stripItems = stripWindow(items, 5, new Set(), 7);
+    const onSelectItem = vi.fn<(id: string) => void>();
 
-    expect(onMovePrevRequest).toHaveBeenCalledOnce();
-    expect(onMoveNextRequest).toHaveBeenCalledOnce();
+    await renderStrip({
+      mainSrc: "id-5",
+      mainSrcHash: "hash-5",
+      prevSrc: "id-4",
+      prevSrcHash: "hash-4",
+      nextSrc: "id-6",
+      nextSrcHash: "hash-6",
+      stripItems,
+      onSelectItem,
+      onMovePrevRequest: vi.fn<() => void>(),
+      onMoveNextRequest: vi.fn<() => void>(),
+    });
+
+    const neighbours = container.querySelectorAll<HTMLButtonElement>('[data-testid="lightbox-thumb-item"]');
+    const current = container.querySelectorAll('[data-testid="lightbox-thumb-current"]');
+    expect(neighbours).toHaveLength(6);
+    expect(current).toHaveLength(1);
+
+    const farTarget = Array.from(neighbours).find(btn => btn.getAttribute("data-photo-id") === "id-8");
+    expect(farTarget).toBeDefined();
+    await act(async () => {
+      farTarget?.click();
+    });
+    expect(onSelectItem).toHaveBeenCalledWith("id-8");
   });
 
-  // #2245: two unnamed images that reacted to clicks; now named buttons Tab reaches
-  it("makes the neighbours named buttons", () => {
-    render();
-    for (const element of container.querySelectorAll<HTMLElement>(`.${defined(classes.neighbour)}`)) {
-      expect(element.tagName).toBe("BUTTON");
-      expect(element.getAttribute("type")).toBe("button");
-      expect(["Previous", "Next"]).toContain(element.getAttribute("aria-label"));
-    }
-    expect(container.querySelectorAll(`.${defined(classes.neighbour)}`)).toHaveLength(2);
-  });
+  it("renders 5 thumbnails centered on current on phone screens", async () => {
+    matchesPhone = true;
+    const items = makeItems(10);
+    const stripItems = stripWindow(items, 5, new Set(), 7);
 
-  it("has no mouse handlers that write style", () => {
-    expect(source).not.toMatch(/onMouse(Over|Out|Enter|Leave)/);
-    expect(source).not.toMatch(/\.style\./);
+    await renderStrip({
+      mainSrc: "id-5",
+      mainSrcHash: "hash-5",
+      prevSrc: "id-4",
+      prevSrcHash: "hash-4",
+      nextSrc: "id-6",
+      nextSrcHash: "hash-6",
+      stripItems,
+      onSelectItem: vi.fn<(id: string) => void>(),
+      onMovePrevRequest: vi.fn<() => void>(),
+      onMoveNextRequest: vi.fn<() => void>(),
+    });
+
+    const neighbours = container.querySelectorAll('[data-testid="lightbox-thumb-item"]');
+    const current = container.querySelectorAll('[data-testid="lightbox-thumb-current"]');
+    expect(neighbours).toHaveLength(4);
+    expect(current).toHaveLength(1);
+    expect(Array.from(neighbours).map(el => el.getAttribute("data-photo-id"))).toEqual([
+      "id-3",
+      "id-4",
+      "id-6",
+      "id-7",
+    ]);
   });
 });

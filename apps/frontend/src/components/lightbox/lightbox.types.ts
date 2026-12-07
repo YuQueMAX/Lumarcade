@@ -16,6 +16,7 @@ export type ContentViewerProps = {
   nextSrcHash: string | null;
   prevSrc: string | null;
   prevSrcHash: string | null;
+  stripItems?: readonly LightboxItem[];
   type: string;
   onCloseRequest: () => void;
   onMovePrevRequest: () => void;

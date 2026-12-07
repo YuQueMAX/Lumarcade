@@ -56,3 +56,46 @@ export function adoptsLive(live: Position, known: Position | null, removed: Read
       neighbour(live.items, live.index, direction, removed) !== null
   );
 }
+
+/**
+ * Up to `maxCount` navigable photos around `index` for the lightbox bottom strip,
+ * skipping trashed items and stopping at unloaded placeholders. Near either end of
+ * the list, extra slots are borrowed from the opposite side so the strip stays full.
+ */
+export function stripWindow(
+  items: readonly LightboxItem[],
+  index: number,
+  removed: ReadonlySet<string>,
+  maxCount: number
+): LightboxItem[] {
+  if (index < 0 || index >= items.length || maxCount <= 0) return [];
+  const current = items[index];
+  if (!current || navigableId(current) === null) return [];
+
+  const before: LightboxItem[] = [];
+  for (let i = index - 1; i >= 0 && before.length < maxCount - 1; i -= 1) {
+    const candidate = items[i];
+    if (!candidate || removed.has(candidate.id)) continue;
+    if (navigableId(candidate) === null) break;
+    before.push(candidate);
+  }
+  before.reverse();
+
+  const after: LightboxItem[] = [];
+  for (let i = index + 1; i < items.length && after.length < maxCount - 1; i += 1) {
+    const candidate = items[i];
+    if (!candidate || removed.has(candidate.id)) continue;
+    if (navigableId(candidate) === null) break;
+    after.push(candidate);
+  }
+
+  const combined = [...before, current, ...after];
+  const currentPos = before.length;
+  const half = Math.floor(maxCount / 2);
+  let start = Math.max(0, currentPos - half);
+  const end = Math.min(combined.length, start + maxCount);
+  if (end - start < maxCount) {
+    start = Math.max(0, end - maxCount);
+  }
+  return combined.slice(start, end);
+}

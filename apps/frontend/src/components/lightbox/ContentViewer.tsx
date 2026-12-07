@@ -43,27 +43,41 @@ const handleDragStart = (event: React.DragEvent) => {
   event.preventDefault();
 };
 
-export function ContentViewer({
-  mainSrc,
-  mainSrcHash,
-  nextSrc,
-  nextSrcHash,
-  prevSrc,
-  prevSrcHash,
-  type,
-  onCloseRequest,
-  onMovePrevRequest,
-  onMoveNextRequest,
-  enableZoom,
-  isPublic,
-  publicAlbumSlug,
-  onPhotoSelect,
-  startSlideshow,
-  gridItem,
-  onTrashToggled,
-  beforeTrash,
-  toolbarTitle,
-}: ContentViewerProps) {
+function thumbnailNavProps(props: ContentViewerProps) {
+  return {
+    mainSrc: props.mainSrc,
+    prevSrc: props.prevSrc,
+    prevSrcHash: props.prevSrcHash,
+    mainSrcHash: props.mainSrcHash,
+    nextSrc: props.nextSrc,
+    nextSrcHash: props.nextSrcHash,
+    stripItems: props.stripItems,
+    onSelectItem: props.onPhotoSelect,
+    onMovePrevRequest: props.onMovePrevRequest,
+    onMoveNextRequest: props.onMoveNextRequest,
+    isPublic: props.isPublic,
+  };
+}
+
+export function ContentViewer(props: ContentViewerProps) {
+  const {
+    mainSrc,
+    mainSrcHash,
+    nextSrc,
+    nextSrcHash,
+    prevSrc,
+    prevSrcHash,
+    type,
+    onCloseRequest,
+    onMovePrevRequest,
+    onMoveNextRequest,
+    enableZoom,
+    isPublic,
+    onPhotoSelect,
+    startSlideshow,
+    gridItem,
+    onTrashToggled,
+  } = props;
   const [lightboxSidebarShow, setLightBoxSidebarShow] = useState(false);
   const [faceLocation, setFaceLocation] = useState<FaceLocationType>(null);
 
@@ -232,8 +246,8 @@ export function ContentViewer({
                   onCopyToClipboard={canCopyPhoto ? handleCopyPhoto : undefined}
                   onOpenWallDisplay={wallDisplay.openSettings}
                   onAfterTrashToggle={handleAfterTrashToggle}
-                  beforeTrash={beforeTrash}
-                  title={toolbarTitle}
+                  beforeTrash={props.beforeTrash}
+                  title={props.toolbarTitle}
                 />
 
                 <LightboxStage
@@ -297,16 +311,7 @@ export function ContentViewer({
                 />
 
                 {/* Bottom preview thumbnails */}
-                <ThumbnailNavigation
-                  prevSrc={prevSrc}
-                  prevSrcHash={prevSrcHash}
-                  mainSrcHash={mainSrcHash}
-                  nextSrc={nextSrc}
-                  nextSrcHash={nextSrcHash}
-                  onMovePrevRequest={onMovePrevRequest}
-                  onMoveNextRequest={onMoveNextRequest}
-                  isPublic={isPublic}
-                />
+                <ThumbnailNavigation {...thumbnailNavProps(props)} />
               </div>
 
               {lightboxSidebarShow && (
@@ -314,7 +319,7 @@ export function ContentViewer({
                   id={mainSrcHash}
                   closeSidepanel={() => setLightBoxSidebarShow(!lightboxSidebarShow)}
                   isPublic={isPublic}
-                  publicAlbumSlug={publicAlbumSlug}
+                  publicAlbumSlug={props.publicAlbumSlug}
                   gridItem={gridItem}
                   setFaceLocation={setFaceLocation}
                   onPhotoSelect={onPhotoSelect}

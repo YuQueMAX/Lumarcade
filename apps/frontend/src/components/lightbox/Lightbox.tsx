@@ -9,7 +9,7 @@ import { ContentViewer } from "./ContentViewer";
 import { captionInput } from "./Description";
 import { DiscardDraftsModal } from "./DiscardDraftsModal";
 import type { LightboxItem, LightBoxProps } from "./lightbox.types";
-import { adoptsLive, indexOfId, neighbour } from "./lightboxNavigation";
+import { adoptsLive, indexOfId, neighbour, stripWindow } from "./lightboxNavigation";
 import { LightboxTitle } from "./LightboxTitle";
 import { locationMap } from "./LocationSection";
 import { EditorClosedContext, PhotoEditorLauncherContext } from "./photoEditorLauncher";
@@ -186,6 +186,7 @@ function LightboxViewer(props: ExtendedLightBoxProps) {
   const handlePhotoSelect = useCallback((photoId: string) => guard(() => goTo(photoId)), [guard, goTo]);
 
   const position = useListPosition(items, index, removed);
+  const stripItems = useMemo(() => stripWindow(items, index, removed, 7), [items, index, removed]);
 
   // The photo editor takes the viewer's place while it is open, so none of the viewer's keys (D
   // trashes, the arrows step) can act under it; closing it shows the same photo again.
@@ -216,6 +217,7 @@ function LightboxViewer(props: ExtendedLightBoxProps) {
                 nextSrcHash={nextItem?.image_hash ?? null}
                 prevSrc={prevId}
                 prevSrcHash={prevItem?.image_hash ?? null}
+                stripItems={stripItems}
                 isPublic={readOnly}
                 publicAlbumSlug={publicAlbumSlug}
                 type={mediaType}

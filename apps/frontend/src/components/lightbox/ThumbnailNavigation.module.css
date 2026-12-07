@@ -1,10 +1,9 @@
-/* The previous, current and next thumbnails at the bottom of the lightbox, over the photo on a dark
-   blurred pill. Hidden until the pointer moves near the stage's bottom or a key steps (data-revealed, set by
-   ThumbnailNavigation), and kept while pointed at or focused, so a still photo has the whole stage.
-   The stage is black in both colour schemes, and so is the pill. */
+/* The bottom thumbnail strip of the lightbox (7 on desktop, 5 on phone), over the photo on a dark
+   blurred pill. Hidden until the pointer moves near the stage's bottom, a touch happens near the
+   bottom, or a key steps (data-revealed), and kept while pointed at or focused. */
 .strip {
   position: absolute;
-  bottom: 12px;
+  bottom: max(12px, env(safe-area-inset-bottom, 0px));
   left: 50%;
   transform: translateX(-50%);
   z-index: 5;
@@ -13,6 +12,7 @@
   align-items: center;
   padding: 6px;
   width: fit-content;
+  max-width: calc(100vw - 16px);
   border-radius: 12px;
   background-color: var(--app-scrim-black-60);
   backdrop-filter: blur(12px);
@@ -28,14 +28,16 @@
   pointer-events: auto;
 }
 
-/* The previous and next photos: dimmed until pointed at. */
 .neighbour {
   cursor: pointer;
   opacity: 0.6;
-  transition: opacity 150ms ease;
+  transition:
+    opacity 150ms ease,
+    transform 150ms ease;
   width: 56px;
   height: 56px;
   border-radius: 6px;
+  flex: 0 0 auto;
 }
 
 .neighbour:hover,
@@ -43,7 +45,6 @@
   opacity: 1;
 }
 
-/* The photo shown: a thin white outline. */
 .current {
   width: 56px;
   height: 56px;
@@ -51,10 +52,9 @@
   border-radius: 6px;
   outline: 2px solid var(--mantine-color-white);
   outline-offset: 1px;
+  flex: 0 0 auto;
 }
 
-/* The tiles are Mantine Images: nesting under their box outranks Image's own border radius whatever
-   order the stylesheets load in. */
 .neighbour .tile,
 .current .tile {
   border-radius: 6px;
@@ -63,10 +63,26 @@
   height: 100%;
 }
 
-/* On a touch screen or a phone a swipe steps through the photos; the strip would only cover the
-   photo, and the phone's bottom bar is there. */
-@media (hover: none), (max-width: 599px) {
+@media (max-width: 599px) {
   .strip {
-    display: none;
+    padding: 5px;
+    border-radius: 10px;
+  }
+
+  .neighbour,
+  .current {
+    width: 44px;
+    height: 44px;
+  }
+
+  .current {
+    margin: 0 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strip,
+  .neighbour {
+    transition: none;
   }
 }
