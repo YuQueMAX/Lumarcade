@@ -7,6 +7,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDateAlbumDayPages, useFetchDateAlbumsQuery } from "../../api_client/albums/hooks";
 import { useLibraryOrderQuery } from "../../api_client/libraryOrder/hooks";
+import { useCurrentUserSelfDetailsQuery } from "../../api_client/user/hooks";
 import { usePhotoOrder, useSetPhotoOrderMutation } from "../../api_client/user/hooks/usePhotoOrder";
 import { useListFailure } from "../../components/common/useListFailure";
 import { jobTypeLabel } from "../../components/job/jobTypeLabel";
@@ -56,6 +57,7 @@ const EMPTY_PAGES: Record<number, AnsweredPage> = {};
 // object, so an open popover survives the switch between them.
 function TimestampPhotos() {
   const { t } = useTranslation();
+  const { data: user } = useCurrentUserSelfDetailsQuery();
   const { workerRunningJob } = useWorkerStatus();
   // Uploads still being imported (#2739): the photos are on their way, like a running scan's.
   const openImports = useOptionalUploadProcessing()?.openImports;
@@ -306,7 +308,8 @@ function TimestampPhotos() {
     ]
   );
 
-  const memoriesStrip = useMemo(() => <MemoriesStrip />, []);
+  const showMemories = user?.show_memories_in_timeline === true;
+  const memoriesStrip = useMemo(() => (showMemories ? <MemoriesStrip /> : undefined), [showMemories]);
 
   return (
     <PhotoListView

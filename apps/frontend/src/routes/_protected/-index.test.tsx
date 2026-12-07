@@ -33,7 +33,14 @@ type SaveDefaultCallbacks = { onSuccess: () => void };
 const stubs = vi.hoisted(() => ({
   component: undefined as React.ComponentType | undefined,
   search: {} as Record<string, unknown>,
-  user: undefined as { id: number; photo_count?: number; default_timeline_filter: Record<string, unknown> } | undefined,
+  user: undefined as
+    | {
+        id: number;
+        photo_count?: number;
+        default_timeline_filter: Record<string, unknown>;
+        show_memories_in_timeline?: boolean;
+      }
+    | undefined,
   dayCalls: [] as { options: DayArgs[0]; queryOptions: DayArgs[1] }[],
   // What the day-pages hook hands the route to pass on to the photo list.
   loadDays: vi.fn<ReturnType<typeof useDateAlbumDayPages>>(),
@@ -451,5 +458,21 @@ describe("the timeline's flat photo list", () => {
     } finally {
       stubs.listResult = { ...loaded, data: [], isLoading: false };
     }
+  });
+});
+
+describe("timeline memories strip preference", () => {
+  it("hides the memories banner by default and shows it only when enabled", async () => {
+    stubs.user = { id: 1, default_timeline_filter: {} };
+    await renderTimeline();
+    expect(listProps().banner).toBeUndefined();
+
+    stubs.user = { id: 1, default_timeline_filter: {}, show_memories_in_timeline: false };
+    await renderTimeline();
+    expect(listProps().banner).toBeUndefined();
+
+    stubs.user = { id: 1, default_timeline_filter: {}, show_memories_in_timeline: true };
+    await renderTimeline();
+    expect(listProps().banner).toBeDefined();
   });
 });

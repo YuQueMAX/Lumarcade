@@ -405,6 +405,8 @@
     "slideshowintervaldesc": "The default time to display each image before advancing in slideshow mode",
     "showwhatsnew": "Show what's new after updates",
     "showwhatsnewdesc": "After Lumarcade is updated, a small card shows the highlights of the new version once. Account menu > What's new shows them at any time.",
+    "showmemoriesintimeline": "Show memories above the timeline",
+    "showmemoriesintimelinedesc": "Display the row of memories at the top of the Photos page. The dedicated Memories page is always available.",
     "duplicatesensitivity": "Duplicate detection sensitivity",
     "duplicatesensitivityhelp": "Changes how similar two photos have to be to count as duplicates. Strict only matches near-identical photos, loose matches more photos but may report false positives.",
     "sensitivity": {

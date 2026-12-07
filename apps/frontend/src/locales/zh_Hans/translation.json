@@ -283,6 +283,8 @@
     "slideshowintervaldesc": "幻灯片模式下，每张图片在切换到下一张之前的默认显示时长",
     "showwhatsnew": "更新后显示新功能",
     "showwhatsnewdesc": "Lumarcade 更新后，会显示一次新版本亮点的小卡片。你可以随时在账户菜单 > 新功能中查看。",
+    "showmemoriesintimeline": "在图库顶部显示回忆",
+    "showmemoriesintimelinedesc": "在图库页面顶部显示「回忆」卡片条。关闭后仍可通过独立的「回忆」页面查看。",
     "duplicatesensitivity": "重复项检测灵敏度",
     "duplicatesensitivityhelp": "更改两张照片需要多相似才会被视为重复项。「严格」只匹配几乎完全相同的照片；「宽松」会匹配更多照片，但可能出现误报。",
     "sensitivity": {
