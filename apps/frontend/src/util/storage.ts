@@ -40,6 +40,8 @@ export const STORAGE_KEYS = {
   sidebarRecentAlbums: "lp:sidebar.recentAlbums.v1",
   // The vertical Reels feed's 5-minute resume snapshot (orientation, queue, index, mute).
   reelsSession: "lp:reels.session.v1",
+  // The Roam page's current 5-item batch so watching and returning keeps the same 5 items.
+  roamState: "lp:roam.state.v1",
   // The private space's unlock grant and when it was last used (2026-12-02): three minutes
   // of no activity and the space asks for the passphrase again.
   vaultGrant: "lp:vault.grant.v1",

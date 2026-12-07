@@ -2,12 +2,16 @@
 import { MantineProvider } from "@mantine/core";
 import React, { act } from "react";
 import { createRoot } from "react-dom/client";
-import { beforeAll, describe, expect, it, vi } from "vitest";
+import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { clearRoamState } from "../../components/roam/roamStorage";
 import i18n from "../../i18n";
 
 const stubs = vi.hoisted(() => ({
   exclude: [] as readonly string[],
   videosOnly: false,
+  enabled: true,
+  onActiveChange: undefined as ((id: string) => void) | undefined,
+  onClose: undefined as (() => void) | undefined,
 }));
 
 vi.mock("@tanstack/react-router", () => ({
@@ -15,21 +19,48 @@ vi.mock("@tanstack/react-router", () => ({
 }));
 
 vi.mock("../../components/map/SpotLightbox", () => ({
-  SpotLightbox: ({ startId }: { startId: string }) => <div data-lightbox={startId} />,
+  SpotLightbox: ({
+    startId,
+    onActiveChange,
+    onClose,
+  }: {
+    startId: string;
+    onActiveChange?: (id: string) => void;
+    onClose: () => void;
+  }) => {
+    stubs.onActiveChange = onActiveChange;
+    stubs.onClose = onClose;
+    return <div data-lightbox={startId} />;
+  },
 }));
 
+const TEST_IDS = {
+  a: "00000000-0000-4000-8000-000000000001",
+  b: "00000000-0000-4000-8000-000000000002",
+  c: "00000000-0000-4000-8000-000000000003",
+  d: "00000000-0000-4000-8000-000000000004",
+  e: "00000000-0000-4000-8000-000000000005",
+} as const;
+
 vi.mock("../../api_client/photos/hooks/useRoamPhotosQuery", () => ({
-  useRoamPhotosQuery: (exclude: readonly string[], videosOnly: boolean) => {
+  useRoamPhotosQuery: (exclude: readonly string[], videosOnly: boolean, enabled: boolean = true) => {
     stubs.exclude = exclude;
     stubs.videosOnly = videosOnly;
-    // The id and the hash differ, as they do on a real server: the tile must
-    // ask for the hash, not for the id (1.7.0.02 fixed a page that asked with
-    // the id and so showed five broken tiles).
-    const photos = ["a", "b", "c", "d", "e"]
-      .filter(letter => !exclude.includes(`uuid-${letter}`))
-      .map(letter => ({ id: `uuid-${letter}`, image_hash: `hash-${letter}`, type: "video" }));
+    stubs.enabled = enabled;
+    const photos = (["a", "b", "c", "d", "e"] as const)
+      .filter(letter => !exclude.includes(TEST_IDS[letter]))
+      .map(letter => ({
+        id: TEST_IDS[letter],
+        image_hash: `hash-${letter}`,
+        type: "video",
+        aspectRatio: 1,
+        is_hdr: false,
+        rating: 0,
+        shared_to: [],
+        isTemp: false,
+      }));
     return {
-      data: photos,
+      data: enabled ? photos : undefined,
       isLoading: false,
       isError: false,
       isFetching: false,
@@ -37,6 +68,15 @@ vi.mock("../../api_client/photos/hooks/useRoamPhotosQuery", () => ({
     };
   },
 }));
+
+beforeEach(() => {
+  clearRoamState();
+  stubs.exclude = [];
+  stubs.videosOnly = false;
+  stubs.enabled = true;
+  stubs.onActiveChange = undefined;
+  stubs.onClose = undefined;
+});
 
 beforeAll(async () => {
   window.matchMedia = (query: string): MediaQueryList => ({
@@ -90,7 +130,7 @@ describe("the roam page", () => {
       nextButton.click();
     });
 
-    expect(stubs.exclude).toEqual(["uuid-a", "uuid-b", "uuid-c", "uuid-d", "uuid-e"]);
+    expect(stubs.exclude).toEqual([TEST_IDS.a, TEST_IDS.b, TEST_IDS.c, TEST_IDS.d, TEST_IDS.e]);
   });
 
   it("asks for each thumbnail by its hash", async () => {
@@ -125,7 +165,7 @@ describe("the roam page", () => {
       large.click();
     });
 
-    expect(container.querySelector("[data-lightbox]")?.getAttribute("data-lightbox")).toBe("uuid-a");
+    expect(container.querySelector("[data-lightbox]")?.getAttribute("data-lightbox")).toBe(TEST_IDS.a);
   });
 
   it("offers videos only", async () => {
@@ -133,5 +173,26 @@ describe("the roam page", () => {
 
     expect(container.textContent).toContain("Videos only");
     expect(stubs.videosOnly).toBe(false);
+  });
+
+  it("keeps the same five items after leaving and returning, and syncs the item watched in the lightbox", async () => {
+    const first = await render();
+    const large = Array.from(first.querySelectorAll("button")).find(button => button.className.includes("main"));
+    if (!large) throw new Error("no large photo");
+
+    await act(async () => {
+      large.click();
+    });
+    await act(async () => {
+      stubs.onActiveChange?.(TEST_IDS.c);
+      stubs.onClose?.();
+    });
+    expect(thumbSources(first)[0]).toContain("hash-c");
+
+    // Re-entering Roam restores the exact locked batch and active item without refetching.
+    const second = await render();
+    expect(stubs.enabled).toBe(false);
+    expect(thumbSources(second)[0]).toContain("hash-c");
+    expect(second.textContent).toContain("3 / 5");
   });
 });
