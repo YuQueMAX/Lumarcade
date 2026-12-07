@@ -1004,6 +1004,9 @@
     "toastLeftTitle": "已退出图库",
     "download": "下载"
   },
+  "photolist": {
+    "backtotop": "回到顶部"
+  },
   "selectionbar": {
     "selected": "已选择",
     "toggle": "触发选择模式",

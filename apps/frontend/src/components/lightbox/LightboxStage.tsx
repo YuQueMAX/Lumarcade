@@ -13,6 +13,7 @@ type Props = Readonly<{
   prevSrc: string | null;
   onMoveNextRequest: () => void;
   onMovePrevRequest: () => void;
+  onCloseRequest?: () => void;
   zoom: LightboxZoom;
   gesturesEnabled: boolean;
   zoomable: boolean;
@@ -40,6 +41,7 @@ export function LightboxStage(props: Props) {
     prevSrc: props.prevSrc,
     onMoveNextRequest: props.onMoveNextRequest,
     onMovePrevRequest: props.onMovePrevRequest,
+    onCloseRequest: props.onCloseRequest,
   });
 
   return (

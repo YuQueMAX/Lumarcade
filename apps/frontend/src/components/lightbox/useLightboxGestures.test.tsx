@@ -12,6 +12,7 @@ type Probe = { zoom: LightboxZoom; swipedTo: string | null };
 const probe: { current: Probe | null } = { current: null };
 const onMoveNextRequest = vi.fn<() => void>();
 const onMovePrevRequest = vi.fn<() => void>();
+const onCloseRequest = vi.fn<() => void>();
 
 function Viewer({ src, nextSrc, prevSrc }: Readonly<{ src: string; nextSrc: string | null; prevSrc: string | null }>) {
   const media = useRef<HTMLDivElement>(null);
@@ -31,6 +32,7 @@ function Viewer({ src, nextSrc, prevSrc }: Readonly<{ src: string; nextSrc: stri
     prevSrc,
     onMoveNextRequest,
     onMovePrevRequest,
+    onCloseRequest,
   });
   probe.current = { zoom, swipedTo };
   return (
@@ -212,5 +214,23 @@ describe("useLightboxGestures", () => {
 
     expect(current().zoom.isMagnified).toBe(false);
     expect(cssVar("main", "--lb-scale")).toBe("1");
+  });
+
+  it("closes the lightbox on a downward pull and springs back on a short pull", async () => {
+    onCloseRequest.mockReset();
+    await render("a");
+
+    await pointer("pointerdown", 1, 500, 200);
+    await pointer("pointermove", 1, 500, 250);
+    expect(cssVar("media", "--lb-dismiss-y")).toBe("50px");
+    await act(async () => vi.advanceTimersByTime(500));
+    await pointer("pointerup", 1, 500, 250);
+    expect(onCloseRequest).not.toHaveBeenCalled();
+    expect(cssVar("media", "--lb-dismiss-y")).toBe("0px");
+
+    await pointer("pointerdown", 1, 500, 200);
+    await pointer("pointermove", 1, 500, 340);
+    await pointer("pointerup", 1, 500, 340);
+    expect(onCloseRequest).toHaveBeenCalledTimes(1);
   });
 });

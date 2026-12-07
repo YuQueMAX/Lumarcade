@@ -1126,6 +1126,9 @@
     "toastLeftTitle": "Library left",
     "download": "Download"
   },
+  "photolist": {
+    "backtotop": "Back to top"
+  },
   "selectionbar": {
     "deselect": "Deselect all",
     "select": "Select all",

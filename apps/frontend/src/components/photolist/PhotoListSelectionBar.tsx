@@ -2,7 +2,7 @@ import type { BulkPhotoQuery, PigPhoto } from "@librephotos/api-client";
 import { ActionIcon, Box, Group, Tooltip } from "@mantine/core";
 import { IconX } from "@tabler/icons-react";
 import { useLocation } from "@tanstack/react-router";
-import React from "react";
+import React, { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { ICON_SIZE, PAGE_GUTTER_PX, TOOLBAR_ACTION_SIZE } from "../../uiConstants";
 import { ContributorSelectionActions } from "./ContributorSelectionActions";
@@ -62,6 +62,21 @@ export function PhotoListSelectionBar({
   const ownerRemoval = ownUserAlbum && !contributor && albumID;
   const selectedPhotos = selection.kind === "some" ? [...selection.items] : [];
   const selectAllMode = selection.kind === "all";
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      const target = event.target instanceof HTMLElement ? event.target : null;
+      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) {
+        return;
+      }
+      if (document.querySelector('[role="dialog"]')) return;
+      event.preventDefault();
+      onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [onClose]);
   return (
     <Box className={classes.bar} mx={PAGE_GUTTER_PX} role="toolbar" aria-label={t("selectionbar.toolbar")}>
       <Group justify="space-between" gap="xs" wrap={ownerRemoval ? "wrap" : "nowrap"}>

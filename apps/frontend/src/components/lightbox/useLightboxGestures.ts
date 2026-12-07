@@ -35,9 +35,14 @@ type Args = Readonly<{
   prevSrc: string | null;
   onMoveNextRequest: () => void;
   onMovePrevRequest: () => void;
+  onCloseRequest?: () => void;
 }>;
 
-type Gesture = { kind: "pan" | "pinch"; start: LightboxView } | { kind: "swipe" } | null;
+type Gesture = { kind: "pan" | "pinch"; start: LightboxView } | { kind: "swipe" } | { kind: "dismiss" } | null;
+
+const DISMISS_DISTANCE_PX = 110;
+const DISMISS_FLING_DISTANCE_PX = 40;
+const DISMISS_FLING_VELOCITY = 0.55;
 
 function writeView(element: HTMLElement | null, view: LightboxView, animated: boolean) {
   if (!element) return;
@@ -51,6 +56,17 @@ function writeSwipe(element: HTMLElement | null, offset: number, animated: boole
   if (!element) return;
   element.style.setProperty("--lb-swipe-x", `${offset}px`);
   element.style.setProperty("--lb-swipe-transition", animated ? `transform ${SWIPE_MS}ms ease-out` : "none");
+}
+
+function writeDismiss(element: HTMLElement | null, offsetY: number, scale: number, opacity: number, animated: boolean) {
+  if (!element) return;
+  element.style.setProperty("--lb-dismiss-y", `${offsetY}px`);
+  element.style.setProperty("--lb-dismiss-scale", String(scale));
+  element.style.setProperty("--lb-dismiss-opacity", String(opacity));
+  element.style.setProperty(
+    "--lb-dismiss-transition",
+    animated ? `transform ${SWIPE_MS}ms ease-out, opacity ${SWIPE_MS}ms ease-out` : "none"
+  );
 }
 
 export function useLightboxGestures(args: Args) {
@@ -136,10 +152,11 @@ export function useLightboxGestures(args: Args) {
   };
 
   const onDrag = (drag: DragGesture) => {
-    const { zoomable, nextSrc, prevSrc } = latest.current;
+    const { zoomable, nextSrc, prevSrc, onCloseRequest } = latest.current;
     if (drag.first) {
       if (zoomable && isMagnifiedView(live.current)) gesture.current = { kind: "pan", start: live.current };
       else if (drag.axis === "x") gesture.current = { kind: "swipe" };
+      else if (drag.axis === "y" && onCloseRequest) gesture.current = { kind: "dismiss" };
       else gesture.current = null;
     }
     const current = gesture.current;
@@ -148,6 +165,11 @@ export function useLightboxGestures(args: Args) {
       const blocked = drag.movement.x > 0 ? !prevSrc : !nextSrc;
       writeSwipe(track.current, drag.movement.x * (blocked ? EDGE_RESISTANCE : 1), false);
     }
+    if (current?.kind === "dismiss") {
+      const dy = Math.max(0, drag.movement.y);
+      const progress = Math.min(1, dy / 320);
+      writeDismiss(media.current, dy, 1 - progress * 0.16, 1 - progress * 0.65, false);
+    }
   };
 
   const onDragEnd = (drag: DragGesture) => {
@@ -155,6 +177,17 @@ export function useLightboxGestures(args: Args) {
     gesture.current = null;
     if (current?.kind === "pan") commit(live.current);
     if (current?.kind === "swipe") finishSwipe(swipeTarget(drag.movement.x, drag.velocity.x, box().width));
+    if (current?.kind === "dismiss") {
+      const shouldClose =
+        drag.movement.y >= DISMISS_DISTANCE_PX ||
+        (drag.movement.y > DISMISS_FLING_DISTANCE_PX && drag.velocity.y >= DISMISS_FLING_VELOCITY);
+      if (shouldClose) {
+        writeDismiss(media.current, 0, 1, 1, false);
+        latest.current.onCloseRequest?.();
+      } else {
+        writeDismiss(media.current, 0, 1, 1, true);
+      }
+    }
   };
 
   useViewerGestures(

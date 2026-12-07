@@ -1,0 +1,47 @@
+.button {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right, 0px));
+  bottom: max(24px, env(safe-area-inset-bottom, 0px));
+  z-index: 190;
+  border: 1px solid light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.14));
+  background: light-dark(rgba(255, 255, 255, 0.86), rgba(24, 24, 27, 0.86));
+  color: var(--mantine-color-text);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 6px 20px light-dark(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.4));
+  transition:
+    transform 150ms ease,
+    opacity 150ms ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button:active {
+  transform: scale(0.94);
+}
+
+.lifted {
+  bottom: max(84px, calc(76px + env(safe-area-inset-bottom, 0px)));
+}
+
+@media (max-width: 47.99em) {
+  .button {
+    bottom: calc(64px + max(16px, env(safe-area-inset-bottom, 0px)));
+  }
+
+  .lifted {
+    bottom: calc(136px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+
+  .button:hover,
+  .button:active {
+    transform: none;
+  }
+}

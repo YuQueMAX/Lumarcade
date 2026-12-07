@@ -26,6 +26,7 @@ import type { PigHandle, PigVisibleGroup } from "../react-pig";
 import { ScrollScrubber } from "../scrollscrubber/ScrollScrubber";
 import { SCROLL_SCRUBBER_TARGET } from "../scrollscrubber/scrollScrubberTarget";
 import { ScrollerType } from "../scrollscrubber/scrollScrubberTypes";
+import { BackToTopButton } from "./BackToTopButton";
 import { BottomLeftOverlay } from "./BottomLeftOverlay";
 import { BottomRightOverlay } from "./BottomRightOverlay";
 import { DefaultHeader, type CollectionHeader, type SizeCap } from "./DefaultHeader";
@@ -468,6 +469,8 @@ function PhotoListViewComponent({
           width: TIMELINE_SCROLL_WIDTH,
         }}
       />
+
+      <BackToTopButton lifted={showsSelectionBar} />
 
       <PhotoListDialogs
         dialogs={dialogs}

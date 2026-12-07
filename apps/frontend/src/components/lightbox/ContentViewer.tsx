@@ -242,6 +242,7 @@ export function ContentViewer({
                   prevSrc={prevSrc}
                   onMoveNextRequest={onMoveNextRequest}
                   onMovePrevRequest={onMovePrevRequest}
+                  onCloseRequest={onCloseRequest}
                   zoom={zoom}
                   gesturesEnabled={!panorama.active}
                   zoomable={mainType === "photo" && !faceDrawing.isDrawing}
