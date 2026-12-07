@@ -1,4 +1,4 @@
-"""Sync README.md homepage blocks from the latest GitHub Releases (Beijing Time)."""
+"""Sync docs/releases.json for the GitHub Pages homepage from latest GitHub Releases."""
 
 from __future__ import annotations
 
@@ -11,8 +11,8 @@ from pathlib import Path
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "YuQueMAX/Lumarcade")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
-README_PATH = Path(__file__).resolve().parents[1] / "README.md"
-MAX_RELEASES = 6
+OUT_PATH = Path(__file__).resolve().parents[1] / "docs" / "releases.json"
+MAX_RELEASES = 8
 BJT = datetime.timezone(datetime.timedelta(hours=8))
 
 
@@ -30,14 +30,14 @@ def fetch_releases() -> list[dict]:
     return [r for r in data if not r.get("draft") and not r.get("prerelease")][:MAX_RELEASES]
 
 
-def clean_body_lines(body: str) -> list[str]:
-    lines = []
+def clean_bullets(body: str) -> list[str]:
+    lines: list[str] = []
     for raw in (body or "").splitlines():
         line = raw.strip()
         if not line or line.startswith("#") or line.startswith("> 版本完成时间"):
             continue
         lines.append(line)
-    return lines[:8]
+    return lines[:10]
 
 
 def extract_bjt_time(body: str, published_at: str) -> str:
@@ -51,83 +51,44 @@ def extract_bjt_time(body: str, published_at: str) -> str:
         return ""
 
 
-def zip_asset_url(release: dict) -> str:
+def zip_asset(release: dict) -> tuple[str, int | None]:
     for asset in release.get("assets", []):
         if str(asset.get("name", "")).endswith(".zip"):
-            return str(asset.get("browser_download_url", ""))
-    return str(release.get("html_url", f"https://github.com/{REPO}/releases/latest"))
-
-
-def build_latest_banner(release: dict) -> str:
-    tag = release["tag_name"]
-    rel_url = release["html_url"]
-    dl_url = zip_asset_url(release)
-    bjt_time = extract_bjt_time(release.get("body", ""), release.get("published_at", ""))
-    now_bjt = datetime.datetime.now(BJT).strftime("%Y-%m-%d %H:%M")
-    time_part = f"（{bjt_time} 北京时间）" if bjt_time else ""
-    return (
-        f"> **最新版本**：[`{tag}`]({rel_url}){time_part} · "
-        f"[⬇️ 直接下载 Windows x64 独立版]({dl_url}) · "
-        f"[📦 全部版本](https://github.com/{REPO}/releases)\n"
-        f">\n"
-        f"> <sub>官网自动同步时间（北京时间）：{now_bjt}（每日 13:30 自动更新）</sub>"
-    )
-
-
-def build_releases_section(releases: list[dict]) -> str:
-    blocks: list[str] = []
-    for idx, rel in enumerate(releases):
-        tag = rel["tag_name"]
-        rel_url = rel["html_url"]
-        dl_url = zip_asset_url(rel)
-        bjt_time = extract_bjt_time(rel.get("body", ""), rel.get("published_at", ""))
-        bullets = clean_body_lines(rel.get("body", ""))
-        body_md = "\n".join(bullets) if bullets else "- 详见 GitHub Release 说明。"
-        open_attr = " open" if idx == 0 else ""
-        header = f"<strong>{tag}</strong>" + (f" · {bjt_time}" if bjt_time else "")
-        blocks.append(
-            f"<details{open_attr}>\n"
-            f"<summary>{header} — <a href=\"{rel_url}\">查看详情</a> · <a href=\"{dl_url}\">下载安装包</a></summary>\n\n"
-            f"{body_md}\n\n"
-            f"</details>"
-        )
-    return "\n\n".join(blocks)
-
-
-def replace_block(content: str, start_marker: str, end_marker: str, new_body: str) -> str:
-    pattern = re.compile(
-        rf"({re.escape(start_marker)}\n).*?(\n{re.escape(end_marker)})",
-        re.DOTALL,
-    )
-    updated, count = pattern.subn(rf"\g<1>{new_body}\g<2>", content, count=1)
-    if count != 1:
-        raise RuntimeError(f"Markers not found: {start_marker} .. {end_marker}")
-    return updated
+            size = asset.get("size")
+            mb = round(size / (1024 * 1024)) if isinstance(size, int) and size > 0 else None
+            return str(asset.get("browser_download_url", "")), mb
+    return str(release.get("html_url", "")), None
 
 
 def main() -> None:
     releases = fetch_releases()
     if not releases:
-        print("No releases found; skipping README update.")
+        print("No releases found; skipping docs/releases.json update.")
         return
-    original = README_PATH.read_text(encoding="utf-8")
-    updated = replace_block(
-        original,
-        "<!-- LATEST_VERSION_START -->",
-        "<!-- LATEST_VERSION_END -->",
-        build_latest_banner(releases[0]),
-    )
-    updated = replace_block(
-        updated,
-        "<!-- LATEST_RELEASES_START -->",
-        "<!-- LATEST_RELEASES_END -->",
-        build_releases_section(releases),
-    )
-    if updated != original:
-        README_PATH.write_text(updated, encoding="utf-8")
-        print(f"Updated README.md with latest release {releases[0]['tag_name']}")
-    else:
-        print("README.md is already up to date.")
+
+    items = []
+    for rel in releases:
+        zip_url, zip_mb = zip_asset(rel)
+        items.append(
+            {
+                "tag": rel["tag_name"],
+                "html_url": rel["html_url"],
+                "zip_url": zip_url,
+                "zip_mb": zip_mb,
+                "bjt_time": extract_bjt_time(rel.get("body", ""), rel.get("published_at", "")),
+                "bullets": clean_bullets(rel.get("body", "")),
+            }
+        )
+
+    payload = {
+        "repo": REPO,
+        "synced_at_bjt": datetime.datetime.now(BJT).strftime("%Y-%m-%d %H:%M"),
+        "releases": items,
+    }
+    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    rendered = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+    OUT_PATH.write_text(rendered, encoding="utf-8")
+    print(f"Updated docs/releases.json with {len(items)} releases (latest {items[0]['tag']})")
 
 
 if __name__ == "__main__":
