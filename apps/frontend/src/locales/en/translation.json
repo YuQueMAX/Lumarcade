@@ -92,6 +92,10 @@
     "errordescription": "The library's integrity report did not load. Try again in a moment."
   },
   "settings": {
+    "tabAdvanced": "Advanced & maintenance",
+    "tabFaces": "Faces & AI",
+    "tabGeneral": "General & display",
+    "tabScan": "Scanning & library",
     "videoplayback": "Video playback",
     "videoCacheDescription": "Videos this browser cannot decode are converted while they play, and the converted copy is kept so the next play can be scrubbed. These are those copies.",
     "videoCacheUsed": "{{used}} of {{limit}}",
@@ -2072,6 +2076,10 @@
     "stopfailed": "Could not stop the {{name}} service"
   },
   "adminarea": {
+    "tabGeneral": "Overview & performance",
+    "tabJobs": "Jobs & services",
+    "tabTools": "Tools & logs",
+    "tabUsers": "Users & sharing",
     "header": "Admin area",
     "sitesettings": "Site settings",
     "users": "Users",

@@ -1,5 +1,9 @@
 {
   "settings": {
+    "tabAdvanced": "高级与维护",
+    "tabFaces": "人脸与 AI",
+    "tabGeneral": "常规与显示",
+    "tabScan": "扫描与整理",
     "avatar": "个人头像",
     "header": "设置",
     "confidencepercentage": "置信度： {{percentage}}%",
@@ -1901,6 +1905,10 @@
     "stopfailed": "无法停止 {{name}} 服务"
   },
   "adminarea": {
+    "tabGeneral": "概览与性能",
+    "tabJobs": "任务与服务",
+    "tabTools": "工具与日志",
+    "tabUsers": "用户与分享",
     "header": "管理员区域",
     "sitesettings": "站点设置",
     "users": "用户",
