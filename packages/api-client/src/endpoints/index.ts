@@ -3532,9 +3532,11 @@ export async function importVaultPhotos(
   client: ApiClient,
   albumId: number | null,
   imageHashes: string[],
-  token: string
+  token: string,
+  selectAll?: SelectAllPhotos
 ): Promise<S.VaultImportResult> {
-  const body = albumId === null ? { image_hashes: imageHashes } : { album_id: albumId, image_hashes: imageHashes };
+  const selectionBody = photoSelection(imageHashes, selectAll);
+  const body = albumId === null ? selectionBody : { album_id: albumId, ...selectionBody };
   const res = await client.request<unknown>("/vault/import/", {
     method: "POST",
     body,

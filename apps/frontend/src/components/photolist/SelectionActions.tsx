@@ -279,7 +279,8 @@ export function SelectionActions(props: Readonly<Props>) {
         <MoveToVaultModal
           opened
           onClose={closeMoveToVault}
-          imageHashes={getImageHashes()}
+          selection={photoSelection()}
+          count={downloadPhotoCount}
           onImported={resetSelection}
         />
       )}

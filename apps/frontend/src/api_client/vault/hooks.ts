@@ -1,7 +1,8 @@
-import { endpoints, vaultKeys } from "@librephotos/api-client";
+import { albumKeys, endpoints, photoKeys, statsKeys, vaultKeys } from "@librephotos/api-client";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiClient } from "../api";
 import { mutationErrorMeta, type MutationErrorOptions } from "../mutationErrors";
+import { selectionArgs, type PhotoSelection } from "../photos/photoSelection";
 
 /**
  * The private space. The grant token from an unlock is kept in component state
@@ -141,8 +142,15 @@ export const useImportToVaultMutation = (options: MutationErrorOptions = {}) => 
   const queryClient = useQueryClient();
   return useMutation({
     meta: mutationErrorMeta(options),
-    mutationFn: (data: { albumId: number | null; imageHashes: string[]; grant: string }) =>
-      endpoints.importVaultPhotos(apiClient, data.albumId, data.imageHashes, data.grant),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: vaultKeys.all }),
+    mutationFn: (data: { albumId: number | null; selection: PhotoSelection; grant: string }) => {
+      const [imageHashes, selectAll] = selectionArgs(data.selection);
+      return endpoints.importVaultPhotos(apiClient, data.albumId, imageHashes, data.grant, selectAll);
+    },
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: vaultKeys.all });
+      void queryClient.invalidateQueries({ queryKey: photoKeys.all });
+      void queryClient.invalidateQueries({ queryKey: albumKeys.all });
+      void queryClient.invalidateQueries({ queryKey: statsKeys.counts() });
+    },
   });
 };

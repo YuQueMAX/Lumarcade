@@ -2,6 +2,7 @@ import { Button, Group, Modal, PasswordInput, Select, Stack, Text } from "@manti
 import React, { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
+import type { PhotoSelection } from "../../api_client/photos/photoSelection";
 import { useImportToVaultMutation, useUnlockVaultMutation, useVaultAlbumsQuery } from "../../api_client/vault/hooks";
 import { STORAGE_KEYS, useStoredState } from "../../util/storage";
 import { DIALOG_SIZE } from "../modals/dialogSize";
@@ -15,8 +16,10 @@ const SavedGrant = z.object({ token: z.string(), at: z.number() });
 type Props = Readonly<{
   opened: boolean;
   onClose: () => void;
-  /** The photos to move in, by image hash. */
-  imageHashes: string[];
+  /** The photos to move in (explicit hashes or select-all query). */
+  selection: PhotoSelection;
+  /** Number of selected items shown in the confirmation copy. */
+  count: number;
   /** Called once they are in, to refresh the lists they left. */
   onImported: () => void;
 }>;
@@ -28,7 +31,7 @@ type Props = Readonly<{
  * passphrase once and keeps the grant for the same three minutes the page does. Nothing is copied:
  * the photos leave the library's lists and the space shows their files where they already are.
  */
-export function MoveToVaultModal({ opened, onClose, imageHashes, onImported }: Props) {
+export function MoveToVaultModal({ opened, onClose, selection, count, onImported }: Props) {
   const { t } = useTranslation();
   const [saved, setSaved] = useStoredState(STORAGE_KEYS.vaultGrant, SavedGrant, { token: "", at: 0 });
   const [passphrase, setPassphrase] = useState("");
@@ -49,7 +52,7 @@ export function MoveToVaultModal({ opened, onClose, imageHashes, onImported }: P
 
   const moveTo = (id: number | null) =>
     move.mutate(
-      { albumId: id, imageHashes, grant },
+      { albumId: id, selection, grant },
       {
         onSuccess: () => {
           onImported();
@@ -70,8 +73,6 @@ export function MoveToVaultModal({ opened, onClose, imageHashes, onImported }: P
     }
     moveTo(albumId !== null ? Number(albumId) : null);
   };
-
-  const count = imageHashes.length;
 
   return (
     <Modal

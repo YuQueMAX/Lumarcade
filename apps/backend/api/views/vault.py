@@ -29,8 +29,9 @@ from api.drf.pagination import PAGE_PARAMETERS, PaginatedViewMixin
 from api.drf.params import parse_body, parse_query
 from api.drf.request_user import request_user
 from api.mime import VIDEO_EXTENSIONS, extension
-from api.models.photo import Photo
 from api.models.user import User
+from api.photos.selection import selected_photos
+from api.serializers.photos import PhotoSelectionRequest
 from api.serializers.vault import (
     VaultAlbumPageResponse,
     VaultAlbumRequest,
@@ -380,13 +381,13 @@ class VaultItemThumbView(APIView):
         return response
 
 
-class VaultImportRequest(serializers.Serializer[None]):
-    """Which photos go into the private space, optionally into one album."""
+class VaultImportRequest(PhotoSelectionRequest):
+    """Which photos go into the private space, optionally into one album.
+
+    Accepts either ``image_hashes`` or ``select_all`` with ``query`` / ``excluded_hashes``.
+    """
 
     album_id = serializers.IntegerField(required=False, allow_null=True)
-    image_hashes = serializers.ListField(
-        child=serializers.CharField(), allow_empty=False
-    )
 
 
 class VaultImportResponse(serializers.Serializer[None]):
@@ -416,11 +417,7 @@ class VaultImportView(APIView):
         data = parse_body(request, VaultImportRequest)
         album_id = data.get("album_id")
         album = album_of(user, album_id) if album_id is not None else None
-        photos = list(
-            Photo.objects.owned_by(user)
-            .filter(image_hash__in=data["image_hashes"])
-            .select_related("main_file")
-        )
+        photos = list(selected_photos(user, data).select_related("main_file"))
         result = importing.import_photos(user, album, photos)
         return Response(result)
 
