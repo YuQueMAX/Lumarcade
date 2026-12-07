@@ -15,6 +15,7 @@ type Props = Readonly<{
   /** Minutes left on the grant, when it is open. */
   minutesLeft: number;
   onEnter: () => void;
+  onLock?: () => void;
   onUnlocked: (grant: string) => void;
 }>;
 
@@ -22,7 +23,7 @@ type Props = Readonly<{
  * The door into the private space: a centered frosted-glass vault card with a glowing medallion.
  * Offers one-click Enter while the 3-minute grant is live, or passphrase unlock / first-time setup.
  */
-export function VaultEntryPanel({ hasPassphrase, unlocked, minutesLeft, onEnter, onUnlocked }: Props) {
+export function VaultEntryPanel({ hasPassphrase, unlocked, minutesLeft, onEnter, onLock, onUnlocked }: Props) {
   const { t } = useTranslation();
 
   if (!hasPassphrase) {
@@ -83,6 +84,11 @@ export function VaultEntryPanel({ hasPassphrase, unlocked, minutesLeft, onEnter,
           <Badge variant="light" color="green" size="sm">
             {t("vault.sessionLeft", { minutes: minutesLeft })}
           </Badge>
+          {onLock ? (
+            <Button variant="subtle" color="gray" size="compact-sm" onClick={onLock}>
+              {t("vault.lock")}
+            </Button>
+          ) : null}
         </Stack>
       </div>
     </div>

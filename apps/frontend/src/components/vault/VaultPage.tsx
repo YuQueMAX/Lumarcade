@@ -44,16 +44,16 @@ export function VaultPage() {
 
   return (
     <Stack gap="md">
-      <PageHeader
-        title={t("vault.title")}
-        actions={
-          unlocked ? (
+      {entered && unlocked ? (
+        <PageHeader
+          title={t("vault.title")}
+          actions={
             <Button variant="default" onClick={lockNow}>
               {t("vault.lock")}
             </Button>
-          ) : undefined
-        }
-      />
+          }
+        />
+      ) : null}
       {status.isLoading ? (
         <PageLoader />
       ) : entered && unlocked ? (
@@ -63,6 +63,7 @@ export function VaultPage() {
           hasPassphrase={status.data?.has_passphrase ?? false}
           minutesLeft={minutesLeft}
           onEnter={() => setEntered(true)}
+          onLock={lockNow}
           onUnlocked={onUnlocked}
           unlocked={unlocked}
         />
