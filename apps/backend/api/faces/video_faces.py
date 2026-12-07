@@ -15,6 +15,7 @@ temporary folder, deleted when the scan of the video is done.
 
 from __future__ import annotations
 
+import concurrent.futures
 import logging
 import os
 import tempfile
@@ -46,6 +47,8 @@ logger = logging.getLogger(__name__)
 
 # Frames read per video, on top of the first one the big thumbnail shows.
 MAX_FRAMES = 16
+# Parallel workers per video for frame extraction + face detection.
+FRAME_WORKERS = 4
 # A shorter video is read on its first frame only, as before.
 MIN_VIDEO_SECONDS = 2.0
 # The frames are spread from 5 % to 95 % of the video: its very start is the
@@ -201,12 +204,46 @@ def _same_person_as_any(
 
 
 def _faces_in_frames(photo: Photo, times: list[float]) -> list[FrameFace]:
-    """The faces of the frames at ``times``, until ``TIME_BUDGET_SECONDS`` is spent."""
+    """Extract video frames in parallel with ffmpeg, then scan them for faces until ``TIME_BUDGET_SECONDS``."""
     assert photo.main_file is not None
     deadline = time.monotonic() + TIME_BUDGET_SECONDS
-    found: list[FrameFace] = []
+    main_path = photo.main_file.path
+    transfer = photo.video_color_transfer
+
     with tempfile.TemporaryDirectory(prefix="librephotos-frames-") as folder:
-        for index, seconds in enumerate(times):
+        def _grab_one(index: int, seconds: float) -> tuple[int, float, str] | None:
+            if time.monotonic() > deadline:
+                return None
+            frame_path = os.path.join(folder, f"{index}-frame.jpg")
+            try:
+                frames.grab_frame(main_path, seconds, frame_path, transfer)
+            except frames.FrameError as error:
+                logger.warning(
+                    "video %s: no frame at %.1f s: %s", photo.image_hash, seconds, error
+                )
+                return None
+            return (index, seconds, frame_path)
+
+        workers = max(1, min(FRAME_WORKERS, len(times)))
+        grabbed: list[tuple[int, float, str]] = []
+        if workers == 1:
+            if times:
+                one = _grab_one(0, times[0])
+                if one is not None:
+                    grabbed.append(one)
+        else:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+                futures = [
+                    pool.submit(_grab_one, idx, secs)
+                    for idx, secs in enumerate(times)
+                ]
+                for future in futures:
+                    result = future.result()
+                    if result is not None:
+                        grabbed.append(result)
+
+        found: list[FrameFace] = []
+        for index, seconds, frame_path in sorted(grabbed, key=lambda item: item[0]):
             if time.monotonic() > deadline:
                 logger.warning(
                     "video %s: frame scan stopped after %d of %d frames",
@@ -215,21 +252,8 @@ def _faces_in_frames(photo: Photo, times: list[float]) -> list[FrameFace]:
                     len(times),
                 )
                 break
-            frame_path = os.path.join(folder, f"{index}-frame.jpg")
-            try:
-                frames.grab_frame(
-                    photo.main_file.path,
-                    seconds,
-                    frame_path,
-                    photo.video_color_transfer,
-                )
-            except frames.FrameError as error:
-                logger.warning(
-                    "video %s: no frame at %.1f s: %s", photo.image_hash, seconds, error
-                )
-                continue
             found += _faces_in_frame(photo, seconds, frame_path)
-    return found
+        return found
 
 
 def _faces_in_frame(photo: Photo, seconds: float, frame_path: str) -> list[FrameFace]:

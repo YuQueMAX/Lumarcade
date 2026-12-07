@@ -19,6 +19,8 @@ from api.video.ffmpeg_budget import thumbnail_threads
 # 4K HEVC frame on a slow ARM box a few. ffmpeg still running after this is
 # stuck on the file.
 FRAME_TIMEOUT = 60
+# Downscale 4K video frames to 1280px wide during grab_frame for faster decode/face detection.
+DEFAULT_FRAME_MAX_WIDTH = 1280
 
 
 class FrameError(RuntimeError):
@@ -26,7 +28,11 @@ class FrameError(RuntimeError):
 
 
 def frame_args(
-    input_path: str, seconds: float, output_path: str, transfer: str | None
+    input_path: str,
+    seconds: float,
+    output_path: str,
+    transfer: str | None,
+    max_width: int | None = None,
 ) -> list[str]:
     """The ffmpeg arguments that write the frame at ``seconds`` to ``output_path``.
 
@@ -48,15 +54,24 @@ def frame_args(
         "-map_metadata",
         "-1",
     ]
+    filters: list[str] = []
     tonemap = color.video_filter(input_path, transfer=transfer)
     if tonemap:
-        args += ["-filter:v", tonemap]
+        filters.append(tonemap)
+    if max_width is not None and max_width > 0:
+        filters.append(f"scale='min({max_width},iw)':-2")
+    if filters:
+        args += ["-filter:v", ",".join(filters)]
     args.append(output_path)
     return args
 
 
 def grab_frame(
-    input_path: str, seconds: float, output_path: str, transfer: str | None = None
+    input_path: str,
+    seconds: float,
+    output_path: str,
+    transfer: str | None = None,
+    max_width: int | None = DEFAULT_FRAME_MAX_WIDTH,
 ) -> None:
     """Write the frame of ``input_path`` at ``seconds`` to ``output_path`` (a JPEG).
 
@@ -66,7 +81,7 @@ def grab_frame(
     try:
         binaries.run_tool(
             "ffmpeg",
-            frame_args(input_path, seconds, output_path, transfer),
+            frame_args(input_path, seconds, output_path, transfer, max_width=max_width),
             timeout=FRAME_TIMEOUT,
         )
     except binaries.ToolError as error:

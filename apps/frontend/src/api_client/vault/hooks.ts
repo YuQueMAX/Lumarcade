@@ -91,6 +91,8 @@ export const useCreateVaultAlbumMutation = (grant: string, options: MutationErro
  */
 export type VaultUploadProgress = { completed: number; total: number; fileName: string };
 
+const VAULT_UPLOAD_CONCURRENCY = 3;
+
 export const useUploadVaultItemsMutation = (
   albumId: number | null,
   grant: string,
@@ -104,15 +106,27 @@ export const useUploadVaultItemsMutation = (
       targetFolder?: string;
       onProgress?: (progress: VaultUploadProgress) => void;
     }) => {
-      let uploaded = 0;
+      let completed = 0;
+      let nextIndex = 0;
       const total = args.files.length;
-      for (const file of args.files) {
-        args.onProgress?.({ completed: uploaded, total, fileName: file.name });
-        await endpoints.uploadVaultItem(apiClient, albumId, file, grant, args.targetFolder);
-        uploaded += 1;
-        args.onProgress?.({ completed: uploaded, total, fileName: file.name });
-      }
-      return uploaded;
+      if (total === 0) return 0;
+      args.onProgress?.({ completed: 0, total, fileName: args.files[0]?.name ?? "" });
+
+      const worker = async () => {
+        while (nextIndex < total) {
+          const current = nextIndex;
+          nextIndex += 1;
+          const file = args.files[current];
+          if (!file) continue;
+          await endpoints.uploadVaultItem(apiClient, albumId, file, grant, args.targetFolder);
+          completed += 1;
+          args.onProgress?.({ completed, total, fileName: file.name });
+        }
+      };
+
+      const concurrency = Math.min(VAULT_UPLOAD_CONCURRENCY, total);
+      await Promise.all(Array.from({ length: concurrency }, () => worker()));
+      return completed;
     },
     onSuccess: refresh,
   });
