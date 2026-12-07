@@ -233,6 +233,7 @@ class VaultAlbumView(PaginatedViewMixin, APIView):
         counts = {
             row["album_id"]: row["total"]
             for row in VaultItem.objects.owned_by(user)
+            .filter(album_id__isnull=False)
             .values("album_id")
             .annotate(total=Count("id"))
         }
@@ -248,6 +249,38 @@ class VaultAlbumView(PaginatedViewMixin, APIView):
         data = parse_body(request, VaultAlbumRequest)
         album = VaultAlbum.objects.create(owner=user, title=data["title"])
         return Response(album_payload(album, 0), status=status.HTTP_201_CREATED)
+
+
+def _store_upload(user: User, album: VaultAlbum | None, request: Request) -> VaultItem:
+    upload = request.FILES.get("file")
+    if upload is None:
+        raise ValidationError({"file": "Attach a file."})
+    if upload.size <= 0 or upload.size > MAX_UPLOAD_BYTES:
+        raise ValidationError({"file": "The file is empty or too large."})
+    name = os.path.basename(upload.name or "item")
+    media_type = (
+        VaultItem.VIDEO if extension(name) in VIDEO_EXTENSIONS else VaultItem.PHOTO
+    )
+    item = VaultItem.objects.create(
+        album=album,
+        owner=user,
+        name=name[:255],
+        media_type=media_type,
+        size=upload.size,
+    )
+    try:
+        written = storage.write_item(user.pk, item.stored_name, upload.chunks())
+    except OSError as error:
+        item.delete()
+        raise ValidationError({"file": "The file could not be stored."}) from error
+    item.size = written
+    item.save(update_fields=["size"])
+    # A still for the grid, made now so opening the vault stays one small
+    # request per tile (1.6.0.27). A file nothing can read keeps none.
+    vault_thumbnails.make(
+        item, str(storage.item_path(item.owner_id, item.stored_name))
+    )
+    return item
 
 
 class VaultAlbumItemsView(PaginatedViewMixin, APIView):
@@ -283,34 +316,7 @@ class VaultAlbumItemsView(PaginatedViewMixin, APIView):
         user = request_user(request)
         unlock.require_unlocked(user, token_of(request))
         album = album_of(user, album_id)
-        upload = request.FILES.get("file")
-        if upload is None:
-            raise ValidationError({"file": "Attach a file."})
-        if upload.size <= 0 or upload.size > MAX_UPLOAD_BYTES:
-            raise ValidationError({"file": "The file is empty or too large."})
-        name = os.path.basename(upload.name or "item")
-        media_type = (
-            VaultItem.VIDEO if extension(name) in VIDEO_EXTENSIONS else VaultItem.PHOTO
-        )
-        item = VaultItem.objects.create(
-            album=album,
-            owner=user,
-            name=name[:255],
-            media_type=media_type,
-            size=upload.size,
-        )
-        try:
-            written = storage.write_item(user.pk, item.stored_name, upload.chunks())
-        except OSError as error:
-            item.delete()
-            raise ValidationError({"file": "The file could not be stored."}) from error
-        item.size = written
-        item.save(update_fields=["size"])
-        # A still for the grid, made now so opening the album stays one small
-        # request per tile (1.6.0.27). A file nothing can read keeps none.
-        vault_thumbnails.make(
-            item, str(storage.item_path(item.owner_id, item.stored_name))
-        )
+        item = _store_upload(user, album, request)
         return Response({"item": item_payload(item)}, status=status.HTTP_201_CREATED)
 
 
@@ -375,9 +381,9 @@ class VaultItemThumbView(APIView):
 
 
 class VaultImportRequest(serializers.Serializer[None]):
-    """Which photos go into which private-space album (2026-12-04)."""
+    """Which photos go into the private space, optionally into one album."""
 
-    album_id = serializers.IntegerField()
+    album_id = serializers.IntegerField(required=False, allow_null=True)
     image_hashes = serializers.ListField(
         child=serializers.CharField(), allow_empty=False
     )
@@ -408,20 +414,22 @@ class VaultImportView(APIView):
         user = request_user(request)
         unlock.require_unlocked(user, token_of(request))
         data = parse_body(request, VaultImportRequest)
-        album = album_of(user, data["album_id"])
+        album_id = data.get("album_id")
+        album = album_of(user, album_id) if album_id is not None else None
         photos = list(
             Photo.objects.owned_by(user)
             .filter(image_hash__in=data["image_hashes"])
             .select_related("main_file")
         )
-        result = importing.import_photos(album, photos)
+        result = importing.import_photos(user, album, photos)
         return Response(result)
 
 
 class VaultItemsView(PaginatedViewMixin, APIView):
-    """Every item of the space, across albums: the "All" view (1.6.0.27)."""
+    """Every item of the space, across albums: the "All" view (1.6.0.27), plus direct upload."""
 
     permission_classes = (IsAuthenticated,)
+    parser_classes = (MultiPartParser, FormParser)
 
     @extend_schema(
         parameters=[VAULT_TOKEN, *PAGE_PARAMETERS], responses=VaultItemPageResponse
@@ -435,6 +443,19 @@ class VaultItemsView(PaginatedViewMixin, APIView):
             [item_payload(item) for item in page], many=True
         ).data
         return self.get_paginated_response(serialized)
+
+    @extend_schema(
+        request=inline_serializer(
+            name="VaultDirectUploadRequest",
+            fields={"file": serializers.FileField()},
+        ),
+        responses={201: VaultUploadResponse},
+    )
+    def post(self, request: Request) -> Response:
+        user = request_user(request)
+        unlock.require_unlocked(user, token_of(request))
+        item = _store_upload(user, None, request)
+        return Response({"item": item_payload(item)}, status=status.HTTP_201_CREATED)
 
 
 class VaultItemDeleteView(APIView):

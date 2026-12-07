@@ -1,42 +1,55 @@
 import type { VaultItem } from "@librephotos/api-client";
-import { ActionIcon, Box, Button, Group, Modal, Stack, Text, useMantineTheme } from "@mantine/core";
+import { ActionIcon, Box, Button, Group, Modal, Text } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
 import {
   IconX as Close,
   IconChevronRight as Next,
+  IconPhoto as Photo,
+  IconPlayerPlayFilled as Play,
   IconChevronLeft as Previous,
   IconTrash as Trash,
 } from "@tabler/icons-react";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ICON_SIZE } from "../../uiConstants";
 import classes from "./VaultViewer.module.css";
 
+const SWIPE_THRESHOLD_PX = 55;
+const DISMISS_THRESHOLD_PX = 100;
+const DESKTOP_STRIP_COUNT = 7;
+const MOBILE_STRIP_COUNT = 5;
+
 type Props = Readonly<{
-  /** The list the viewer steps through: the album or "All" on screen. */
   items: VaultItem[];
   index: number;
   onClose: () => void;
   onIndex: (index: number) => void;
-  /** Deletes the item on screen; the page asks for confirmation here first. */
   onDelete: (item: VaultItem) => void;
   deleting: boolean;
 }>;
 
+function visibleStripIndices(total: number, current: number, maxCount: number): number[] {
+  if (total <= 1) return [];
+  const count = Math.min(total, maxCount);
+  const half = Math.floor(count / 2);
+  let start = current - half;
+  if (start < 0) start = 0;
+  if (start + count > total) start = total - count;
+  return Array.from({ length: count }, (_, offset) => start + offset);
+}
+
 /**
- * The private space's viewer (1.6.0.27): the item at its own size, the album's
- * previous and next at the edges, and delete behind one confirmation. It plays
- * the file from its signed address, so a multi-gigabyte video streams and seeks
- * instead of being downloaded first.
+ * Full-screen native-style lightbox for the private space: streams from signed URLs, supports
+ * keyboard & swipe navigation, pull-down-to-close, a 7/5-item bottom thumbnail strip, and
+ * confirmed deletion.
  */
 export function VaultViewer({ items, index, onClose, onIndex, onDelete, deleting }: Props) {
   const { t } = useTranslation();
-  const theme = useMantineTheme();
-  const fullScreen = useMediaQuery(`(max-width: ${theme.breakpoints.sm})`);
+  const isPhone = useMediaQuery("(max-width: 767px)");
   const [confirming, setConfirming] = useState(false);
-  // A signed address can expire while the viewer is open, or a codec can be
-  // unreadable: say so instead of leaving a black stage.
   const [failed, setFailed] = useState(false);
+  const [drag, setDrag] = useState<{ x: number; y: number } | null>(null);
+  const touchStartRef = useRef<{ x: number; y: number; axis: "x" | "y" | null } | null>(null);
   const item = items[index];
 
   useEffect(() => {
@@ -48,110 +61,78 @@ export function VaultViewer({ items, index, onClose, onIndex, onDelete, deleting
     return () => document.removeEventListener("keydown", onKey);
   }, [index, items.length, onIndex]);
 
-  // A deleted item takes its index with it; the step resets the confirmation.
-  useEffect(() => setConfirming(false), [index]);
-  // Another item may load fine where this one failed.
-  useEffect(() => setFailed(false), [index]);
+  useEffect(() => {
+    setConfirming(false);
+    setFailed(false);
+    setDrag(null);
+  }, [index]);
 
   if (!item) return null;
   const hasPrevious = index > 0;
   const hasNext = index < items.length - 1;
+  const stripIndices = visibleStripIndices(items.length, index, isPhone ? MOBILE_STRIP_COUNT : DESKTOP_STRIP_COUNT);
+
+  const handleTouchStart = (event: React.TouchEvent) => {
+    if (event.touches.length !== 1) return;
+    const touch = event.touches[0];
+    if (!touch) return;
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY, axis: null };
+  };
+
+  const handleTouchMove = (event: React.TouchEvent) => {
+    const start = touchStartRef.current;
+    const touch = event.touches[0];
+    if (!start || !touch) return;
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (start.axis === null && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) {
+      start.axis = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
+    }
+    if (start.axis === "x") {
+      setDrag({ x: dx, y: 0 });
+    } else if (start.axis === "y" && dy > 0) {
+      setDrag({ x: 0, y: dy });
+    }
+  };
+
+  const handleTouchEnd = () => {
+    const currentDrag = drag;
+    touchStartRef.current = null;
+    setDrag(null);
+    if (!currentDrag) return;
+    if (currentDrag.y > DISMISS_THRESHOLD_PX) {
+      onClose();
+      return;
+    }
+    if (currentDrag.x < -SWIPE_THRESHOLD_PX && hasNext) onIndex(index + 1);
+    else if (currentDrag.x > SWIPE_THRESHOLD_PX && hasPrevious) onIndex(index - 1);
+  };
+
+  const dragStyle: React.CSSProperties | undefined = drag
+    ? {
+        transform: `translate3d(${drag.x}px, ${drag.y}px, 0) scale(${Math.max(0.85, 1 - drag.y / 800)})`,
+        opacity: Math.max(0.4, 1 - drag.y / 400),
+      }
+    : undefined;
 
   return (
     <Modal
       opened
       onClose={onClose}
-      fullScreen={fullScreen}
-      size="xl"
+      fullScreen
       padding={0}
       withCloseButton={false}
-      centered
       aria-label={t("vault.viewer")}
+      styles={{ content: { background: "#000" } }}
     >
-      <Box className={classes.bar}>
-        <Text fw={600} lineClamp={1} title={item.name} className={classes.name}>
-          {item.name}
-        </Text>
-        <Group gap={4} wrap="nowrap">
-          <Text size="xs" c="dimmed">
-            {t("vault.position", { index: index + 1, total: items.length })}
+      <div className={classes.modalBody}>
+        <Box className={classes.topBar}>
+          <Text fw={500} size="sm" lineClamp={1} title={item.name} className={classes.name}>
+            {item.name}
           </Text>
-          <ActionIcon variant="subtle" aria-label={t("close")} onClick={onClose}>
-            <Close size={ICON_SIZE.toolbar} />
-          </ActionIcon>
-        </Group>
-      </Box>
-
-      <Box bg="black" className={classes.stage}>
-        {failed ? (
-          <Text c="white" size="sm">
-            {t("vault.fileUnavailable")}
-          </Text>
-        ) : item.media_type === "video" ? (
-          <video
-            key={item.id}
-            src={item.file_url}
-            className={classes.video}
-            controls
-            autoPlay
-            playsInline
-            preload="metadata"
-            onError={() => setFailed(true)}
-          />
-        ) : (
-          <img
-            key={item.id}
-            src={item.file_url}
-            alt={item.name}
-            className={classes.image}
-            onError={() => setFailed(true)}
-          />
-        )}
-        {hasPrevious ? (
-          <ActionIcon
-            className={classes.step}
-            data-side="previous"
-            variant="filled"
-            color="dark"
-            size="lg"
-            aria-label={t("vault.previous")}
-            onClick={() => onIndex(index - 1)}
-          >
-            <Previous size={ICON_SIZE.toolbar} />
-          </ActionIcon>
-        ) : null}
-        {hasNext ? (
-          <ActionIcon
-            className={classes.step}
-            data-side="next"
-            variant="filled"
-            color="dark"
-            size="lg"
-            aria-label={t("vault.next")}
-            onClick={() => onIndex(index + 1)}
-          >
-            <Next size={ICON_SIZE.toolbar} />
-          </ActionIcon>
-        ) : null}
-      </Box>
-
-      <Box className={classes.footer}>
-        {confirming ? (
-          <Stack gap="xs">
-            <Text size="sm">{t("vault.deleteItemBody")}</Text>
-            <Group justify="flex-end" gap="xs">
-              <Button variant="default" size="compact-sm" onClick={() => setConfirming(false)}>
-                {t("cancel")}
-              </Button>
-              <Button color="red" size="compact-sm" loading={deleting} onClick={() => onDelete(item)}>
-                {t("delete")}
-              </Button>
-            </Group>
-          </Stack>
-        ) : (
-          <Group justify="space-between">
-            <Text size="xs" c="dimmed">
-              {t("vault.deleteItemHint")}
+          <Group gap={6} wrap="nowrap">
+            <Text size="xs" c="gray.4">
+              {t("vault.position", { index: index + 1, total: items.length })}
             </Text>
             <Button
               variant="subtle"
@@ -162,9 +143,115 @@ export function VaultViewer({ items, index, onClose, onIndex, onDelete, deleting
             >
               {t("delete")}
             </Button>
+            <ActionIcon variant="subtle" color="gray" aria-label={t("close")} onClick={onClose}>
+              <Close size={ICON_SIZE.toolbar} />
+            </ActionIcon>
           </Group>
-        )}
-      </Box>
+        </Box>
+
+        <Box
+          className={classes.stage}
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
+        >
+          <div className={classes.mediaWrap} style={dragStyle}>
+            {failed ? (
+              <Text c="white" size="sm">
+                {t("vault.fileUnavailable")}
+              </Text>
+            ) : item.media_type === "video" ? (
+              <video
+                key={item.id}
+                src={item.file_url}
+                className={classes.video}
+                controls
+                autoPlay
+                playsInline
+                preload="metadata"
+                onError={() => setFailed(true)}
+              />
+            ) : (
+              <img
+                key={item.id}
+                src={item.file_url}
+                alt={item.name}
+                className={classes.image}
+                onError={() => setFailed(true)}
+              />
+            )}
+          </div>
+          {hasPrevious ? (
+            <ActionIcon
+              className={classes.step}
+              data-side="previous"
+              variant="filled"
+              color="dark"
+              size="lg"
+              aria-label={t("vault.previous")}
+              onClick={() => onIndex(index - 1)}
+            >
+              <Previous size={ICON_SIZE.toolbar} />
+            </ActionIcon>
+          ) : null}
+          {hasNext ? (
+            <ActionIcon
+              className={classes.step}
+              data-side="next"
+              variant="filled"
+              color="dark"
+              size="lg"
+              aria-label={t("vault.next")}
+              onClick={() => onIndex(index + 1)}
+            >
+              <Next size={ICON_SIZE.toolbar} />
+            </ActionIcon>
+          ) : null}
+        </Box>
+
+        <Box className={classes.bottomBar}>
+          {confirming ? (
+            <div className={classes.confirmBar}>
+              <Text size="sm" c="white">
+                {t("vault.deleteItemBody")}
+              </Text>
+              <Group gap="xs" wrap="nowrap">
+                <Button variant="default" size="compact-sm" onClick={() => setConfirming(false)}>
+                  {t("cancel")}
+                </Button>
+                <Button color="red" size="compact-sm" loading={deleting} onClick={() => onDelete(item)}>
+                  {t("delete")}
+                </Button>
+              </Group>
+            </div>
+          ) : stripIndices.length > 0 ? (
+            <div className={classes.strip} role="tablist" aria-label={t("vault.viewer")}>
+              {stripIndices.map(targetIdx => {
+                const thumbItem = items[targetIdx];
+                if (!thumbItem) return null;
+                const active = targetIdx === index;
+                return (
+                  <button
+                    key={thumbItem.id}
+                    type="button"
+                    className={`${classes.thumbBtn} ${active ? classes.thumbBtnActive : ""}`}
+                    onClick={() => onIndex(targetIdx)}
+                    aria-label={thumbItem.name}
+                    aria-current={active ? "true" : undefined}
+                  >
+                    {thumbItem.thumb_url ? (
+                      <img src={thumbItem.thumb_url} alt="" className={classes.thumbImg} loading="lazy" />
+                    ) : (
+                      <Photo size={18} color="#999" />
+                    )}
+                    {thumbItem.media_type === "video" ? <Play size={12} className={classes.thumbPlay} /> : null}
+                  </button>
+                );
+              })}
+            </div>
+          ) : null}
+        </Box>
+      </div>
     </Modal>
   );
 }

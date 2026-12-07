@@ -34,7 +34,7 @@ export type VaultAlbum = z.infer<typeof VaultAlbum>;
 /** A string, not the photo/video union: a newer server may send another kind. */
 export const VaultItem = z.object({
   id: IntegerId,
-  album_id: IntegerId,
+  album_id: IntegerId.nullable(),
   name: z.string(),
   media_type: z.string(),
   size: z.number(),

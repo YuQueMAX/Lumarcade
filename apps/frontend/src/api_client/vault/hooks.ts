@@ -81,7 +81,11 @@ export const useCreateVaultAlbumMutation = (grant: string, options: MutationErro
  * is several files, and the server reads one upload at a time). Resolves to
  * how many went in, so the page can say so.
  */
-export const useUploadVaultItemsMutation = (albumId: number, grant: string, options: MutationErrorOptions = {}) => {
+export const useUploadVaultItemsMutation = (
+  albumId: number | null,
+  grant: string,
+  options: MutationErrorOptions = {}
+) => {
   const refresh = useRefreshVault();
   return useMutation({
     meta: mutationErrorMeta(options),
@@ -106,6 +110,20 @@ export const useDeleteVaultItemMutation = (grant: string, options: MutationError
   });
 };
 
+export const useDeleteVaultItemsMutation = (grant: string, options: MutationErrorOptions = {}) => {
+  const refresh = useRefreshVault();
+  return useMutation({
+    meta: mutationErrorMeta(options),
+    mutationFn: async (itemIds: number[]) => {
+      for (const itemId of itemIds) {
+        await endpoints.deleteVaultItem(apiClient, itemId, grant);
+      }
+      return itemIds.length;
+    },
+    onSuccess: refresh,
+  });
+};
+
 export const useDeleteVaultAlbumMutation = (grant: string, options: MutationErrorOptions = {}) => {
   const refresh = useRefreshVault();
   return useMutation({
@@ -123,7 +141,7 @@ export const useImportToVaultMutation = (options: MutationErrorOptions = {}) => 
   const queryClient = useQueryClient();
   return useMutation({
     meta: mutationErrorMeta(options),
-    mutationFn: (data: { albumId: number; imageHashes: string[]; grant: string }) =>
+    mutationFn: (data: { albumId: number | null; imageHashes: string[]; grant: string }) =>
       endpoints.importVaultPhotos(apiClient, data.albumId, data.imageHashes, data.grant),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: vaultKeys.all }),
   });

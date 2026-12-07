@@ -3506,16 +3506,17 @@ export async function fetchVaultAlbumItems(client: ApiClient, albumId: number, t
   return parseResponse(S.VaultItem.array(), rows, "vault items");
 }
 
-/** Copy one file into the album. The upload's own name is kept for display only. */
+/** Copy one file into the vault (optionally into one album). The upload's own name is kept for display only. */
 export async function uploadVaultItem(
   client: ApiClient,
-  albumId: number,
+  albumId: number | null,
   file: File,
   token: string
 ): Promise<S.VaultUpload> {
   const form = new FormData();
   form.append("file", file);
-  const res = await client.request<unknown>(`/vault/albums/${albumId}/items/`, {
+  const url = albumId === null ? "/vault/items/" : `/vault/albums/${albumId}/items/`;
+  const res = await client.request<unknown>(url, {
     method: "POST",
     body: form,
     headers: vaultHeaders(token),
@@ -3524,18 +3525,19 @@ export async function uploadVaultItem(
 }
 
 /**
- * Move library photos into a private-space album (2026-12-04). Nothing is copied: each item names
- * the photo's file, and the photo leaves the library's lists.
+ * Move library photos into the private space (optionally into one album). Nothing is copied:
+ * each item names the photo's file, and the photo leaves the library's lists.
  */
 export async function importVaultPhotos(
   client: ApiClient,
-  albumId: number,
+  albumId: number | null,
   imageHashes: string[],
   token: string
 ): Promise<S.VaultImportResult> {
+  const body = albumId === null ? { image_hashes: imageHashes } : { album_id: albumId, image_hashes: imageHashes };
   const res = await client.request<unknown>("/vault/import/", {
     method: "POST",
-    body: { album_id: albumId, image_hashes: imageHashes },
+    body,
     headers: vaultHeaders(token),
   });
   return parseResponse(S.VaultImportResult, res, "vault import");

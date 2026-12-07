@@ -85,7 +85,7 @@ class VaultMediaQuery(serializers.Serializer[Any]):
 
 class VaultItemResponse(serializers.Serializer[Any]):
     id = serializers.IntegerField()
-    album_id = serializers.IntegerField()
+    album_id = serializers.IntegerField(allow_null=True)
     name = serializers.CharField()
     media_type = serializers.ChoiceField(choices=[VaultItem.PHOTO, VaultItem.VIDEO])
     size = serializers.IntegerField()

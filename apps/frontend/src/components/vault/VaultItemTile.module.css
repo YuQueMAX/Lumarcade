@@ -1,31 +1,49 @@
-/* A private-space tile: the still fills a square, whatever the file's shape. */
+/* Native-style square tile: edge-to-edge 1:1 crop, no card border or filename bar. */
 .tile {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 2px;
   overflow: hidden;
+  background: var(--mantine-color-dark-6, var(--mantine-color-default));
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.tileSelected {
+  outline: 3px solid var(--mantine-primary-color-filled);
+  outline-offset: -3px;
 }
 
 .button {
   display: block;
   position: relative;
   width: 100%;
-  aspect-ratio: 1;
+  height: 100%;
   padding: 0;
   border: 0;
-  border-radius: var(--mantine-radius-sm);
-  overflow: hidden;
-  background: var(--mantine-color-default);
+  background: transparent;
   cursor: pointer;
 }
 
 .button:focus-visible {
   outline: 2px solid var(--mantine-primary-color-filled);
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
 
-.still {
+.still,
+.previewVideo {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+.previewVideo {
+  z-index: 1;
+  pointer-events: none;
 }
 
 .placeholder {
@@ -37,17 +55,49 @@
   color: var(--mantine-color-dimmed);
 }
 
-/* The play mark sits over the still, so a video reads as one before it opens. */
 .play {
   position: absolute;
   right: 6px;
   bottom: 6px;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   color: white;
-  background: var(--app-scrim-black-30);
+  background: var(--app-scrim-black-40, rgba(0, 0, 0, 0.45));
+  pointer-events: none;
+}
+
+.selectBtn {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.35);
+  color: white;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 120ms ease, background-color 120ms ease;
+}
+
+.tile:hover .selectBtn,
+.selectBtnVisible {
+  opacity: 1;
+}
+
+.selectBtnChecked {
+  opacity: 1;
+  border-color: var(--mantine-primary-color-filled);
+  background: var(--mantine-primary-color-filled);
 }

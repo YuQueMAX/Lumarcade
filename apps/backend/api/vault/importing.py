@@ -15,6 +15,7 @@ from django.utils import timezone
 
 from api.mime import VIDEO_EXTENSIONS, extension
 from api.models.photo import Photo
+from api.models.user import User
 from api.vault import thumbnails
 from api.vault.models import VaultAlbum, VaultItem
 
@@ -28,7 +29,9 @@ def _main_path(photo: Photo) -> str | None:
     return main.path if os.path.exists(main.path) else None
 
 
-def import_photos(album: VaultAlbum, photos: list[Photo]) -> dict[str, list[str] | int]:
+def import_photos(
+    owner: User, album: VaultAlbum | None, photos: list[Photo]
+) -> dict[str, list[str] | int]:
     """Make a vault item for each photo that still has a file, and hide the photo.
 
     Returns how many were imported and which were skipped (no file on disk, or already in the
@@ -36,7 +39,7 @@ def import_photos(album: VaultAlbum, photos: list[Photo]) -> dict[str, list[str]
     photo's file.
     """
     already = set(
-        VaultItem.objects.owned_by(album.owner)
+        VaultItem.objects.owned_by(owner)
         .filter(photo_id__in=[photo.pk for photo in photos])
         .values_list("photo_id", flat=True)
     )
@@ -52,7 +55,7 @@ def import_photos(album: VaultAlbum, photos: list[Photo]) -> dict[str, list[str]
         )
         item = VaultItem.objects.create(
             album=album,
-            owner=album.owner,
+            owner=owner,
             name=os.path.basename(path),
             media_type=media_type,
             size=photo.size or 0,
@@ -74,7 +77,7 @@ def import_photos(album: VaultAlbum, photos: list[Photo]) -> dict[str, list[str]
     logger.info(
         "vault: imported %s photos into album %s, skipped %s",
         len(imported),
-        album.pk,
+        album.pk if album is not None else None,
         len(skipped),
     )
     return {"imported": len(imported), "skipped": skipped}

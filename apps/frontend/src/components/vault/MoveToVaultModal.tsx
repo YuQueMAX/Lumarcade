@@ -1,13 +1,8 @@
 import { Button, Group, Modal, PasswordInput, Select, Stack, Text } from "@mantine/core";
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
-import {
-  useCreateVaultAlbumMutation,
-  useImportToVaultMutation,
-  useUnlockVaultMutation,
-  useVaultAlbumsQuery,
-} from "../../api_client/vault/hooks";
+import { useImportToVaultMutation, useUnlockVaultMutation, useVaultAlbumsQuery } from "../../api_client/vault/hooks";
 import { STORAGE_KEYS, useStoredState } from "../../util/storage";
 import { DIALOG_SIZE } from "../modals/dialogSize";
 import { modalTitleStyles } from "../modals/modalTitleStyles";
@@ -42,14 +37,9 @@ export function MoveToVaultModal({ opened, onClose, imageHashes, onImported }: P
   const albums = useVaultAlbumsQuery(grant);
   const unlock = useUnlockVaultMutation();
   const move = useImportToVaultMutation();
-  const create = useCreateVaultAlbumMutation(grant);
-  const busy = unlock.isPending || move.isPending || create.isPending;
+  const busy = unlock.isPending || move.isPending;
 
   const options = (albums.data ?? []).map(album => ({ value: String(album.id), label: album.title }));
-
-  useEffect(() => {
-    if (albumId === null && options.length > 0) setAlbumId(options[0]?.value ?? null);
-  }, [albumId, options]);
 
   const close = () => {
     setPassphrase("");
@@ -57,7 +47,7 @@ export function MoveToVaultModal({ opened, onClose, imageHashes, onImported }: P
     onClose();
   };
 
-  const moveTo = (id: number) =>
+  const moveTo = (id: number | null) =>
     move.mutate(
       { albumId: id, imageHashes, grant },
       {
@@ -78,15 +68,7 @@ export function MoveToVaultModal({ opened, onClose, imageHashes, onImported }: P
       });
       return;
     }
-    if (albumId !== null) {
-      moveTo(Number(albumId));
-      return;
-    }
-    if (options.length > 0) {
-      moveTo(Number(options[0]?.value));
-      return;
-    }
-    create.mutate(t("vault.defaultAlbum"), { onSuccess: album => moveTo(album.id) });
+    moveTo(albumId !== null ? Number(albumId) : null);
   };
 
   const count = imageHashes.length;

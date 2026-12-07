@@ -103,7 +103,11 @@ class VaultItem(models.Model):
     MEDIA_TYPES = ((PHOTO, "Photo"), (VIDEO, "Video"))
 
     album = models.ForeignKey(
-        VaultAlbum, on_delete=models.CASCADE, related_name="items"
+        VaultAlbum,
+        null=True,
+        blank=True,
+        on_delete=models.CASCADE,
+        related_name="items",
     )
     owner = models.ForeignKey(
         User, on_delete=models.CASCADE, related_name="vault_items"

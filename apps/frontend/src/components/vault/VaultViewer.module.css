@@ -1,30 +1,55 @@
-/* The private space's viewer: a black stage, the item inside it, the steps at
-   its edges. */
-.bar {
+/* Full-screen native-style lightbox for the private space. */
+.modalBody {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  background: #000;
+  color: #fff;
+  overflow: hidden;
+  user-select: none;
+}
+
+.topBar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--mantine-spacing-sm);
-  padding: var(--mantine-spacing-xs) var(--mantine-spacing-md);
+  padding: 10px 14px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0));
+  z-index: 3;
+  flex-shrink: 0;
 }
 
 .name {
   min-width: 0;
+  color: #fff;
 }
 
 .stage {
   position: relative;
+  flex: 1;
+  min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  height: min(72vh, 900px);
   overflow: hidden;
+  touch-action: none;
+}
+
+.mediaWrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity;
 }
 
 .image,
 .video {
   max-width: 100%;
   max-height: 100%;
+  object-fit: contain;
   display: block;
 }
 
@@ -36,17 +61,80 @@
   position: absolute;
   top: 50%;
   translate: 0 -50%;
+  z-index: 2;
   opacity: 0.85;
 }
 
 .step[data-side="previous"] {
-  left: var(--mantine-spacing-xs);
+  left: 12px;
 }
 
 .step[data-side="next"] {
-  right: var(--mantine-spacing-xs);
+  right: 12px;
 }
 
-.footer {
-  padding: var(--mantine-spacing-xs) var(--mantine-spacing-md);
+.bottomBar {
+  flex-shrink: 0;
+  padding: 8px 12px max(10px, env(safe-area-inset-bottom, 10px));
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0));
+  z-index: 3;
+}
+
+.strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.thumbBtn {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 140ms ease, transform 140ms ease, border-color 140ms ease;
+  flex-shrink: 0;
+}
+
+.thumbBtn:hover {
+  opacity: 0.9;
+}
+
+.thumbBtnActive {
+  opacity: 1;
+  border-color: #fff;
+  transform: scale(1.06);
+}
+
+.thumbImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.thumbPlay {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  color: #fff;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.8));
+}
+
+.confirmBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mantine-spacing-sm);
+  padding: 8px 14px;
+  background: rgba(28, 28, 30, 0.92);
+  border-radius: 10px;
+  max-width: 520px;
+  margin: 0 auto;
 }
