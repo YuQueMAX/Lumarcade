@@ -1,8 +1,10 @@
 import { Alert, Button, Stack, Text, TextInput } from "@mantine/core";
+import { IconKey as Key, IconLockOpen as Unlock } from "@tabler/icons-react";
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSetVaultPassphraseMutation, useUnlockVaultMutation } from "../../api_client/vault/hooks";
 import { PasswordInput } from "../form/PasswordInput";
+import classes from "./VaultEntryPanel.module.css";
 
 /** Setting the space's passphrase for the first time, or unlocking it. */
 export function VaultUnlockPanel({
@@ -46,35 +48,53 @@ export function VaultUnlockPanel({
     });
   };
 
+  const handleKeyDown = (event: React.KeyboardEvent) => {
+    if (event.key === "Enter") submit();
+  };
+
   return (
-    <Stack gap="sm" maw={420}>
-      {/* No title of its own: the page's header names the space, once. */}
-      <Text size="sm" c="dimmed">
-        {hasPassphrase ? t("vault.unlockExplanation") : t("vault.setupExplanation")}
-      </Text>
+    <Stack gap="sm">
+      {!hasPassphrase ? (
+        <Text size="sm" c="dimmed" ta="center">
+          {t("vault.setupExplanation")}
+        </Text>
+      ) : null}
       <PasswordInput
+        size="md"
+        radius="md"
         label={hasPassphrase ? t("vault.passphrase") : t("vault.newPassphrase")}
         value={passphrase}
         onChange={event => setPassphrase(event.currentTarget.value)}
+        onKeyDown={handleKeyDown}
         autoComplete={hasPassphrase ? "current-password" : "new-password"}
       />
       {!hasPassphrase && (
         <PasswordInput
+          size="md"
+          radius="md"
           label={t("vault.repeatPassphrase")}
           value={confirmation}
           onChange={event => setConfirmation(event.currentTarget.value)}
+          onKeyDown={handleKeyDown}
           autoComplete="new-password"
         />
       )}
       {problem && (
-        <Alert color="red" title={t("vault.problem")}>
+        <Alert color="red" variant="light" radius="md" title={t("vault.problem")}>
           {problem}
         </Alert>
       )}
-      <Button onClick={submit} loading={unlock.isPending || savePassphrase.isPending}>
+      <Button
+        size="md"
+        radius="xl"
+        fullWidth
+        leftSection={hasPassphrase ? <Unlock size={18} /> : <Key size={18} />}
+        onClick={submit}
+        loading={unlock.isPending || savePassphrase.isPending}
+      >
         {hasPassphrase ? t("vault.unlock") : t("vault.savePassphrase")}
       </Button>
-      <Text size="xs" c="dimmed">
+      <Text size="xs" c="dimmed" className={classes.footerNote}>
         {t("vault.notEncryption")}
       </Text>
     </Stack>

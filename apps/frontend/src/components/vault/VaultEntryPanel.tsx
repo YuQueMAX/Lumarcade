@@ -1,6 +1,12 @@
-import { Button, Stack, Text } from "@mantine/core";
+import { Badge, Button, Stack, Text, Title } from "@mantine/core";
+import {
+  IconArrowRight as EnterIcon,
+  IconLockOpen as LockOpen,
+  IconShieldLock as ShieldLock,
+} from "@tabler/icons-react";
 import React from "react";
 import { useTranslation } from "react-i18next";
+import classes from "./VaultEntryPanel.module.css";
 import { VaultUnlockPanel } from "./VaultUnlockPanel";
 
 type Props = Readonly<{
@@ -13,38 +19,72 @@ type Props = Readonly<{
 }>;
 
 /**
- * The door into the private space (2026-12-02): the page never drops straight
- * into the albums. With a live grant it offers "Enter" and says how long that
- * lasts; without one it asks for the passphrase, which is the same thing after
- * three minutes of no use.
+ * The door into the private space: a centered frosted-glass vault card with a glowing medallion.
+ * Offers one-click Enter while the 3-minute grant is live, or passphrase unlock / first-time setup.
  */
 export function VaultEntryPanel({ hasPassphrase, unlocked, minutesLeft, onEnter, onUnlocked }: Props) {
   const { t } = useTranslation();
 
   if (!hasPassphrase) {
-    return <VaultUnlockPanel hasPassphrase={false} onUnlocked={onUnlocked} />;
-  }
-  if (!unlocked) {
     return (
-      <Stack gap="xs">
-        <Text size="sm" c="dimmed">
-          {t("vault.enterExpired")}
-        </Text>
-        <VaultUnlockPanel hasPassphrase onUnlocked={onUnlocked} />
-      </Stack>
+      <div className={classes.stage}>
+        <div className={classes.card}>
+          <Stack gap="md">
+            <div className={classes.medallion} aria-hidden>
+              <ShieldLock size={34} stroke={1.7} />
+            </div>
+            <Stack gap={4} className={classes.header}>
+              <Title order={3}>{t("vault.title")}</Title>
+            </Stack>
+            <VaultUnlockPanel hasPassphrase={false} onUnlocked={onUnlocked} />
+          </Stack>
+        </div>
+      </div>
     );
   }
+
+  if (!unlocked) {
+    return (
+      <div className={classes.stage}>
+        <div className={classes.card}>
+          <Stack gap="md">
+            <div className={classes.medallion} aria-hidden>
+              <ShieldLock size={34} stroke={1.7} />
+            </div>
+            <Stack gap={4} className={classes.header}>
+              <Title order={3}>{t("vault.title")}</Title>
+              <Text size="sm" c="dimmed">
+                {t("vault.enterExpired")}
+              </Text>
+            </Stack>
+            <VaultUnlockPanel hasPassphrase onUnlocked={onUnlocked} />
+          </Stack>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <Stack gap="sm">
-      <Text size="sm" c="dimmed">
-        {t("vault.enterHint")}
-      </Text>
-      <Button onClick={onEnter} w="fit-content">
-        {t("vault.enterButton")}
-      </Button>
-      <Text size="xs" c="dimmed">
-        {t("vault.sessionLeft", { minutes: minutesLeft })}
-      </Text>
-    </Stack>
+    <div className={classes.stage}>
+      <div className={classes.card}>
+        <Stack gap="md" align="center">
+          <div className={`${classes.medallion} ${classes.medallionUnlocked}`} aria-hidden>
+            <LockOpen size={34} stroke={1.7} />
+          </div>
+          <Stack gap={6} className={classes.header}>
+            <Title order={3}>{t("vault.title")}</Title>
+            <Text size="sm" c="dimmed">
+              {t("vault.enterHint")}
+            </Text>
+          </Stack>
+          <Button size="md" radius="xl" fullWidth rightSection={<EnterIcon size={18} />} onClick={onEnter}>
+            {t("vault.enterButton")}
+          </Button>
+          <Badge variant="light" color="green" size="sm">
+            {t("vault.sessionLeft", { minutes: minutesLeft })}
+          </Badge>
+        </Stack>
+      </div>
+    </div>
   );
 }
