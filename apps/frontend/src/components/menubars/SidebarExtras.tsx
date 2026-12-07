@@ -12,7 +12,6 @@ import { MediaThumbnail } from "../common/MediaThumbnail";
 import { TabCount } from "../common/TabCount";
 import { FACES_SEARCH_DEFAULTS } from "../facedashboard/facesTab";
 import type { PinnableDestination } from "./pinnedDestinations";
-import { PINNABLE_DESTINATIONS } from "./pinnedDestinations";
 import classes from "./SideMenuNarrow.module.css";
 
 // How many recently created or shared albums the sidebar lists.
@@ -72,12 +71,14 @@ function PinState({ on }: Readonly<{ on: boolean }>) {
 
 type Props = Readonly<{
   pathname: string;
+  available: readonly PinnableDestination[];
   pinned: readonly PinnableDestination[];
   activePinned: string | null;
   isPinned: (id: PinnableDestination["id"]) => boolean;
   onTogglePin: (id: PinnableDestination["id"]) => void;
   /** useRecentAlbums(), read by the sidebar too to mark only the deepest row. */
   recentAlbums: UserAlbumInfo[];
+  afterPinned?: React.ReactNode;
 }>;
 
 /**
@@ -91,11 +92,13 @@ export function useShowRecentAlbums() {
 
 export function SidebarExtras({
   pathname,
+  available,
   pinned,
   activePinned,
   isPinned,
   onTogglePin,
   recentAlbums: allRecentAlbums,
+  afterPinned,
 }: Props) {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -111,22 +114,18 @@ export function SidebarExtras({
 
   return (
     <>
-      {pinned.length > 0 && (
-        <div className={classes.group}>
-          <Text className={classes.group_label}>{t("sidemenu.pinned")}</Text>
-          {pinned.map(destination => (
-            <NavRow
-              key={destination.id}
-              link={destination.link}
-              active={activePinned === destination.link}
-              icon={<destination.icon size={20} stroke={1.75} />}
-              label={t(destination.label)}
-              onNavigate={go}
-              count={destination.id === "faces" ? facesToReview : undefined}
-            />
-          ))}
-        </div>
-      )}
+      {pinned.map(destination => (
+        <NavRow
+          key={destination.id}
+          link={destination.link}
+          active={activePinned === destination.link}
+          icon={<destination.icon size={20} stroke={1.75} />}
+          label={t(destination.label)}
+          onNavigate={go}
+          count={destination.id === "faces" ? facesToReview : undefined}
+        />
+      ))}
+      {afterPinned}
       {recentAlbums.length > 0 && (
         <div className={classes.group}>
           <Text className={classes.group_label}>{t("sidemenu.recentalbums")}</Text>
@@ -165,7 +164,7 @@ export function SidebarExtras({
         </Menu.Target>
         <Menu.Dropdown>
           <Menu.Label>{t("sidemenu.pinpages")}</Menu.Label>
-          {PINNABLE_DESTINATIONS.map(destination => (
+          {available.map(destination => (
             <Menu.Item
               key={destination.id}
               role="menuitemcheckbox"

@@ -128,9 +128,10 @@ describe("the phone bar (1.6.0.26)", () => {
         </MantineProvider>
       );
     });
-    // The bar's three sections are links; the account button closes it.
-    expect(container.querySelectorAll("a")).toHaveLength(3);
+    // The bar's four sections are links (Photos, Videos, Reels, Albums); the account button closes it.
+    expect(container.querySelectorAll("a")).toHaveLength(4);
     expect(container.textContent).toContain(i18n.t("sidemenu.videos"));
+    expect(container.textContent).toContain(i18n.t("sidemenu.reels"));
     expect(container.querySelector('button[aria-label="Account menu"]')).not.toBeNull();
     const privateSpace = i18n.t("sidemenu.privatespace");
     const sharing = i18n.t("sidemenu.sharing");

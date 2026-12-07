@@ -9,7 +9,7 @@ import { useFormatLocale } from "../../hooks/useFormatLocale";
 import { useIsDesktopLayout } from "../../hooks/useIsDesktopLayout";
 import { DOCUMENTATION_LINK, SUPPORT_LINK } from "../../uiConstants";
 import { formatFileSize } from "../../util/fileSize";
-import { getNavigationItems, isNavItemActive } from "./navigation";
+import { getNavigationItems, isNavItemActive, TRASH_LINK } from "./navigation";
 import { activePinnedLink, usePinnedDestinations } from "./pinnedDestinations";
 import { SidebarExtras, useRecentAlbums, useShowRecentAlbums } from "./SidebarExtras";
 import classes from "./SideMenuNarrow.module.css";
@@ -31,7 +31,7 @@ export function SideMenuNarrow(): React.JSX.Element {
   const { t } = useTranslation();
   const locale = useFormatLocale();
   const matches = useIsDesktopLayout();
-  const pins = usePinnedDestinations();
+  const pins = usePinnedDestinations(isAuthenticated);
   const [showRecent] = useShowRecentAlbums();
   const recentAlbums = useRecentAlbums();
 
@@ -47,7 +47,10 @@ export function SideMenuNarrow(): React.JSX.Element {
   // One highlighted row: a pinned page, or a recent album, rather than its section as well.
   const onRecentAlbum = showRecent && recentAlbums.some(album => active === `/album/user/${album.id}`);
   const activePinned = activePinnedLink(pins.pinned, active);
-  const links = getNavigationItems(t, isAuthenticated).map(item => {
+  const coreItems = getNavigationItems(t, isAuthenticated).filter(
+    item => item.link === "/" || item.link === TRASH_LINK
+  );
+  const links = coreItems.map(item => {
     if (item.display === false) {
       return null;
     }
@@ -141,19 +144,24 @@ export function SideMenuNarrow(): React.JSX.Element {
   // The icons are spans (as in the links above): the row is the control, so
   // they are neither tab stops nor buttons nested in the anchors. The labels
   // use the same Text as the links above so weight and alignment match.
+  const [photosLink, trashLink] = links;
   return (
     <nav className={classes.nav}>
       <div className={classes.links}>
-        {links}
-        {isAuthenticated && (
+        {photosLink}
+        {isAuthenticated ? (
           <SidebarExtras
             pathname={active}
+            available={pins.available}
             pinned={pins.pinned}
             activePinned={activePinned}
             isPinned={pins.isPinned}
             onTogglePin={pins.toggle}
             recentAlbums={recentAlbums}
+            afterPinned={trashLink}
           />
+        ) : (
+          trashLink
         )}
       </div>
       <div className={classes.bottom_links}>
