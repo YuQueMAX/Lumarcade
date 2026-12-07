@@ -3619,6 +3619,42 @@ export async function deleteVaultAlbum(client: ApiClient, albumId: number, token
   });
 }
 
+export type IdleScheduleStatus = {
+  enabled: boolean;
+  idle_minutes: number;
+  yield_on_active: boolean;
+  tasks: {
+    scan_photos: boolean;
+    scan_faces: boolean;
+    cluster_faces: boolean;
+  };
+  hourly_hits: number[];
+  learned_quiet_hours: number[];
+  idle_seconds: number;
+  currently_idle: boolean;
+  currently_yielding: boolean;
+  last_auto_run_at: string | null;
+  last_auto_run_summary: string;
+};
+
+export type IdleSchedulePatch = {
+  enabled?: boolean;
+  idle_minutes?: number;
+  yield_on_active?: boolean;
+  tasks?: Partial<IdleScheduleStatus["tasks"]>;
+  reset_learning?: boolean;
+};
+
+/** Read the smart idle auto-scheduler status and learned 24h activity histogram. */
+export async function fetchIdleSchedule(client: ApiClient): Promise<IdleScheduleStatus> {
+  return client.request<IdleScheduleStatus>("/admin/idle-schedule/", { method: "GET" });
+}
+
+/** Update smart idle auto-scheduler settings or reset learned activity. */
+export async function updateIdleSchedule(client: ApiClient, patch: IdleSchedulePatch): Promise<IdleScheduleStatus> {
+  return client.request<IdleScheduleStatus>("/admin/idle-schedule/", { method: "POST", body: patch });
+}
+
 /* ---- the library in one flat order -------------------------------------- */
 
 /**

@@ -803,6 +803,8 @@ MIDDLEWARE = [
     "allauth.account.middleware.AccountMiddleware",
     # 只允许本机、局域网与隧道来源（1.6.0.83，默认关闭）
     "api.accounts.local_only.LocalOnlyGate",
+    # Record user activity for smart idle auto-scheduling (throttled to 1 write/min).
+    "api.jobs.idle_scheduler.IdleActivityMiddleware",
 ]
 
 # allauth adds its authentication backend alongside the default ModelBackend so

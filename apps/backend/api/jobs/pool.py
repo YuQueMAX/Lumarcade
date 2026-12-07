@@ -19,7 +19,7 @@ import psutil
 from django import db
 from django.db.models import F
 
-from api.jobs import legacy_import, scheduler, store
+from api.jobs import idle_scheduler, legacy_import, scheduler, store
 from api.jobs.worker import EXIT_IDLE, EXIT_MEMORY, EXIT_PARKED, EXIT_RECYCLE
 from api.jobs.worker_entry import worker_main
 from api.jobs.worker_settings import WorkerSettings
@@ -115,6 +115,8 @@ class Pool:
             Every(3600, store.delete_old_ended),
             # Hourly, and only when a threshold asks and nothing is queued (2026-12-03).
             Every(3600, vacuum_when_idle),
+            # Smart idle auto-scheduler: runs maintenance when user is idle in quiet hours.
+            Every(60, idle_scheduler.tick_idle_scheduler),
         ]
         if settings.sizer is not None:
             self.periodic.append(Every(30, self.resize))

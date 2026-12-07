@@ -11,6 +11,7 @@ from constance import config
 from django.conf import settings
 from django.db import connection
 
+from api.jobs import idle_scheduler
 from api.models.long_running_job import LongRunningJob
 from api.models.task_queue import (
     HEAVY_QUEUE,
@@ -45,6 +46,13 @@ FAST_IDLE_SECONDS = 600.0
 def intention() -> str:
     value = str(getattr(config, "PARALLEL_WORKERS", BALANCED))
     return value if value in INTENTIONS else BALANCED
+
+
+def effective_intention() -> str:
+    chosen = intention()
+    if idle_scheduler.should_yield_for_user():
+        return capacity.GENTLE
+    return chosen
 
 
 def set_intention(value: str) -> None:
@@ -190,7 +198,7 @@ def heavy_demand() -> int:
 
 def face_replica_target() -> ReplicaTarget:
     found = capacity.detect()
-    planned = plan_for(intention(), found)
+    planned = plan_for(effective_intention(), found)
     load = current_load()
     wanted = face_override()
     if wanted and wanted > planned.face_replicas:
@@ -230,7 +238,7 @@ class Sizer:
 
     def __call__(self) -> tuple[int, int]:
         found = capacity.detect()
-        planned = plan_for(intention(), found)
+        planned = plan_for(effective_intention(), found)
         width = min(self.ceiling, planned.workers)
         if capacity.low_on_memory(found):
             width = max(1, min(width, self.width - 1))

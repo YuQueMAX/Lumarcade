@@ -19,6 +19,7 @@ import { DeduplicateFacesTool } from "./DeduplicateFacesTool";
 import { EmailSettings } from "./EmailSettings";
 import { FeaturesCard } from "./FeaturesCard";
 import { FinishUpgradeCard } from "./FinishUpgradeCard";
+import { IdleScheduleCard } from "./IdleScheduleCard";
 import { LookUpPlacesTool } from "./LookUpPlacesTool";
 import { MoveToInstalledCard } from "./MoveToInstalledCard";
 import { PublicGallerySetting } from "./PublicGallerySetting";
@@ -217,6 +218,7 @@ export function AdminPage() {
             <SettingsSection id={ADMIN_SECTIONS.site}>
               <SiteSettings />
             </SettingsSection>
+            <IdleScheduleCard />
             <SettingsSection id={ADMIN_SECTIONS.features}>
               <FeaturesCard />
             </SettingsSection>

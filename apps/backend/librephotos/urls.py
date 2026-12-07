@@ -121,6 +121,7 @@ from api.views import (
     upload,
     user,
     user_places,
+    idle_schedule,
     vault,
     zip_downloads,
 )
@@ -812,6 +813,7 @@ urlpatterns = [
         transcode_cache.TranscodeCacheView.as_view(),
     ),
     # The private space: outside the library, gated by its own passphrase.
+    path("api/admin/idle-schedule/", idle_schedule.IdleScheduleView.as_view()),
     path("api/vault/status/", vault.VaultStatusView.as_view()),
     path("api/vault/passphrase/", vault.VaultPassphraseView.as_view()),
     path("api/vault/unlock/", vault.VaultUnlockView.as_view()),

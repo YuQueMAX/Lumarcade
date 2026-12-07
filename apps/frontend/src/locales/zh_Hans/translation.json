@@ -4691,6 +4691,27 @@
     "prompt_review_one": "查看 {{count}} 份已保存的报告",
     "prompt_review_other": "查看 {{count}} 份已保存的报告"
   },
+  "idleschedule": {
+    "activeSlot": "常用活跃时段",
+    "description": "在本地自动学习你的日常活跃时段：当你长时间未使用且处于空闲时段时自动执行后台任务，回来浏览或看视频时自动降档让路。",
+    "enable": "开启智能闲时自动调度",
+    "heatmapHint": "系统学到的 24 小时规律（青色 = 自动闲时维护窗口，蓝色 = 活跃时段）",
+    "idleMinutes": "连续空闲多久触发",
+    "minutes": "{{count}} 分钟",
+    "quietSlot": "闲时维护窗口",
+    "resetLearning": "重置学习记录",
+    "statusIdle": "空闲中 · 可自动执行",
+    "statusLearning": "正常监听中",
+    "statusOff": "已关闭",
+    "statusYielding": "使用中 · 已自动降档让路",
+    "taskClusterFaces": "人脸聚类与训练",
+    "taskScanFaces": "补扫人脸（含视频多帧）",
+    "taskScanPhotos": "增量扫描新照片与视频",
+    "tasksTitle": "闲时自动执行的任务",
+    "title": "智能闲时自动调度",
+    "yieldOnActive": "使用期间自动降档让路",
+    "yieldOnActiveDesc": "检测到你正在浏览或播放视频时，自动将后台任务临时降到「安静」档，离开 5 分钟后自动恢复全速。"
+  },
   "vault": {
     "albumName": "相册名称",
     "albumOptional": "相册（可选）",

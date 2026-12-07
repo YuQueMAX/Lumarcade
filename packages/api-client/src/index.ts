@@ -15,3 +15,4 @@
 export * from "./core";
 export * from "./hooks";
 export * from "./polling";
+export type { IdleSchedulePatch, IdleScheduleStatus } from "./endpoints";
