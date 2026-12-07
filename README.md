@@ -20,7 +20,7 @@
 <!-- LATEST_VERSION_START -->
 > **最新版本**：[`1.7.0.71`](https://github.com/YuQueMAX/Lumarcade/releases/tag/1.7.0.71)（2026-12-08 05:48 北京时间） · [⬇️ 直接下载 Windows x64 独立版](https://github.com/YuQueMAX/Lumarcade/releases/download/1.7.0.71/librephotos-1.7.0.71-windows-x64.zip) · [📦 全部版本](https://github.com/YuQueMAX/Lumarcade/releases)
 >
-> <sub>官网自动同步时间（北京时间）：2026-12-08 05:52（每日 13:30 自动更新）</sub>
+> <sub>官网自动同步时间（北京时间）：2026-12-08 05:56（每日 13:30 自动更新）</sub>
 <!-- LATEST_VERSION_END -->
 
 </div>
