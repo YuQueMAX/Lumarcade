@@ -52,3 +52,49 @@ class RoamTest(TestCase):
 
     def test_anonymous_is_refused(self):
         self.assertEqual(401, APIClient().get("/api/photos/roam/").status_code)
+
+    def _create_oriented_videos(self):
+        portrait_tall = create_test_photo(owner=self.user, video=True, aspect_ratio=0.5625)
+        portrait_mid = create_test_photo(owner=self.user, video=True, aspect_ratio=0.75)
+        landscape = create_test_photo(owner=self.user, video=True, aspect_ratio=1.777)
+        square = create_test_photo(owner=self.user, video=True, aspect_ratio=1.0)
+        return {
+            "portrait_tall": str(portrait_tall.pk),
+            "portrait_mid": str(portrait_mid.pk),
+            "landscape": str(landscape.pk),
+            "square": str(square.pk),
+        }
+
+    def test_orientation_portrait_filters_by_aspect_ratio(self):
+        ids = self._create_oriented_videos()
+
+        drawn = self.roam({"videos_only": "true", "orientation": "portrait", "count": 20})
+
+        self.assertEqual(
+            {ids["portrait_tall"], ids["portrait_mid"]},
+            {row["id"] for row in drawn},
+        )
+
+    def test_orientation_landscape_includes_landscape_and_square(self):
+        ids = self._create_oriented_videos()
+
+        drawn = self.roam({"videos_only": "true", "orientation": "landscape", "count": 20})
+
+        self.assertEqual(
+            {ids["landscape"], ids["square"]},
+            {row["id"] for row in drawn},
+        )
+
+    def test_orientation_all_and_default_return_all(self):
+        ids = self._create_oriented_videos()
+        expected = set(ids.values())
+
+        drawn_all = self.roam({"videos_only": "true", "orientation": "all", "count": 20})
+        drawn_default = self.roam({"videos_only": "true", "count": 20})
+
+        self.assertEqual(expected, {row["id"] for row in drawn_all})
+        self.assertEqual(expected, {row["id"] for row in drawn_default})
+
+    def test_orientation_invalid_value_returns_400(self):
+        response = self.client.get("/api/photos/roam/", {"orientation": "diagonal"})
+        self.assertEqual(400, response.status_code)

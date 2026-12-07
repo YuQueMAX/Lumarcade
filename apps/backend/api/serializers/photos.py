@@ -333,6 +333,11 @@ class PhotoRoamQuery(serializers.Serializer[None]):
         help_text="How many photos to draw (1.6.0.77)",
     )
     videos_only = serializers.BooleanField(default=False, help_text="Draw only videos")
+    orientation = serializers.ChoiceField(
+        choices=("all", "portrait", "landscape"),
+        default="all",
+        help_text="Filter by frame orientation (all, portrait, landscape)",
+    )
     exclude = serializers.ListField(
         child=serializers.UUIDField(),
         default=list,

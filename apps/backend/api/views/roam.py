@@ -40,6 +40,11 @@ class PhotoRoamView(APIView):
                 OpenApiTypes.INT,
                 description=f"How many to draw (default {ROAM_DEFAULT})",
             ),
+            OpenApiParameter(
+                "orientation",
+                OpenApiTypes.STR,
+                description="Filter by orientation: all (default), portrait, or landscape",
+            ),
         ],
         responses=PhotoSummarySerializer(many=True),
     )
@@ -49,6 +54,10 @@ class PhotoRoamView(APIView):
         photos = Photo.visible.visible_to(user)
         if query["videos_only"]:
             photos = photos.filter(video=True)
+        if query["orientation"] == "portrait":
+            photos = photos.filter(thumbnail__aspect_ratio__lt=1)
+        elif query["orientation"] == "landscape":
+            photos = photos.filter(thumbnail__aspect_ratio__gte=1)
         if query["exclude"]:
             photos = photos.exclude(pk__in=query["exclude"])
         drawn = with_photo_summary_relations(
