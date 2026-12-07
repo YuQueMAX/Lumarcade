@@ -1671,15 +1671,18 @@ export async function openPhotoFileExternally(client: ApiClient, photoId: string
 }
 /* ---- roam (1.6.0.77) ------------------------------------------------------- */
 
+export type RoamOrientation = "all" | "portrait" | "landscape";
+
 /** A few photos at random, skipping the ids the page already showed (1.6.0.77). */
 export async function fetchRoamPhotos(
   client: ApiClient,
-  options: { count?: number; videosOnly?: boolean; exclude?: readonly string[] } = {}
+  options: { count?: number; videosOnly?: boolean; orientation?: RoamOrientation; exclude?: readonly string[] } = {}
 ): Promise<S.PigPhoto[]> {
   const res = await client.get<unknown>(
     `/photos/roam/${buildQuery({
       count: options.count,
       videos_only: options.videosOnly ? "true" : undefined,
+      orientation: options.orientation && options.orientation !== "all" ? options.orientation : undefined,
       exclude: options.exclude,
     })}`
   );
