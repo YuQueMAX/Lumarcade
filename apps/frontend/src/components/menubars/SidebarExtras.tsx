@@ -165,16 +165,18 @@ export function SidebarExtras({
         <Menu.Dropdown>
           <Menu.Label>{t("sidemenu.pinpages")}</Menu.Label>
           {available.map(destination => (
-            <Menu.Item
-              key={destination.id}
-              role="menuitemcheckbox"
-              aria-checked={isPinned(destination.id)}
-              leftSection={<destination.icon size={16} stroke={1.75} />}
-              rightSection={<PinState on={isPinned(destination.id)} />}
-              onClick={() => onTogglePin(destination.id)}
-            >
-              {t(destination.label)}
-            </Menu.Item>
+            <React.Fragment key={destination.id}>
+              {destination.id === "favorites" && <Menu.Divider />}
+              <Menu.Item
+                role="menuitemcheckbox"
+                aria-checked={isPinned(destination.id)}
+                leftSection={<destination.icon size={16} stroke={1.75} />}
+                rightSection={<PinState on={isPinned(destination.id)} />}
+                onClick={() => onTogglePin(destination.id)}
+              >
+                {t(destination.label)}
+              </Menu.Item>
+            </React.Fragment>
           ))}
           <Menu.Divider />
           <Menu.Item
