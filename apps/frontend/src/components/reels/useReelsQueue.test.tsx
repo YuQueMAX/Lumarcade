@@ -1,25 +1,13 @@
-import type { PigPhoto } from "@librephotos/api-client";
 import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import { type ReelsBatchFetcher, useReelsQueue } from "./useReelsQueue";
+import { useReelsQueue, type ReelsBatchFetcher, type ReelsPhoto } from "./useReelsQueue";
 
-function makeVideo(id: string): PigPhoto {
+function makeVideo(id: string): ReelsPhoto {
   return {
     id,
     image_hash: `hash-${id}`,
-    type: "video",
-    aspectRatio: 0.5625,
-    dominant_color: "#000000",
-    rating: 0,
-    date: "2026-01-01T00:00:00Z",
-    birthTime: "2026-01-01T00:00:00Z",
-    owner: null,
-    shared_to: [],
-    isTemp: false,
-    isVideo: true,
-    video_length: "00:10",
-  } as unknown as PigPhoto;
+  };
 }
 
 type HarnessProps = {
@@ -77,7 +65,7 @@ describe("useReelsQueue", () => {
 
     expect(fetcher).toHaveBeenCalledTimes(1);
     expect(fetcher).toHaveBeenCalledWith({ count: 8, orientation: "portrait", exclude: [] });
-    expect(latestState.items.map(item => item.id)).toEqual(["v1", "v2", "v3", "v4"]);
+    expect(latestState.items.map(item => item.photo.id)).toEqual(["v1", "v2", "v3", "v4"]);
     expect(latestState.isInitialLoading).toBe(false);
   });
 
@@ -96,7 +84,7 @@ describe("useReelsQueue", () => {
       orientation: "all",
       exclude: ["v1", "v2", "v3", "v4"],
     });
-    expect(latestState.items.map(item => item.id)).toEqual(["v1", "v2", "v3", "v4", "v5", "v6"]);
+    expect(latestState.items.map(item => item.photo.id)).toEqual(["v1", "v2", "v3", "v4", "v5", "v6"]);
   });
 
   it("wraps around by clearing exclude when a prefetch exhausts the library", async () => {
@@ -122,7 +110,7 @@ describe("useReelsQueue", () => {
       exclude: [],
     });
     // Round 2 videos are appended for infinite continuation.
-    expect(latestState.items.map(item => item.id)).toEqual(["v1", "v2", "v3", "v1", "v2"]);
+    expect(latestState.items.map(item => item.photo.id)).toEqual(["v1", "v2", "v3", "v1", "v2"]);
   });
 
   it("stops without looping when the initial batch is truly empty", async () => {
@@ -136,8 +124,8 @@ describe("useReelsQueue", () => {
   });
 
   it("resets the queue and discards stale in-flight responses when orientation changes", async () => {
-    let resolveStale!: (items: PigPhoto[]) => void;
-    const stalePromise = new Promise<PigPhoto[]>(resolve => {
+    let resolveStale!: (items: ReelsPhoto[]) => void;
+    const stalePromise = new Promise<ReelsPhoto[]>(resolve => {
       resolveStale = resolve;
     });
     const fetcher = vi
@@ -153,6 +141,6 @@ describe("useReelsQueue", () => {
       await stalePromise;
     });
 
-    expect(latestState.items.map(item => item.id)).toEqual(["p1", "p2", "p3", "p4"]);
+    expect(latestState.items.map(item => item.photo.id)).toEqual(["p1", "p2", "p3", "p4"]);
   });
 });

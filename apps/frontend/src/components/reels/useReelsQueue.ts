@@ -1,8 +1,16 @@
-import { endpoints, type PigPhoto } from "@librephotos/api-client";
+import type { PigPhoto } from "@librephotos/api-client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { apiClient } from "../../api_client/api";
+import { fetchReelsBatch, type ReelsOrientation } from "../../api_client/photos/hooks/useRoamPhotosQuery";
 
-export type ReelsOrientation = "all" | "portrait" | "landscape";
+export type { ReelsOrientation };
+
+export type ReelsPhoto = Pick<PigPhoto, "id" | "image_hash">;
+
+export type ReelsEntry = {
+  /** Stable React key unique even when the same video returns in a later round. */
+  key: string;
+  photo: ReelsPhoto;
+};
 
 export type ReelsBatchRequest = {
   count: number;
@@ -10,22 +18,14 @@ export type ReelsBatchRequest = {
   exclude: readonly string[];
 };
 
-export type ReelsBatchFetcher = (request: ReelsBatchRequest) => Promise<PigPhoto[]>;
+export type ReelsBatchFetcher = (request: ReelsBatchRequest) => Promise<ReelsPhoto[]>;
 
 const BATCH_SIZE = 8;
 const MAX_EXCLUDE = 200;
 const PREFETCH_THRESHOLD = 2;
 
-const defaultFetcher: ReelsBatchFetcher = ({ count, orientation, exclude }) =>
-  endpoints.fetchRoamPhotos(apiClient, {
-    count,
-    videosOnly: true,
-    orientation,
-    exclude,
-  });
-
 export type ReelsQueueState = {
-  items: PigPhoto[];
+  items: ReelsEntry[];
   isInitialLoading: boolean;
   isFetchingMore: boolean;
   error: unknown;
@@ -42,14 +42,15 @@ export type ReelsQueueState = {
 export function useReelsQueue(
   orientation: ReelsOrientation,
   activeIndex: number,
-  fetcher: ReelsBatchFetcher = defaultFetcher
+  fetcher: ReelsBatchFetcher = fetchReelsBatch
 ): ReelsQueueState {
-  const [items, setItems] = useState<PigPhoto[]>([]);
+  const [items, setItems] = useState<ReelsEntry[]>([]);
   const [isInitialLoading, setIsInitialLoading] = useState(true);
   const [isFetchingMore, setIsFetchingMore] = useState(false);
   const [error, setError] = useState<unknown>(null);
 
   const generationRef = useRef(0);
+  const entrySeqRef = useRef(0);
   const inFlightRef = useRef(false);
   const exhaustedRef = useRef(false);
   const seenIdsRef = useRef<string[]>([]);
@@ -105,8 +106,12 @@ export function useReelsQueue(
         seenIdsRef.current = nextSeen.slice(-MAX_EXCLUDE);
 
         if (fresh.length > 0) {
-          itemsLengthRef.current += fresh.length;
-          setItems(previous => [...previous, ...fresh]);
+          const entries: ReelsEntry[] = fresh.map(photo => {
+            entrySeqRef.current += 1;
+            return { key: `${photo.id}#${entrySeqRef.current}`, photo };
+          });
+          itemsLengthRef.current += entries.length;
+          setItems(previous => [...previous, ...entries]);
         }
       } catch (caught) {
         if (gen === generationRef.current) {

@@ -3027,34 +3027,37 @@ export async function setPhotosHidden(
   return parseResponse(S.BulkPhotoMutationResponse, res, "set hidden");
 }
 
-  /** Moves photos out of the library, or back in, keeping the files on disk (2026-12-02). */
-  export async function setPhotosOutOfLibrary(
-    client: ApiClient,
-    imageHashes: string[],
-    out: boolean,
-    selectAll?: SelectAllPhotos
-  ): Promise<S.BulkPhotoMutationResponse> {
-    const res = await client.post<unknown>("/library/out-of-library/", { ...photoSelection(imageHashes, selectAll), out });
-    return parseResponse(S.BulkPhotoMutationResponse, res, "set out of library");
-  }
+/** Moves photos out of the library, or back in, keeping the files on disk (2026-12-02). */
+export async function setPhotosOutOfLibrary(
+  client: ApiClient,
+  imageHashes: string[],
+  out: boolean,
+  selectAll?: SelectAllPhotos
+): Promise<S.BulkPhotoMutationResponse> {
+  const res = await client.post<unknown>("/library/out-of-library/", {
+    ...photoSelection(imageHashes, selectAll),
+    out,
+  });
+  return parseResponse(S.BulkPhotoMutationResponse, res, "set out of library");
+}
 
-  /** The photos this user moved out of the library, newest first. */
-  export async function fetchOutOfLibrary(client: ApiClient): Promise<S.OutOfLibraryPhoto[]> {
-    const rows = await fetchAllPages(client, "/library/out-of-library/list/");
-    return rows.map((row) => S.OutOfLibraryPhoto.parse(row));
-  }
+/** The photos this user moved out of the library, newest first. */
+export async function fetchOutOfLibrary(client: ApiClient): Promise<S.OutOfLibraryPhoto[]> {
+  const rows = await fetchAllPages(client, "/library/out-of-library/list/");
+  return rows.map(row => S.OutOfLibraryPhoto.parse(row));
+}
 
-  /** What the database file wastes, and whether it may be compacted now (2026-12-03). */
-  export async function fetchMaintenanceReport(client: ApiClient): Promise<S.MaintenanceReport> {
-    const res = await client.get<unknown>("/library/maintenance/");
-    return parseResponse(S.MaintenanceReport, res, "maintenance report");
-  }
+/** What the database file wastes, and whether it may be compacted now (2026-12-03). */
+export async function fetchMaintenanceReport(client: ApiClient): Promise<S.MaintenanceReport> {
+  const res = await client.get<unknown>("/library/maintenance/");
+  return parseResponse(S.MaintenanceReport, res, "maintenance report");
+}
 
-  /** Rewrite the database file without its free pages; refused while tasks are queued. */
-  export async function runVacuum(client: ApiClient): Promise<S.MaintenanceVacuum> {
-    const res = await client.post<unknown>("/library/maintenance/", {});
-    return parseResponse(S.MaintenanceVacuum, res, "vacuum");
-  }
+/** Rewrite the database file without its free pages; refused while tasks are queued. */
+export async function runVacuum(client: ApiClient): Promise<S.MaintenanceVacuum> {
+  const res = await client.post<unknown>("/library/maintenance/", {});
+  return parseResponse(S.MaintenanceVacuum, res, "vacuum");
+}
 
 /**
  * Archive or unarchive photos (#545): archived photos leave the timeline and Memories but stay in

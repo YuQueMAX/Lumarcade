@@ -821,6 +821,7 @@
     "mypublicphotos": "My public photos",
     "photos": "Photos",
     "videos": "Videos",
+    "reels": "Reels",
     "screenshots": "Screenshots",
     "documents": "Documents",
     "albums": "Albums",
@@ -5312,6 +5313,23 @@
     "hint": "Open the large photo to watch a video; the strip switches it.",
     "next": "Another batch",
     "empty": "Nothing to draw from: the library has no items, or all of them were just shown."
+  },
+  "reels": {
+    "title": "Reels",
+    "back": "Back",
+    "orientation": {
+      "all": "All",
+      "portrait": "Portrait",
+      "landscape": "Landscape"
+    },
+    "countdown": "Next video in {{seconds}}s",
+    "playNow": "Next now",
+    "cancel": "Cancel",
+    "empty": {
+      "all": "No videos in your library yet.",
+      "filtered": "No videos match this orientation.",
+      "showAll": "Show all videos"
+    }
   },
   "accesslimit": {
     "title": "Who may reach this library",

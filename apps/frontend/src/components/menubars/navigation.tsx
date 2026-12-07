@@ -5,6 +5,7 @@ import {
   IconArrowsShuffle as ArrowsShuffle,
   IconLock as Lock,
   IconPhoto as Photo,
+  IconPlayerPlay as PlayerPlay,
   IconTrash as Trash,
   IconUsers as Users,
   IconVideo as Video,
@@ -79,6 +80,13 @@ export function getNavigationItems(t: TFunction<"translation", undefined>, isAut
       icon: Video,
       color: "brand",
       activePrefixes: ["/videos"],
+    },
+    {
+      label: t("sidemenu.reels"),
+      link: "/reels",
+      icon: PlayerPlay,
+      color: "brand",
+      activePrefixes: ["/reels"],
     },
     // The face dashboard belongs to People, which is under Albums
     { label: t("sidemenu.albums"), link: "/album", icon: Album, activePrefixes: ["/album", "/faces"] },

@@ -28,6 +28,7 @@ function AppShellProtected() {
   const { data: isAuthenticated } = useIsAuthenticatedQuery();
   const location = useLocation();
   const onPhotoPage = location.pathname.startsWith("/photo/");
+  const onReelsPage = location.pathname.startsWith("/reels");
   // Keep the query string too, so the login can return to exactly this view.
   const { pathname, search } = window.location;
 
@@ -55,34 +56,38 @@ function AppShellProtected() {
               {/* The g chords and the ? list (#2037); the account menu opens the list too. */}
               <KeyboardShortcuts>
                 <AppShell
-                  header={{ height: TOP_MENU_HEIGHT }}
+                  header={{ height: onReelsPage ? 0 : TOP_MENU_HEIGHT }}
                   navbar={{
                     width: { base: RAIL_MENU_WIDTH, md: LEFT_MENU_WIDTH },
                     breakpoint: "sm",
-                    collapsed: { mobile: true, desktop: false },
+                    collapsed: { mobile: true, desktop: onReelsPage },
                   }}
-                  footer={{ height: onPhotoPage ? 0 : { base: FOOTER_HEIGHT, sm: 0 } }}
+                  footer={{ height: onPhotoPage || onReelsPage ? 0 : { base: FOOTER_HEIGHT, sm: 0 } }}
                   transitionDuration={0}
                   classNames={{ header: shellClasses.chrome, navbar: shellClasses.chrome, main: shellClasses.main }}
                 >
-                  <AppShell.Header>
-                    <TopMenu />
-                  </AppShell.Header>
-                  <AppShell.Navbar>
-                    <SideMenuNarrow />
-                  </AppShell.Navbar>
+                  {!onReelsPage && (
+                    <AppShell.Header>
+                      <TopMenu />
+                    </AppShell.Header>
+                  )}
+                  {!onReelsPage && (
+                    <AppShell.Navbar>
+                      <SideMenuNarrow />
+                    </AppShell.Navbar>
+                  )}
                   <AppShell.Main>
-                    <PhoneNotices pathname={location.pathname} />
+                    {!onReelsPage && <PhoneNotices pathname={location.pathname} />}
                     {/* A disk that is unplugged, over every page: the scan skips that folder and
                         keeps its photos, and this says so instead of leaving a silent gap. */}
-                    <LibraryOfflineBanner />
-                    <div className={shellClasses.content}>
+                    {!onReelsPage && <LibraryOfflineBanner />}
+                    <div className={onReelsPage ? undefined : shellClasses.content}>
                       <Outlet />
                     </div>
                   </AppShell.Main>
                   {/* The footer is the phone navigation. A 0px footer on desktop still
                       drew a 1px border and left its links in the tab order. */}
-                  {!onPhotoPage && (
+                  {!onPhotoPage && !onReelsPage && (
                     <AppShell.Footer hiddenFrom="sm">
                       <FooterMenu />
                     </AppShell.Footer>
