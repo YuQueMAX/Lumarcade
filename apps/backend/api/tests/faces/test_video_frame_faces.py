@@ -104,7 +104,7 @@ class FrameTimesTest(SimpleTestCase):
         self.assertEqual(5.0, times[0])
         self.assertEqual(95.0, times[-1])
         for a, b in zip(times, times[1:]):
-            self.assertAlmostEqual(90 / 7, b - a, places=2)
+            self.assertAlmostEqual(90 / (MAX_FRAMES - 1), b - a, places=2)
 
     def test_the_stored_length_is_read_as_seconds(self) -> None:
         self.assertEqual(12.5, video_seconds("12.5"))
@@ -202,7 +202,7 @@ class VideoFrameScanTest(TestCase):
         self.assertEqual(BEN_BOX[0], face.location_top)
         self.assertTrue(face.image)
         self.assertTrue(face.encoding)
-        self.assertEqual(MAX_FRAMES, self.grab_frame.call_count)
+        self.assertEqual(len(times), self.grab_frame.call_count)
 
     def test_a_person_in_every_frame_gets_one_face(self) -> None:
         self.scan([], {index: [(ANNA_BOX, ANNA)] for index in range(MAX_FRAMES)})

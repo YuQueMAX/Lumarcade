@@ -45,7 +45,7 @@ else:
 logger = logging.getLogger(__name__)
 
 # Frames read per video, on top of the first one the big thumbnail shows.
-MAX_FRAMES = 8
+MAX_FRAMES = 16
 # A shorter video is read on its first frame only, as before.
 MIN_VIDEO_SECONDS = 2.0
 # The frames are spread from 5 % to 95 % of the video: its very start is the
@@ -81,14 +81,50 @@ class FrameFace:
 def video_seconds(video_length: str | None) -> float | None:
     """The length of a video in seconds from ``Photo.video_length``, or None.
 
-    The scan stores what ExifTool read (a number of seconds); a video it
-    could not read has none.
+    Accepts plain seconds (``"12.5"``) as well as ``MM:SS`` / ``HH:MM:SS`` strings.
     """
-    try:
-        seconds = float(video_length or "")
-    except ValueError:
+    raw = (video_length or "").strip()
+    if not raw:
         return None
-    return seconds if seconds > 0 else None
+    try:
+        seconds = float(raw)
+        return seconds if seconds > 0 else None
+    except ValueError:
+        pass
+    parts = raw.split(":")
+    if len(parts) in (2, 3):
+        try:
+            nums = [float(p) for p in parts]
+        except ValueError:
+            return None
+        total = nums[0] * 60 + nums[1] if len(nums) == 2 else nums[0] * 3600 + nums[1] * 60 + nums[2]
+        return total if total > 0 else None
+    return None
+
+
+def _probe_video_seconds(path: str) -> float | None:
+    """Fallback duration lookup via ffprobe when Photo.video_length was not populated."""
+    import subprocess
+
+    try:
+        out = subprocess.check_output(
+            [
+                "ffprobe",
+                "-v",
+                "error",
+                "-show_entries",
+                "format=duration",
+                "-of",
+                "default=noprint_wrappers=1:nokey=1",
+                path,
+            ],
+            stderr=subprocess.DEVNULL,
+            timeout=10,
+            text=True,
+        ).strip()
+        return video_seconds(out)
+    except Exception:
+        return None
 
 
 def frame_times(seconds: float | None) -> list[float]:
@@ -118,8 +154,13 @@ def frame_faces(
     face-service error is raised, as for a photo; a frame ffmpeg cannot
     grab is skipped.
     """
-    times = frame_times(video_seconds(photo.video_length))
-    if not times or photo.main_file is None:
+    if photo.main_file is None:
+        return []
+    duration = video_seconds(photo.video_length)
+    if duration is None and os.path.exists(photo.main_file.path):
+        duration = _probe_video_seconds(photo.main_file.path)
+    times = frame_times(duration)
+    if not times:
         return []
     candidates = _faces_in_frames(photo, times)
     return distinct_people(candidates, [unit_length(e) for e in known_encodings])

@@ -115,6 +115,22 @@ FACE_PREDICTION_COLUMNS = [
 # Faces held before their predictions are written. Django's bulk_update splits
 # a write further when the database caps the query parameters (SQLite).
 FACE_WRITE_BATCH = 200
+# Closed-set MLP softmax always sums to 1 across known classes and can assign high
+# probability to an unrelated stranger. Gate predictions with a cosine-similarity floor
+# against the predicted person's normalized centroid so different people are not merged.
+MIN_PERSON_COSINE_SIMILARITY = 0.42
+
+
+def _build_centroids(
+    encodings: Sequence[npt.NDArray[float64]], ids: Sequence[int]
+) -> dict[int, npt.NDArray[float64]]:
+    grouped: dict[int, list[npt.NDArray[float64]]] = defaultdict(list)
+    for encoding, person_id in zip(encodings, ids):
+        grouped[int(person_id)].append(unit_length(encoding))
+    return {
+        person_id: unit_length(np.mean(vectors, axis=0))
+        for person_id, vectors in grouped.items()
+    }
 
 
 def build_person_color_map(user: User) -> dict[int, str]:
@@ -538,6 +554,9 @@ class _Classifiers:
     unknown_cluster: Cluster
     # The birth dates of the user's people that have one (#2752).
     birth_dates: Mapping[int, datetime.date] = field(default_factory=dict)
+    # Unit-length centroids per person id to reject out-of-distribution MLP hits.
+    person_centroids: Mapping[int, npt.NDArray[float64]] = field(default_factory=dict)
+    cluster_centroids: Mapping[int, npt.NDArray[float64]] = field(default_factory=dict)
 
     def predicted_persons(self) -> dict[int, Person]:
         """The people the classifiers can predict that still exist, by id.
@@ -586,6 +605,19 @@ def existing_prediction(
     return person, probability
 
 
+def _passes_similarity_gate(
+    face_encoding: npt.NDArray[float64] | None,
+    person: Person | None,
+    centroids: Mapping[int, npt.NDArray[float64]],
+) -> bool:
+    if person is None or face_encoding is None or not centroids:
+        return True
+    centroid = centroids.get(person.id)
+    if centroid is None or centroid.shape != face_encoding.shape:
+        return True
+    return float(np.dot(face_encoding, centroid)) >= MIN_PERSON_COSINE_SIMILARITY
+
+
 def assign_face_predictions(
     face: Face,
     cluster_probabilities: Sequence[float] | npt.NDArray[float64],
@@ -618,6 +650,23 @@ def assign_face_predictions(
             )
 
 
+def _apply_similarity_gate(
+    face: Face,
+    face_encoding: npt.NDArray[float64],
+    classifiers: _Classifiers,
+) -> None:
+    if not _passes_similarity_gate(
+        face_encoding, face.cluster_person, classifiers.cluster_centroids
+    ):
+        face.cluster_person = None
+        face.cluster_probability = 0.0
+    if not _passes_similarity_gate(
+        face_encoding, face.classification_person, classifiers.person_centroids
+    ):
+        face.classification_person = None
+        face.classification_probability = 0.0
+
+
 def classify_face_page(
     classifiers: _Classifiers,
     page_encodings: list[npt.NDArray[float64]],
@@ -648,9 +697,12 @@ def classify_face_page(
 
     for idx, (
         face_id,
+        face_encoding,
         cluster_probabilities,
         classification_probabilities,
-    ) in enumerate(zip(page_id, cluster_probs, classification_probs)):
+    ) in enumerate(
+        zip(page_id, page_encodings, cluster_probs, classification_probs)
+    ):
         face = faces_by_id.get(face_id)
         if face is None:
             continue
@@ -666,6 +718,7 @@ def classify_face_page(
             classifiers,
             persons,
         )
+        _apply_similarity_gate(face, unit_length(face_encoding), classifiers)
         face_stack.append(face)
         if commit_time < datetime.datetime.now():
             lrj.update_progress(current=idx + 1, target=target_count)
@@ -698,6 +751,7 @@ def train_and_predict(user: User, lrj: LongRunningJob) -> bool:
     """The work of ``train_faces``; returns whether the job completed."""
     data_known, data_unknown = split_faces_by_label(user)
     lrj.stop_if_cancelled()
+    person_centroids = _build_centroids(data_known["encoding"], data_known["id"])
     person_classifier = fit_person_classifier(data_known)
 
     add_cluster_centroids(user, data_known)
@@ -710,6 +764,7 @@ def train_and_predict(user: User, lrj: LongRunningJob) -> bool:
     filtered_encodings, filtered_ids = filter_data(
         data_known["encoding"], data_known["id"]
     )
+    cluster_centroids = _build_centroids(list(filtered_encodings), list(filtered_ids))
 
     # Fit the classifier based on the "known" faces, including the simulated clusters
     lrj.stop_if_cancelled()
@@ -733,6 +788,8 @@ def train_and_predict(user: User, lrj: LongRunningJob) -> bool:
         cluster=cluster_classifier,
         unknown_cluster=get_unknown_cluster(user=user),
         birth_dates=birth_dates_of(user),
+        person_centroids=person_centroids,
+        cluster_centroids=cluster_centroids,
     )
     encodings = list(unknown_encodings)
     ids = [int(face_id) for face_id in unknown_ids]
