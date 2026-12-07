@@ -7,9 +7,10 @@
   object-fit: cover;
 }
 
-
 .clip {
   overflow: hidden;
+  -webkit-touch-callout: none;
+  user-select: none;
 }
 
 .clip > video {

@@ -9,6 +9,7 @@ export const PREVIEW_SECONDS = 20;
 export const TOUCH_MOVE_TOLERANCE_PX = 12;
 
 let playing: HTMLVideoElement | null = null;
+let activeTouchStop: (() => void) | null = null;
 
 export function previewPlay(element: HTMLVideoElement, startSeconds = 0): void {
   if (playing !== null && playing !== element) {
@@ -69,7 +70,7 @@ type PreviewHandlers = Required<
 type TouchStart = {
   x: number;
   y: number;
-  previewing: boolean;
+  moved: boolean;
 };
 
 function isKeyboardFocus(target: EventTarget): boolean {
@@ -87,57 +88,83 @@ export function useHoverPreview(enabled: boolean): {
   const reducedMotion = useReducedMotion();
   const active = enabled && !reducedMotion;
   const [previewing, setPreviewing] = useState(false);
+  const previewingRef = useRef(false);
+  previewingRef.current = previewing;
+
   const timer = useRef<number | undefined>(undefined);
   const touch = useRef<TouchStart | null>(null);
+  const touchLocked = useRef(false);
+  const hostRef = useRef<HTMLElement | null>(null);
   const suppressClick = useRef(false);
 
   const start = useCallback(() => {
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setPreviewing(true), PREVIEW_INTENT_MS);
   }, []);
+
   const stop = useCallback(() => {
     window.clearTimeout(timer.current);
+    touchLocked.current = false;
     setPreviewing(false);
   }, []);
 
-  const endTouch = useCallback((event: React.PointerEvent<HTMLElement>, suppress: boolean) => {
-    if (event.pointerType !== "touch") return;
-    const started = touch.current?.previewing ?? false;
-    window.clearTimeout(timer.current);
-    touch.current = null;
-    if (!started) return;
+  const stopTouch = useCallback(() => {
+    touchLocked.current = false;
     setPreviewing(false);
-    if (suppress) {
-      suppressClick.current = true;
+    if (activeTouchStop === stopTouch) {
+      activeTouchStop = null;
     }
   }, []);
 
-  useEffect(() => () => window.clearTimeout(timer.current), []);
   useEffect(() => {
-    if (!active) stop();
-  }, [active, stop]);
+    return () => {
+      window.clearTimeout(timer.current);
+      if (activeTouchStop === stopTouch) {
+        activeTouchStop = null;
+      }
+    };
+  }, [stopTouch]);
+
+  useEffect(() => {
+    if (!active) stopTouch();
+  }, [active, stopTouch]);
+
+  // While a touch tap is previewing inline, stop automatically on scroll or a tap elsewhere.
+  useEffect(() => {
+    if (!previewing || !touchLocked.current) return undefined;
+    const onScroll = () => stopTouch();
+    const onOutsideDown = (event: PointerEvent) => {
+      const host = hostRef.current;
+      if (host && event.target instanceof Node && host.contains(event.target)) return;
+      stopTouch();
+    };
+    window.addEventListener("scroll", onScroll, { passive: true, capture: true });
+    window.addEventListener("pointerdown", onOutsideDown, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll, true);
+      window.removeEventListener("pointerdown", onOutsideDown);
+    };
+  }, [previewing, stopTouch]);
 
   const handlers: PreviewHandlers = {
     onPointerEnter: event => {
       if (active && event.pointerType !== "touch") start();
     },
-    onPointerLeave: stop,
+    onPointerLeave: event => {
+      if (event.pointerType !== "touch") stop();
+    },
     onFocus: event => {
       if (active && isKeyboardFocus(event.target)) start();
     },
     onBlur: event => {
+      if (touchLocked.current) return;
       if (!(event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget))) stop();
     },
     onPointerDown: event => {
       if (!active || event.pointerType !== "touch") return;
       suppressClick.current = false;
-      touch.current = { x: event.clientX, y: event.clientY, previewing: false };
-      window.clearTimeout(timer.current);
-      timer.current = window.setTimeout(() => {
-        if (touch.current === null) return;
-        touch.current.previewing = true;
-        setPreviewing(true);
-      }, PREVIEW_INTENT_MS);
+      hostRef.current = event.currentTarget;
+      touch.current = { x: event.clientX, y: event.clientY, moved: false };
     },
     onPointerMove: event => {
       const touchStart = touch.current;
@@ -145,18 +172,36 @@ export function useHoverPreview(enabled: boolean): {
       if (Math.hypot(event.clientX - touchStart.x, event.clientY - touchStart.y) <= TOUCH_MOVE_TOLERANCE_PX) {
         return;
       }
-      window.clearTimeout(timer.current);
-      touch.current = null;
-      setPreviewing(false);
+      touchStart.moved = true;
+      if (touchLocked.current) stopTouch();
     },
     onPointerUp: event => {
-      endTouch(event, true);
+      if (!active || event.pointerType !== "touch") return;
+      const touchStart = touch.current;
+      touch.current = null;
+      if (!touchStart || touchStart.moved) return;
+
+      if (!previewingRef.current) {
+        // First tap on touch: start inline preview and keep playing after finger lifts.
+        if (activeTouchStop && activeTouchStop !== stopTouch) {
+          activeTouchStop();
+        }
+        activeTouchStop = stopTouch;
+        touchLocked.current = true;
+        suppressClick.current = true;
+        setPreviewing(true);
+      } else {
+        // Second tap on the previewing tile: stop preview and let the click open the lightbox.
+        stopTouch();
+        suppressClick.current = false;
+      }
     },
     onPointerCancel: event => {
-      endTouch(event, false);
+      if (event.pointerType !== "touch") return;
+      touch.current = null;
     },
     onContextMenu: event => {
-      if (touch.current?.previewing) {
+      if (touch.current || touchLocked.current) {
         event.preventDefault();
       }
     },

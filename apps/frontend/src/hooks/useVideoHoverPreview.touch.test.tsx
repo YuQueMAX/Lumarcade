@@ -1,9 +1,9 @@
 ﻿import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import { PREVIEW_INTENT_MS, useHoverPreview } from "./useVideoHoverPreview";
+import { useHoverPreview } from "./useVideoHoverPreview";
 
-let root: Root | null = null;
+const roots: Root[] = [];
 
 beforeAll(() => {
   window.matchMedia = (query: string): MediaQueryList => ({
@@ -20,15 +20,23 @@ beforeAll(() => {
 });
 
 afterEach(() => {
-  void act(() => root?.unmount());
-  root = null;
-  vi.useRealTimers();
+  while (roots.length > 0) {
+    const r = roots.pop();
+    void act(() => r?.unmount());
+  }
+  document.body.innerHTML = "";
 });
 
 function pointer(type: string, x = 0, y = 0): Event {
   const event = new MouseEvent(type, { bubbles: true, clientX: x, clientY: y });
   Object.defineProperty(event, "pointerType", { value: "touch" });
   return event;
+}
+
+function tap(button: HTMLButtonElement, x = 10, y = 10) {
+  void act(() => button.dispatchEvent(pointer("pointerdown", x, y)));
+  void act(() => button.dispatchEvent(pointer("pointerup", x, y)));
+  void act(() => button.dispatchEvent(new MouseEvent("click", { bubbles: true })));
 }
 
 function mount(onClick: () => void): HTMLButtonElement {
@@ -46,61 +54,59 @@ function mount(onClick: () => void): HTMLButtonElement {
     );
   }
 
-  root = createRoot(container);
-  void act(() => root?.render(<Host />));
+  const root = createRoot(container);
+  roots.push(root);
+  void act(() => root.render(<Host />));
   const button = container.querySelector("button");
   if (button === null) throw new Error("no button");
   return button;
 }
 
-describe("the touch preview", () => {
-  it("plays after the finger rests and stops when it lifts", () => {
-    vi.useFakeTimers();
-    const button = mount(() => {});
+describe("the touch tap-to-preview flow", () => {
+  it("starts inline preview on first tap and keeps playing after lifting finger", () => {
+    const onClick = vi.fn<() => void>();
+    const button = mount(onClick);
 
-    void act(() => button.dispatchEvent(pointer("pointerdown", 10, 10)));
-    expect(button.dataset.previewing).toBe("no");
+    tap(button);
 
-    void act(() => vi.advanceTimersByTime(PREVIEW_INTENT_MS));
     expect(button.dataset.previewing).toBe("yes");
-
-    void act(() => button.dispatchEvent(pointer("pointerup", 10, 10)));
-    expect(button.dataset.previewing).toBe("no");
-  });
-
-  it("opens the lightbox on a quick tap", () => {
-    vi.useFakeTimers();
-    const onClick = vi.fn<() => void>();
-    const button = mount(onClick);
-
-    void act(() => button.dispatchEvent(pointer("pointerdown", 10, 10)));
-    void act(() => vi.advanceTimersByTime(PREVIEW_INTENT_MS - 50));
-    void act(() => button.dispatchEvent(pointer("pointerup", 10, 10)));
-    void act(() => button.dispatchEvent(new MouseEvent("click", { bubbles: true })));
-
-    expect(onClick).toHaveBeenCalledTimes(1);
-  });
-
-  it("does not open the lightbox after a long press", () => {
-    vi.useFakeTimers();
-    const onClick = vi.fn<() => void>();
-    const button = mount(onClick);
-
-    void act(() => button.dispatchEvent(pointer("pointerdown", 10, 10)));
-    void act(() => vi.advanceTimersByTime(PREVIEW_INTENT_MS));
-    void act(() => button.dispatchEvent(pointer("pointerup", 10, 10)));
-    void act(() => button.dispatchEvent(new MouseEvent("click", { bubbles: true })));
-
     expect(onClick).not.toHaveBeenCalled();
   });
 
-  it("cancels the preview when the finger scrolls away", () => {
-    vi.useFakeTimers();
+  it("opens the lightbox on the second tap while previewing", () => {
+    const onClick = vi.fn<() => void>();
+    const button = mount(onClick);
+
+    tap(button);
+    expect(button.dataset.previewing).toBe("yes");
+    expect(onClick).not.toHaveBeenCalled();
+
+    tap(button);
+    expect(button.dataset.previewing).toBe("no");
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  it("stops the preview when scrolling or tapping another tile", () => {
+    const first = mount(() => {});
+    const second = mount(() => {});
+
+    tap(first);
+    expect(first.dataset.previewing).toBe("yes");
+
+    tap(second);
+    expect(first.dataset.previewing).toBe("no");
+    expect(second.dataset.previewing).toBe("yes");
+
+    void act(() => window.dispatchEvent(new Event("scroll")));
+    expect(second.dataset.previewing).toBe("no");
+  });
+
+  it("does not start preview when the finger drags to scroll", () => {
     const button = mount(() => {});
 
     void act(() => button.dispatchEvent(pointer("pointerdown", 10, 10)));
-    void act(() => button.dispatchEvent(pointer("pointermove", 30, 10)));
-    void act(() => vi.advanceTimersByTime(PREVIEW_INTENT_MS));
+    void act(() => button.dispatchEvent(pointer("pointermove", 35, 10)));
+    void act(() => button.dispatchEvent(pointer("pointerup", 35, 10)));
 
     expect(button.dataset.previewing).toBe("no");
   });
