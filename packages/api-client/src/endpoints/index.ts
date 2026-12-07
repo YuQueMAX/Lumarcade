@@ -3506,15 +3506,17 @@ export async function fetchVaultAlbumItems(client: ApiClient, albumId: number, t
   return parseResponse(S.VaultItem.array(), rows, "vault items");
 }
 
-/** Copy one file into the vault (optionally into one album). The upload's own name is kept for display only. */
+/** Copy one file into the vault (optionally into one album and/or library folder). */
 export async function uploadVaultItem(
   client: ApiClient,
   albumId: number | null,
   file: File,
-  token: string
+  token: string,
+  targetFolder?: string
 ): Promise<S.VaultUpload> {
   const form = new FormData();
   form.append("file", file);
+  if (targetFolder) form.append("target_folder", targetFolder);
   const url = albumId === null ? "/vault/items/" : `/vault/albums/${albumId}/items/`;
   const res = await client.request<unknown>(url, {
     method: "POST",
@@ -3551,6 +3553,54 @@ export async function fetchVaultItems(client: ApiClient, token: string): Promise
     headers: vaultHeaders(token),
   });
   return parseResponse(S.VaultItem.array(), rows, "vault items");
+}
+
+/** Items in the private space's own trash, every page. */
+export async function fetchVaultTrashedItems(client: ApiClient, token: string): Promise<S.VaultItem[]> {
+  const rows = await fetchAllPages(client, "/vault/items/?trashed=true&page_size=200", {
+    headers: vaultHeaders(token),
+  });
+  return parseResponse(S.VaultItem.array(), rows, "vault trashed items");
+}
+
+/** Move vault items into or out of the private space's trash. */
+export async function trashVaultItems(
+  client: ApiClient,
+  itemIds: number[],
+  trashed: boolean,
+  token: string
+): Promise<{ updated: number }> {
+  return client.request<{ updated: number }>("/vault/items/trash/", {
+    method: "POST",
+    body: { item_ids: itemIds, trashed },
+    headers: vaultHeaders(token),
+  });
+}
+
+/** Move vault items back out to the main library. */
+export async function moveOutVaultItems(
+  client: ApiClient,
+  itemIds: number[],
+  token: string
+): Promise<{ moved: number }> {
+  return client.request<{ moved: number }>("/vault/items/move-out/", {
+    method: "POST",
+    body: { item_ids: itemIds },
+    headers: vaultHeaders(token),
+  });
+}
+
+/** Permanently delete trashed vault items and their underlying files. */
+export async function purgeVaultItems(
+  client: ApiClient,
+  itemIds: number[],
+  token: string
+): Promise<{ purged: number }> {
+  return client.request<{ purged: number }>("/vault/items/purge/", {
+    method: "POST",
+    body: { item_ids: itemIds },
+    headers: vaultHeaders(token),
+  });
 }
 
 /** Delete one item: its file and its still go with it. */

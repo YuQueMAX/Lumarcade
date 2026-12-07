@@ -59,6 +59,26 @@ def write_item(owner_id: int, stored_name: object, chunks: Iterable[bytes]) -> i
     return written
 
 
+def write_to_folder(
+    folder: Path, filename: str, chunks: Iterable[bytes]
+) -> tuple[Path, int]:
+    """Write an uploaded file into a chosen library folder with a collision-safe name."""
+    folder.mkdir(parents=True, exist_ok=True)
+    base = Path(filename).stem or "item"
+    suffix = Path(filename).suffix
+    candidate = folder / f"{base}{suffix}"
+    counter = 1
+    while candidate.exists():
+        candidate = folder / f"{base}_{counter}{suffix}"
+        counter += 1
+    written = 0
+    with open(candidate, "wb") as handle:
+        for chunk in chunks:
+            handle.write(chunk)
+            written += len(chunk)
+    return candidate, written
+
+
 def delete_item(item: VaultItem) -> None:
     if item.source_path:
         # It shows a library photo's file and holds none of its own: the file stays, and the photo

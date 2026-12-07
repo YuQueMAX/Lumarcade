@@ -40,6 +40,13 @@ export const useVaultItemsQuery = (albumId: number | null, grant: string) =>
     enabled: grant !== "",
   });
 
+export const useVaultTrashedItemsQuery = (grant: string) =>
+  useQuery({
+    queryKey: vaultKeys.trashedItems(grant),
+    queryFn: () => endpoints.fetchVaultTrashedItems(apiClient, grant),
+    enabled: grant !== "",
+  });
+
 function useRefreshVault() {
   const queryClient = useQueryClient();
   return () => queryClient.invalidateQueries({ queryKey: vaultKeys.all });
@@ -82,6 +89,8 @@ export const useCreateVaultAlbumMutation = (grant: string, options: MutationErro
  * is several files, and the server reads one upload at a time). Resolves to
  * how many went in, so the page can say so.
  */
+export type VaultUploadProgress = { completed: number; total: number; fileName: string };
+
 export const useUploadVaultItemsMutation = (
   albumId: number | null,
   grant: string,
@@ -90,15 +99,59 @@ export const useUploadVaultItemsMutation = (
   const refresh = useRefreshVault();
   return useMutation({
     meta: mutationErrorMeta(options),
-    mutationFn: async (files: File[]) => {
+    mutationFn: async (args: {
+      files: File[];
+      targetFolder?: string;
+      onProgress?: (progress: VaultUploadProgress) => void;
+    }) => {
       let uploaded = 0;
-      for (const file of files) {
-        await endpoints.uploadVaultItem(apiClient, albumId, file, grant);
+      const total = args.files.length;
+      for (const file of args.files) {
+        args.onProgress?.({ completed: uploaded, total, fileName: file.name });
+        await endpoints.uploadVaultItem(apiClient, albumId, file, grant, args.targetFolder);
         uploaded += 1;
+        args.onProgress?.({ completed: uploaded, total, fileName: file.name });
       }
       return uploaded;
     },
     onSuccess: refresh,
+  });
+};
+
+export const useTrashVaultItemsMutation = (grant: string, options: MutationErrorOptions = {}) => {
+  const refresh = useRefreshVault();
+  return useMutation({
+    meta: mutationErrorMeta(options),
+    mutationFn: (args: { itemIds: number[]; trashed: boolean }) =>
+      endpoints.trashVaultItems(apiClient, args.itemIds, args.trashed, grant),
+    onSuccess: refresh,
+  });
+};
+
+export const useMoveOutVaultItemsMutation = (grant: string, options: MutationErrorOptions = {}) => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    meta: mutationErrorMeta(options),
+    mutationFn: (itemIds: number[]) => endpoints.moveOutVaultItems(apiClient, itemIds, grant),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: vaultKeys.all });
+      void queryClient.invalidateQueries({ queryKey: photoKeys.all });
+      void queryClient.invalidateQueries({ queryKey: albumKeys.all });
+      void queryClient.invalidateQueries({ queryKey: statsKeys.counts() });
+    },
+  });
+};
+
+export const usePurgeVaultItemsMutation = (grant: string, options: MutationErrorOptions = {}) => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    meta: mutationErrorMeta(options),
+    mutationFn: (itemIds: number[]) => endpoints.purgeVaultItems(apiClient, itemIds, grant),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: vaultKeys.all });
+      void queryClient.invalidateQueries({ queryKey: photoKeys.all });
+      void queryClient.invalidateQueries({ queryKey: statsKeys.counts() });
+    },
   });
 };
 

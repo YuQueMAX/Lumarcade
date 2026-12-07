@@ -582,6 +582,8 @@ export const vaultKeys = {
   items: (albumId: number, grant: string) => [...vaultRoot, "items", albumId, grant] as const,
   /** Every item of the space, across albums: the "All" view (1.6.0.27). */
   allItems: (grant: string) => [...vaultRoot, "allItems", grant] as const,
+  /** Items in the private space's own trash. */
+  trashedItems: (grant: string) => [...vaultRoot, "trashedItems", grant] as const,
 };
 
 const transcodeCacheRoot = ["transcodeCache"] as const;

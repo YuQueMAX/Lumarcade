@@ -3,10 +3,12 @@ import { ActionIcon, Box, Button, Group, Modal, Text } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
 import {
   IconX as Close,
+  IconLogout as MoveOut,
   IconChevronRight as Next,
   IconPhoto as Photo,
   IconPlayerPlayFilled as Play,
   IconChevronLeft as Previous,
+  IconRestore as Restore,
   IconTrash as Trash,
 } from "@tabler/icons-react";
 import React, { useEffect, useRef, useState } from "react";
@@ -22,9 +24,12 @@ const MOBILE_STRIP_COUNT = 5;
 type Props = Readonly<{
   items: VaultItem[];
   index: number;
+  inTrash?: boolean;
   onClose: () => void;
   onIndex: (index: number) => void;
   onDelete: (item: VaultItem) => void;
+  onMoveOut?: (item: VaultItem) => void;
+  onRestore?: (item: VaultItem) => void;
   deleting: boolean;
 }>;
 
@@ -43,7 +48,17 @@ function visibleStripIndices(total: number, current: number, maxCount: number): 
  * keyboard & swipe navigation, pull-down-to-close, a 7/5-item bottom thumbnail strip, and
  * confirmed deletion.
  */
-export function VaultViewer({ items, index, onClose, onIndex, onDelete, deleting }: Props) {
+export function VaultViewer({
+  items,
+  index,
+  inTrash = false,
+  onClose,
+  onIndex,
+  onDelete,
+  onMoveOut,
+  onRestore,
+  deleting,
+}: Props) {
   const { t } = useTranslation();
   const isPhone = useMediaQuery("(max-width: 767px)");
   const [confirming, setConfirming] = useState(false);
@@ -134,6 +149,30 @@ export function VaultViewer({ items, index, onClose, onIndex, onDelete, deleting
             <Text size="xs" c="gray.4">
               {t("vault.position", { index: index + 1, total: items.length })}
             </Text>
+            {inTrash && onRestore ? (
+              <Button
+                variant="subtle"
+                color="gray"
+                size="compact-sm"
+                leftSection={<Restore size={ICON_SIZE.menu} />}
+                loading={deleting}
+                onClick={() => onRestore(item)}
+              >
+                {t("vault.restore")}
+              </Button>
+            ) : null}
+            {!inTrash && onMoveOut ? (
+              <Button
+                variant="subtle"
+                color="gray"
+                size="compact-sm"
+                leftSection={<MoveOut size={ICON_SIZE.menu} />}
+                loading={deleting}
+                onClick={() => onMoveOut(item)}
+              >
+                {t("vault.moveOut")}
+              </Button>
+            ) : null}
             <Button
               variant="subtle"
               color="red"
@@ -141,7 +180,7 @@ export function VaultViewer({ items, index, onClose, onIndex, onDelete, deleting
               leftSection={<Trash size={ICON_SIZE.menu} />}
               onClick={() => setConfirming(true)}
             >
-              {t("delete")}
+              {inTrash ? t("vault.purge") : t("delete")}
             </Button>
             <ActionIcon variant="subtle" color="gray" aria-label={t("close")} onClick={onClose}>
               <Close size={ICON_SIZE.toolbar} />
@@ -213,14 +252,14 @@ export function VaultViewer({ items, index, onClose, onIndex, onDelete, deleting
           {confirming ? (
             <div className={classes.confirmBar}>
               <Text size="sm" c="white">
-                {t("vault.deleteItemBody")}
+                {inTrash ? t("vault.purgeConfirm") : t("vault.moveToTrash")}
               </Text>
               <Group gap="xs" wrap="nowrap">
                 <Button variant="default" size="compact-sm" onClick={() => setConfirming(false)}>
                   {t("cancel")}
                 </Button>
                 <Button color="red" size="compact-sm" loading={deleting} onClick={() => onDelete(item)}>
-                  {t("delete")}
+                  {inTrash ? t("vault.purge") : t("delete")}
                 </Button>
               </Group>
             </div>

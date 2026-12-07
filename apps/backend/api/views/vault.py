@@ -10,10 +10,12 @@ library, or a client-supplied path. The error for a locked space is the same
 from __future__ import annotations
 
 import os
+from pathlib import Path
 from typing import Any
 
 from django.db.models import Count
 from django.http import FileResponse, HttpResponseBase
+from django.utils import timezone
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import OpenApiParameter, extend_schema, inline_serializer
 from rest_framework import serializers, status
@@ -29,18 +31,22 @@ from api.drf.pagination import PAGE_PARAMETERS, PaginatedViewMixin
 from api.drf.params import parse_body, parse_query
 from api.drf.request_user import request_user
 from api.mime import VIDEO_EXTENSIONS, extension
+from api.models.photo import Photo
 from api.models.user import User
+from api.photos.paths import library_roots
 from api.photos.selection import selected_photos
 from api.serializers.photos import PhotoSelectionRequest
 from api.serializers.vault import (
     VaultAlbumPageResponse,
     VaultAlbumRequest,
     VaultAlbumResponse,
+    VaultItemIdsRequest,
     VaultItemPageResponse,
     VaultItemResponse,
     VaultMediaQuery,
     VaultSetPassphraseRequest,
     VaultStatusResponse,
+    VaultTrashRequest,
     VaultUnlockRequest,
     VaultUnlockResponse,
     VaultUploadResponse,
@@ -137,6 +143,8 @@ def item_payload(item: VaultItem) -> dict[str, Any]:
         "media_type": item.media_type,
         "size": item.size,
         "created_at": item.created_at,
+        "trashed_at": item.trashed_at,
+        "has_library_photo": bool(item.photo_id or item.source_path),
         "has_thumb": has_thumb,
         "thumb_url": media.media_url(item, media.THUMB) if has_thumb else None,
         "file_url": media.media_url(item, media.FILE),
@@ -234,7 +242,7 @@ class VaultAlbumView(PaginatedViewMixin, APIView):
         counts = {
             row["album_id"]: row["total"]
             for row in VaultItem.objects.owned_by(user)
-            .filter(album_id__isnull=False)
+            .filter(album_id__isnull=False, trashed_at__isnull=True)
             .values("album_id")
             .annotate(total=Count("id"))
         }
@@ -252,16 +260,63 @@ class VaultAlbumView(PaginatedViewMixin, APIView):
         return Response(album_payload(album, 0), status=status.HTTP_201_CREATED)
 
 
+def _resolve_target_folder(user: User, raw: str | None) -> Path | None:
+    """Validate an optional upload destination folder inside the user's library roots."""
+    if not raw or not raw.strip():
+        return None
+    candidate = Path(raw.strip()).resolve()
+    roots = [Path(root).resolve() for root in library_roots(user)]
+    for root in roots:
+        if candidate == root or root in candidate.parents:
+            return candidate
+    raise ValidationError({"target_folder": "Folder must be inside your library."})
+
+
 def _store_upload(user: User, album: VaultAlbum | None, request: Request) -> VaultItem:
     upload = request.FILES.get("file")
     if upload is None:
         raise ValidationError({"file": "Attach a file."})
     if upload.size <= 0 or upload.size > MAX_UPLOAD_BYTES:
         raise ValidationError({"file": "The file is empty or too large."})
+    target_folder = _resolve_target_folder(user, request.data.get("target_folder"))
     name = os.path.basename(upload.name or "item")
     media_type = (
         VaultItem.VIDEO if extension(name) in VIDEO_EXTENSIONS else VaultItem.PHOTO
     )
+    if target_folder is not None:
+        try:
+            dest_path, written = storage.write_to_folder(
+                target_folder, name[:255], upload.chunks()
+            )
+        except OSError as error:
+            raise ValidationError({"file": "The file could not be stored."}) from error
+        photo: Photo | None = None
+        try:
+            from api.directory_watcher.file_handlers import create_new_image
+
+            photo = create_new_image(user, str(dest_path))
+            if photo is not None:
+                Photo.objects.filter(pk=photo.pk).update(
+                    out_of_library=True,
+                    out_of_library_at=timezone.now(),
+                    hidden=True,
+                    in_trashcan=False,
+                    trashed_at=None,
+                )
+        except Exception:
+            photo = None
+        item = VaultItem.objects.create(
+            album=album,
+            owner=user,
+            name=dest_path.name[:255],
+            media_type=media_type,
+            size=written,
+            photo=photo,
+            source_path=str(dest_path),
+        )
+        vault_thumbnails.make(item, str(dest_path))
+        return item
+
     item = VaultItem.objects.create(
         album=album,
         owner=user,
@@ -297,7 +352,7 @@ class VaultAlbumItemsView(PaginatedViewMixin, APIView):
         album = album_of(user, album_id)
         items = (
             VaultItem.objects.owned_by(user)
-            .filter(album=album)
+            .filter(album=album, trashed_at__isnull=True)
             .order_by("-created_at", "-id")
         )
         page = self.paginate_queryset(items)
@@ -434,7 +489,19 @@ class VaultItemsView(PaginatedViewMixin, APIView):
     def get(self, request: Request) -> Response:
         user = request_user(request)
         unlock.require_unlocked(user, token_of(request))
-        items = VaultItem.objects.owned_by(user).all()
+        trashed = str(request.query_params.get("trashed", "")).lower() in (
+            "1",
+            "true",
+            "yes",
+        )
+        if trashed:
+            items = (
+                VaultItem.objects.owned_by(user)
+                .filter(trashed_at__isnull=False)
+                .order_by("-trashed_at", "-id")
+            )
+        else:
+            items = VaultItem.objects.owned_by(user).filter(trashed_at__isnull=True)
         page = self.paginate_queryset(items)
         serialized = VaultItemResponse(
             [item_payload(item) for item in page], many=True
@@ -453,6 +520,125 @@ class VaultItemsView(PaginatedViewMixin, APIView):
         unlock.require_unlocked(user, token_of(request))
         item = _store_upload(user, None, request)
         return Response({"item": item_payload(item)}, status=status.HTTP_201_CREATED)
+
+
+class VaultItemsTrashView(APIView):
+    """Move vault items into or out of the private space's own trash."""
+
+    permission_classes = (IsAuthenticated,)
+
+    @extend_schema(
+        request=VaultTrashRequest,
+        responses=inline_serializer(
+            name="VaultTrashResponse", fields={"updated": serializers.IntegerField()}
+        ),
+    )
+    def post(self, request: Request) -> Response:
+        user = request_user(request)
+        unlock.require_unlocked(user, token_of(request))
+        data = parse_body(request, VaultTrashRequest)
+        updated = (
+            VaultItem.objects.owned_by(user)
+            .filter(pk__in=data["item_ids"])
+            .update(trashed_at=timezone.now() if data["trashed"] else None)
+        )
+        return Response({"updated": updated})
+
+
+class VaultItemsMoveOutView(APIView):
+    """Move vault items back into the main library."""
+
+    permission_classes = (IsAuthenticated,)
+
+    @extend_schema(
+        request=VaultItemIdsRequest,
+        responses=inline_serializer(
+            name="VaultMoveOutResponse", fields={"moved": serializers.IntegerField()}
+        ),
+    )
+    def post(self, request: Request) -> Response:
+        user = request_user(request)
+        unlock.require_unlocked(user, token_of(request))
+        data = parse_body(request, VaultItemIdsRequest)
+        items = list(VaultItem.objects.owned_by(user).filter(pk__in=data["item_ids"]))
+        moved = 0
+        for item in items:
+            if item.photo_id is not None:
+                item.delete()
+                moved += 1
+            elif item.source_path and os.path.exists(item.source_path):
+                try:
+                    from api.directory_watcher.file_handlers import create_new_image
+
+                    create_new_image(user, item.source_path)
+                except Exception:
+                    pass
+                item.delete()
+                moved += 1
+            else:
+                roots = library_roots(user)
+                if not roots:
+                    continue
+                src = storage.item_path(item.owner_id, item.stored_name)
+                if not src.exists():
+                    continue
+                dest_dir = Path(roots[0]) / "uploads"
+                dest_dir.mkdir(parents=True, exist_ok=True)
+                with open(src, "rb") as handle:
+                    dest_path, _ = storage.write_to_folder(
+                        dest_dir, item.name, iter(lambda: handle.read(1024 * 1024), b"")
+                    )
+                src.unlink(missing_ok=True)
+                try:
+                    from api.directory_watcher.file_handlers import create_new_image
+
+                    create_new_image(user, str(dest_path))
+                except Exception:
+                    pass
+                item.source_path = str(dest_path)
+                item.save(update_fields=["source_path"])
+                item.delete()
+                moved += 1
+        return Response({"moved": moved})
+
+
+class VaultItemsPurgeView(APIView):
+    """Permanently delete trashed vault items and their underlying files."""
+
+    permission_classes = (IsAuthenticated,)
+
+    @extend_schema(
+        request=VaultItemIdsRequest,
+        responses=inline_serializer(
+            name="VaultPurgeResponse", fields={"purged": serializers.IntegerField()}
+        ),
+    )
+    def post(self, request: Request) -> Response:
+        user = request_user(request)
+        unlock.require_unlocked(user, token_of(request))
+        data = parse_body(request, VaultItemIdsRequest)
+        items = list(
+            VaultItem.objects.owned_by(user).filter(
+                pk__in=data["item_ids"], trashed_at__isnull=False
+            )
+        )
+        purged = 0
+        for item in items:
+            photo_id = item.photo_id
+            source_path = item.source_path
+            if photo_id is not None:
+                item.photo = None
+                item.save(update_fields=["photo"])
+            item.delete()
+            if photo_id is not None:
+                Photo.objects.filter(pk=photo_id, owner=user).delete()
+            if source_path and os.path.exists(source_path):
+                try:
+                    os.unlink(source_path)
+                except OSError:
+                    pass
+            purged += 1
+        return Response({"purged": purged})
 
 
 class VaultItemDeleteView(APIView):

@@ -1,113 +1,68 @@
 import type { VaultItem } from "@librephotos/api-client";
-import { ActionIcon, Alert, Button, FileButton, Group, Modal, Stack, Text, TextInput, Tooltip } from "@mantine/core";
+import { ActionIcon, Alert, Button, Group, Progress, Stack, Text, Tooltip } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import {
-  IconCheck as Check,
-  IconX as Close,
-  IconKey as Key,
-  IconPlus as Plus,
-  IconChecks as SelectAll,
-  IconTrash as Trash,
-  IconUpload as Upload,
-} from "@tabler/icons-react";
+import { IconKey as Key, IconPlus as Plus, IconTrash as Trash, IconUpload as Upload } from "@tabler/icons-react";
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   useCreateVaultAlbumMutation,
   useDeleteVaultAlbumMutation,
-  useDeleteVaultItemMutation,
-  useDeleteVaultItemsMutation,
-  useUploadVaultItemsMutation,
+  useMoveOutVaultItemsMutation,
+  usePurgeVaultItemsMutation,
+  useTrashVaultItemsMutation,
   useVaultAlbumsQuery,
   useVaultItemsQuery,
+  useVaultTrashedItemsQuery,
 } from "../../api_client/vault/hooks";
-import { DIALOG_SIZE } from "../modals/dialogSize";
-import { modalTitleStyles } from "../modals/modalTitleStyles";
 import { ConfirmPopover } from "../sharing/ConfirmPopover";
 import classes from "./VaultBrowser.module.css";
 import { VaultItemTile } from "./VaultItemTile";
-import { VaultChangePassphrase } from "./VaultUnlockPanel";
+import { NewVaultAlbumModal, VaultPassphraseModal, VaultSelectionBar } from "./VaultSelectionBar";
+import { VaultUploadModal } from "./VaultUploadModal";
 import { VaultViewer } from "./VaultViewer";
 
-function VaultSelectionBar({
-  count,
-  allSelected,
-  deleting,
-  onToggleAll,
-  onDelete,
-  onClear,
-}: Readonly<{
-  count: number;
-  allSelected: boolean;
-  deleting: boolean;
-  onToggleAll: () => void;
-  onDelete: () => void;
-  onClear: () => void;
-}>) {
-  const { t } = useTranslation();
-  return (
-    <div className={classes.selectionBar} role="toolbar" aria-label={t("vault.select")}>
-      <Group gap={6} wrap="nowrap">
-        <Check size={16} />
-        <Text size="sm" fw={600}>
-          {count}
-        </Text>
-      </Group>
-      <Button variant="subtle" size="compact-sm" leftSection={<SelectAll size={15} />} onClick={onToggleAll}>
-        {allSelected ? t("vault.deselect") : t("vault.selectAll")}
-      </Button>
-      <ConfirmPopover
-        message={t("vault.deleteItemBody")}
-        confirmLabel={t("delete")}
-        color="red"
-        tooltip={t("delete")}
-        onConfirm={onDelete}
-      >
-        <Button variant="filled" color="red" size="compact-sm" leftSection={<Trash size={15} />} loading={deleting}>
-          {t("delete")}
-        </Button>
-      </ConfirmPopover>
-      <ActionIcon variant="subtle" size="sm" aria-label={t("cancel")} onClick={onClear}>
-        <Close size={16} />
-      </ActionIcon>
-    </div>
-  );
-}
+type VaultView = "all" | "trash" | number;
 
 /**
- * The unlocked private space: opens straight into a native-style 1:1 square photo grid where you
- * can upload immediately without creating an album first. Sub-albums and passphrase settings stay
- * tucked into lightweight toolbar controls.
+ * The unlocked private space: opens straight into a native-style 1:1 square photo grid with
+ * optional sub-albums, its own protected trash tab, folder-aware uploads with progress, and
+ * move-out back to the main library.
  */
 export function VaultBrowser({ grant, onLock }: Readonly<{ grant: string; onLock: () => void }>) {
   const { t } = useTranslation();
-  // null is the "All" view: every item in the vault, including ones not placed in a sub-album.
-  const [selectedAlbumId, setSelectedAlbumId] = useState<number | null>(null);
+  const [view, setView] = useState<VaultView>("all");
   const [viewerIndex, setViewerIndex] = useState<number | null>(null);
   const [previewId, setPreviewId] = useState<number | null>(null);
   const [selectedIds, setSelectedIds] = useState<Set<number>>(() => new Set());
+  const [uploadedCount, setUploadedCount] = useState<number | null>(null);
   const [newAlbumOpen, { open: openNewAlbum, close: closeNewAlbum }] = useDisclosure(false);
   const [newAlbumTitle, setNewAlbumTitle] = useState("");
+  const [uploadOpen, { open: openUpload, close: closeUpload }] = useDisclosure(false);
   const [passphraseOpen, { open: openPassphrase, close: closePassphrase }] = useDisclosure(false);
+
+  const selectedAlbumId = typeof view === "number" ? view : null;
+  const inTrash = view === "trash";
 
   const albums = useVaultAlbumsQuery(grant);
   const allItems = useVaultItemsQuery(null, grant);
+  const trashedItems = useVaultTrashedItemsQuery(grant);
   const albumItems = useVaultItemsQuery(selectedAlbumId, grant);
-  const activeItems = selectedAlbumId === null ? allItems : albumItems;
+  const activeQuery = inTrash ? trashedItems : selectedAlbumId === null ? allItems : albumItems;
 
   const createAlbum = useCreateVaultAlbumMutation(grant, { reportsErrors: true });
-  const upload = useUploadVaultItemsMutation(selectedAlbumId, grant, { reportsErrors: true });
-  const deleteItem = useDeleteVaultItemMutation(grant, { reportsErrors: true });
-  const deleteItems = useDeleteVaultItemsMutation(grant, { reportsErrors: true });
+  const trashItems = useTrashVaultItemsMutation(grant, { reportsErrors: true });
+  const moveOutItems = useMoveOutVaultItemsMutation(grant, { reportsErrors: true });
+  const purgeItems = usePurgeVaultItemsMutation(grant, { reportsErrors: true });
   const deleteAlbum = useDeleteVaultAlbumMutation(grant, { reportsErrors: true });
 
   const albumList = albums.data ?? [];
-  const itemList = activeItems.data ?? [];
+  const itemList = activeQuery.data ?? [];
   const totalCount = allItems.data?.length ?? 0;
+  const trashCount = trashedItems.data?.length ?? 0;
   const selectedAlbum = albumList.find(album => album.id === selectedAlbumId);
   const selectionMode = selectedIds.size > 0;
+  const batchBusy = trashItems.isPending || moveOutItems.isPending || purgeItems.isPending;
 
-  // Stop touch video preview when the user scrolls the gallery.
   useEffect(() => {
     if (previewId === null) return;
     const stop = () => setPreviewId(null);
@@ -115,7 +70,6 @@ export function VaultBrowser({ grant, onLock }: Readonly<{ grant: string; onLock
     return () => window.removeEventListener("scroll", stop);
   }, [previewId]);
 
-  // Esc clears multi-selection (when the lightbox is closed).
   useEffect(() => {
     if (!selectionMode || viewerIndex !== null) return;
     const onKey = (event: KeyboardEvent) => {
@@ -125,11 +79,12 @@ export function VaultBrowser({ grant, onLock }: Readonly<{ grant: string; onLock
     return () => document.removeEventListener("keydown", onKey);
   }, [selectionMode, viewerIndex]);
 
-  const switchAlbum = (albumId: number | null) => {
-    setSelectedAlbumId(albumId);
+  const switchView = (next: VaultView) => {
+    setView(next);
     setViewerIndex(null);
     setPreviewId(null);
     setSelectedIds(new Set());
+    setUploadedCount(null);
   };
 
   const toggleSelect = (id: number) => {
@@ -142,28 +97,16 @@ export function VaultBrowser({ grant, onLock }: Readonly<{ grant: string; onLock
     });
   };
 
-  const selectAll = () => setSelectedIds(new Set(itemList.map(item => item.id)));
   const clearSelection = () => setSelectedIds(new Set());
-
-  const deleteViewed = (item: VaultItem) => {
-    deleteItem.mutate(item.id, {
-      onSuccess: () => {
-        const remaining = itemList.length - 1;
-        setViewerIndex(remaining === 0 ? null : Math.min(viewerIndex ?? 0, remaining - 1));
-      },
-    });
+  const stepViewer = () => {
+    const remaining = itemList.length - 1;
+    setViewerIndex(remaining === 0 ? null : Math.min(viewerIndex ?? 0, remaining - 1));
   };
 
-  const deleteSelected = () => {
-    const ids = [...selectedIds];
-    if (ids.length === 0) return;
-    deleteItems.mutate(ids, { onSuccess: clearSelection });
-  };
-
-  const removeAlbum = () => {
-    if (selectedAlbumId === null) return;
-    deleteAlbum.mutate(selectedAlbumId, { onSuccess: () => switchAlbum(null) });
-  };
+  const handleViewerDelete = (item: VaultItem) =>
+    inTrash
+      ? purgeItems.mutate([item.id], { onSuccess: stepViewer })
+      : trashItems.mutate({ itemIds: [item.id], trashed: true }, { onSuccess: stepViewer });
 
   const submitNewAlbum = () => {
     const trimmed = newAlbumTitle.trim();
@@ -172,7 +115,7 @@ export function VaultBrowser({ grant, onLock }: Readonly<{ grant: string; onLock
       onSuccess: album => {
         setNewAlbumTitle("");
         closeNewAlbum();
-        switchAlbum(album.id);
+        switchView(album.id);
       },
     });
   };
@@ -181,19 +124,15 @@ export function VaultBrowser({ grant, onLock }: Readonly<{ grant: string; onLock
     <Stack gap="sm">
       <div className={classes.toolbar}>
         <div className={classes.albums}>
-          <Button
-            variant={selectedAlbumId === null ? "filled" : "light"}
-            size="compact-sm"
-            onClick={() => switchAlbum(null)}
-          >
+          <Button variant={view === "all" ? "filled" : "light"} size="compact-sm" onClick={() => switchView("all")}>
             {t("vault.all")} ({totalCount})
           </Button>
           {albumList.map(album => (
             <Button
               key={album.id}
-              variant={selectedAlbumId === album.id ? "filled" : "light"}
+              variant={view === album.id ? "filled" : "light"}
               size="compact-sm"
-              onClick={() => switchAlbum(album.id)}
+              onClick={() => switchView(album.id)}
             >
               {album.title} ({album.item_count})
             </Button>
@@ -203,23 +142,23 @@ export function VaultBrowser({ grant, onLock }: Readonly<{ grant: string; onLock
               <Plus size={16} />
             </ActionIcon>
           </Tooltip>
+          <Button
+            variant={inTrash ? "filled" : "subtle"}
+            color={inTrash ? "red" : "gray"}
+            size="compact-sm"
+            leftSection={<Trash size={14} />}
+            onClick={() => switchView("trash")}
+          >
+            {t("vault.trash")} ({trashCount})
+          </Button>
         </div>
 
         <Group gap="xs" wrap="nowrap">
-          <FileButton
-            onChange={files => {
-              const list = (files ?? []).filter(file => file !== null);
-              if (list.length > 0) upload.mutate(list);
-            }}
-            accept="image/*,video/*"
-            multiple
-          >
-            {props => (
-              <Button {...props} size="compact-md" leftSection={<Upload size={16} />} loading={upload.isPending}>
-                {t("vault.uploadFiles")}
-              </Button>
-            )}
-          </FileButton>
+          {!inTrash ? (
+            <Button size="compact-md" leftSection={<Upload size={16} />} onClick={openUpload}>
+              {t("vault.uploadFiles")}
+            </Button>
+          ) : null}
 
           {selectedAlbumId !== null ? (
             <ConfirmPopover
@@ -227,7 +166,7 @@ export function VaultBrowser({ grant, onLock }: Readonly<{ grant: string; onLock
               confirmLabel={t("delete")}
               color="red"
               tooltip={t("vault.deleteAlbum")}
-              onConfirm={removeAlbum}
+              onConfirm={() => deleteAlbum.mutate(selectedAlbumId, { onSuccess: () => switchView("all") })}
             >
               <ActionIcon
                 variant="default"
@@ -249,19 +188,28 @@ export function VaultBrowser({ grant, onLock }: Readonly<{ grant: string; onLock
         </Group>
       </div>
 
-      {upload.isSuccess ? (
-        <Alert color="green" variant="light" py="xs">
-          {t("vault.uploadedCount", { count: upload.data })}
+      {batchBusy ? (
+        <Stack gap={4}>
+          <Text size="xs" c="dimmed">
+            {t("vault.processingBatch", { count: Math.max(1, selectedIds.size) })}
+          </Text>
+          <Progress value={100} animated striped />
+        </Stack>
+      ) : null}
+
+      {uploadedCount !== null ? (
+        <Alert color="green" variant="light" py="xs" withCloseButton onClose={() => setUploadedCount(null)}>
+          {t("vault.uploadedCount", { count: uploadedCount })}
         </Alert>
       ) : null}
 
-      {activeItems.isPending ? (
+      {activeQuery.isPending ? (
         <Text size="sm" c="dimmed" className={classes.empty}>
           {t("vault.loading")}
         </Text>
       ) : itemList.length === 0 ? (
         <Text size="sm" c="dimmed" className={classes.empty}>
-          {selectedAlbumId === null ? t("vault.emptySpace") : t("vault.emptyAlbum")}
+          {inTrash ? t("vault.emptyTrash") : view === "all" ? t("vault.emptySpace") : t("vault.emptyAlbum")}
         </Text>
       ) : (
         <div className={classes.grid}>
@@ -288,9 +236,19 @@ export function VaultBrowser({ grant, onLock }: Readonly<{ grant: string; onLock
         <VaultSelectionBar
           count={selectedIds.size}
           allSelected={selectedIds.size === itemList.length}
-          deleting={deleteItems.isPending}
-          onToggleAll={selectedIds.size === itemList.length ? clearSelection : selectAll}
-          onDelete={deleteSelected}
+          inTrash={inTrash}
+          busy={batchBusy}
+          onToggleAll={
+            selectedIds.size === itemList.length
+              ? clearSelection
+              : () => setSelectedIds(new Set(itemList.map(i => i.id)))
+          }
+          onMoveOut={() => moveOutItems.mutate([...selectedIds], { onSuccess: clearSelection })}
+          onTrash={() => trashItems.mutate({ itemIds: [...selectedIds], trashed: true }, { onSuccess: clearSelection })}
+          onRestore={() =>
+            trashItems.mutate({ itemIds: [...selectedIds], trashed: false }, { onSuccess: clearSelection })
+          }
+          onPurge={() => purgeItems.mutate([...selectedIds], { onSuccess: clearSelection })}
           onClear={clearSelection}
         />
       ) : null}
@@ -299,55 +257,45 @@ export function VaultBrowser({ grant, onLock }: Readonly<{ grant: string; onLock
         <VaultViewer
           items={itemList}
           index={viewerIndex}
+          inTrash={inTrash}
           onClose={() => setViewerIndex(null)}
           onIndex={setViewerIndex}
-          onDelete={deleteViewed}
-          deleting={deleteItem.isPending}
+          onDelete={handleViewerDelete}
+          onMoveOut={inTrash ? undefined : item => moveOutItems.mutate([item.id], { onSuccess: stepViewer })}
+          onRestore={
+            inTrash
+              ? item => trashItems.mutate({ itemIds: [item.id], trashed: false }, { onSuccess: stepViewer })
+              : undefined
+          }
+          deleting={batchBusy}
         />
       ) : null}
 
-      <Modal
+      <VaultUploadModal
+        opened={uploadOpen}
+        onClose={closeUpload}
+        albumId={selectedAlbumId}
+        grant={grant}
+        onUploaded={setUploadedCount}
+      />
+
+      <NewVaultAlbumModal
         opened={newAlbumOpen}
         onClose={closeNewAlbum}
-        size={DIALOG_SIZE.sm}
-        title={t("vault.newAlbum")}
-        styles={modalTitleStyles}
-      >
-        <Stack gap="sm">
-          <TextInput
-            label={t("vault.albumName")}
-            value={newAlbumTitle}
-            onChange={event => setNewAlbumTitle(event.currentTarget.value)}
-            onKeyDown={event => {
-              if (event.key === "Enter") submitNewAlbum();
-            }}
-            data-autofocus
-          />
-          <Group justify="flex-end" gap="xs">
-            <Button variant="default" onClick={closeNewAlbum}>
-              {t("cancel")}
-            </Button>
-            <Button loading={createAlbum.isPending} disabled={!newAlbumTitle.trim()} onClick={submitNewAlbum}>
-              {t("vault.createAlbum")}
-            </Button>
-          </Group>
-        </Stack>
-      </Modal>
+        title={newAlbumTitle}
+        onTitleChange={setNewAlbumTitle}
+        loading={createAlbum.isPending}
+        onSubmit={submitNewAlbum}
+      />
 
-      <Modal
+      <VaultPassphraseModal
         opened={passphraseOpen}
         onClose={closePassphrase}
-        size={DIALOG_SIZE.sm}
-        title={t("vault.changePassphrase")}
-        styles={modalTitleStyles}
-      >
-        <VaultChangePassphrase
-          onChanged={() => {
-            closePassphrase();
-            onLock();
-          }}
-        />
-      </Modal>
+        onChanged={() => {
+          closePassphrase();
+          onLock();
+        }}
+      />
     </Stack>
   );
 }

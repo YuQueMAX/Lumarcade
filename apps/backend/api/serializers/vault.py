@@ -90,11 +90,23 @@ class VaultItemResponse(serializers.Serializer[Any]):
     media_type = serializers.ChoiceField(choices=[VaultItem.PHOTO, VaultItem.VIDEO])
     size = serializers.IntegerField()
     created_at = serializers.DateTimeField()
+    trashed_at = serializers.DateTimeField(allow_null=True)
+    has_library_photo = serializers.BooleanField()
     # The grid draws the still, the viewer plays the file; both addresses are
     # signed and expire, so an <img>/<video> needs no header (1.6.0.27).
     has_thumb = serializers.BooleanField()
     thumb_url = serializers.CharField(allow_null=True)
     file_url = serializers.CharField()
+
+
+class VaultItemIdsRequest(serializers.Serializer[Any]):
+    item_ids = serializers.ListField(
+        child=serializers.IntegerField(), allow_empty=False
+    )
+
+
+class VaultTrashRequest(VaultItemIdsRequest):
+    trashed = serializers.BooleanField(default=True)
 
 
 class VaultAlbumPageResponse(serializers.Serializer[Any]):

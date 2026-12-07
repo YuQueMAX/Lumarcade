@@ -126,6 +126,7 @@ class VaultItem(models.Model):
         related_name="vault_items",
     )
     source_path = models.CharField(max_length=1024, blank=True, default="")
+    trashed_at = models.DateTimeField(null=True, blank=True, db_index=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     objects = VaultItemQuerySet.as_manager()
