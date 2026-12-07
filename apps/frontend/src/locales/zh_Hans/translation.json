@@ -2148,6 +2148,7 @@
     "uploadfolderdefault": "默认：扫描目录中的 uploads 文件夹"
   },
   "sitesettings": {
+    "workers_upload_profile": "上传策略：主图库 {{chunkMb}} MB 分片，私密空间 {{concurrency}} 并发上传。",
     "header": "允许用户注册",
     "allow": "开放",
     "noallow": "不允许",

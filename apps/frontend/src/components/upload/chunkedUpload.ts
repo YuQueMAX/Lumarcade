@@ -1,7 +1,5 @@
+import { uploadChunkBytesForTier } from "../../util/performanceTier";
 import { isHashMessage, md5OfBlob } from "./md5Hashing";
-
-// 8 MB chunks: cuts HTTP & SQLite round-trip overhead ~8x and favors sequential disk writes.
-const CHUNK_SIZE = 8 * 1024 * 1024;
 
 /** How much of a file is read at a time to hash it: one slice is in memory at most. */
 const HASH_SLICE_BYTES = 25 * 1024 * 1024;
@@ -84,7 +82,7 @@ export function calculateMD5(
   });
 }
 
-export function calculateChunks(file: File, blockSize: number = CHUNK_SIZE): Blob[] {
+export function calculateChunks(file: File, blockSize: number = uploadChunkBytesForTier()): Blob[] {
   const count = Math.ceil(file.size / blockSize);
   return Array.from({ length: count }, (_unused, i) =>
     file.slice(i * blockSize, Math.min((i + 1) * blockSize, file.size))

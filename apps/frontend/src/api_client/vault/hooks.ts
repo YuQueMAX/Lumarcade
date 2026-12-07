@@ -1,5 +1,6 @@
 import { albumKeys, endpoints, photoKeys, statsKeys, vaultKeys } from "@librephotos/api-client";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { vaultUploadConcurrencyForTier } from "../../util/performanceTier";
 import { apiClient } from "../api";
 import { mutationErrorMeta, type MutationErrorOptions } from "../mutationErrors";
 import { selectionArgs, type PhotoSelection } from "../photos/photoSelection";
@@ -91,8 +92,6 @@ export const useCreateVaultAlbumMutation = (grant: string, options: MutationErro
  */
 export type VaultUploadProgress = { completed: number; total: number; fileName: string };
 
-const VAULT_UPLOAD_CONCURRENCY = 3;
-
 export const useUploadVaultItemsMutation = (
   albumId: number | null,
   grant: string,
@@ -124,7 +123,7 @@ export const useUploadVaultItemsMutation = (
         }
       };
 
-      const concurrency = Math.min(VAULT_UPLOAD_CONCURRENCY, total);
+      const concurrency = Math.min(vaultUploadConcurrencyForTier(), total);
       await Promise.all(Array.from({ length: concurrency }, () => worker()));
       return completed;
     },

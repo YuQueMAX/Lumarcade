@@ -45,6 +45,8 @@ export const STORAGE_KEYS = {
   // The private space's unlock grant and when it was last used (2026-12-02): three minutes
   // of no activity and the space asks for the passphrase again.
   vaultGrant: "lp:vault.grant.v1",
+  // Unified performance tier synced from ParallelWorkersSetting (gentle / balanced / fast).
+  performanceTier: "lp:perf.tier.v1",
 } as const;
 
 export type StorageKey = (typeof STORAGE_KEYS)[keyof typeof STORAGE_KEYS];
