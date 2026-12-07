@@ -129,28 +129,33 @@ export function useHoverPreview(enabled: boolean): {
     if (!active) stopTouch();
   }, [active, stopTouch]);
 
-  // While a touch tap is previewing inline, stop automatically on scroll or a tap elsewhere.
+  // While a touch tap is previewing inline, stop only on real page scroll (>24px) or a tap elsewhere.
   useEffect(() => {
     if (!previewing || !touchLocked.current) return undefined;
-    const onScroll = () => stopTouch();
+    const startScrollY = window.scrollY;
+    const onScroll = () => {
+      if (Math.abs(window.scrollY - startScrollY) > 24) stopTouch();
+    };
     const onOutsideDown = (event: PointerEvent) => {
       const host = hostRef.current;
       if (host && event.target instanceof Node && host.contains(event.target)) return;
       stopTouch();
     };
-    window.addEventListener("scroll", onScroll, { passive: true, capture: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("pointerdown", onOutsideDown, { passive: true });
     return () => {
-      window.removeEventListener("scroll", onScroll, true);
+      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointerdown", onOutsideDown);
     };
   }, [previewing, stopTouch]);
 
   const handlers: PreviewHandlers = {
     onPointerEnter: event => {
+      if (touchLocked.current) return;
       if (active && event.pointerType !== "touch") start();
     },
     onPointerLeave: event => {
+      if (touchLocked.current) return;
       if (event.pointerType !== "touch") stop();
     },
     onFocus: event => {

@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import { useAccessToken } from "../../api_client/auth/hooks";
 import { useMediaDiagnosticsQuery } from "../../api_client/media";
 import { probeMedia } from "../../api_client/media/mediaUrl";
+import { previewStop } from "../../hooks/useVideoHoverPreview";
 import { copyText } from "../../util/util";
 import { PlaybackResumeNote } from "./PlaybackResumeNote";
 import { useVideoShortcuts } from "./playPause";
@@ -155,6 +156,7 @@ export const VideoPlayer = memo(function VideoPlayer({
     const video = videoRef.current;
     if (!video || !ready) return;
     if (playing) {
+      previewStop();
       video.play().catch(() => {});
     } else {
       video.pause();

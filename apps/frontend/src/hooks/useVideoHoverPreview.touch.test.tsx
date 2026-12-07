@@ -97,6 +97,11 @@ describe("the touch tap-to-preview flow", () => {
     expect(first.dataset.previewing).toBe("no");
     expect(second.dataset.previewing).toBe("yes");
 
+    // Synthetic mouse pointerleave after touch must not cancel the locked preview.
+    void act(() => second.dispatchEvent(new Event("pointerleave", { bubbles: true })));
+    expect(second.dataset.previewing).toBe("yes");
+
+    Object.defineProperty(window, "scrollY", { value: 60, configurable: true });
     void act(() => window.dispatchEvent(new Event("scroll")));
     expect(second.dataset.previewing).toBe("no");
   });
