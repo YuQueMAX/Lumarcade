@@ -117,7 +117,7 @@ export const User = z.object({
   header_size: z.enum(["large", "normal", "small"]).default("large"),
   // How a date-grouped list lays its days out (1.6.0.34). Optional: older servers do not send it,
   // and a list without it lays the days out the way every list did before, compact.
-  grid_layout: z.enum(["standard", "compact"]).optional(),
+  grid_layout: z.enum(["standard", "compact", "square"]).optional(),
   // How the scroll scrubber beside a photo list looks. Optional: older servers do not send it, and
   // the web app then shows the thumb.
   scrubber_style: z.enum(["thumb", "density"]).optional(),

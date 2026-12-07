@@ -94,8 +94,9 @@ export function PhotoListDisplayOptions({
               if (isGridLayoutPreference(value)) onGridLayoutChange(value);
             }}
             data={[
-              { value: "standard", label: t("photodisplay.layoutStandard") },
+              { value: "square", label: t("photodisplay.layoutSquare") },
               { value: "compact", label: t("photodisplay.layoutCompact") },
+              { value: "standard", label: t("photodisplay.layoutStandard") },
             ]}
           />
           <Text size="xs" c="dimmed">

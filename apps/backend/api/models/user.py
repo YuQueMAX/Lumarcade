@@ -209,9 +209,10 @@ class User(AbstractUser):
     class GridLayout(models.TextChoices):
         STANDARD = "standard"
         COMPACT = "compact"
+        SQUARE = "square"
 
     grid_layout = models.TextField(
-        choices=GridLayout.choices, default=GridLayout.COMPACT
+        choices=GridLayout.choices, default=GridLayout.SQUARE
     )
 
     # Which end of the date-grouped photo lists comes first (#2712): the

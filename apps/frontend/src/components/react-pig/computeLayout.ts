@@ -20,7 +20,7 @@ import getMinAspectRatio from "./utils/getMinAspectRatio";
 
 type ComputeLayoutParams<T extends ImageItem> = {
   imageData: readonly T[];
-  settings: Pick<PigSettings, "gridGap">;
+  settings: Pick<PigSettings, "gridGap" | "gridLayout">;
   wrapperWidth: number;
   scaleOfImages: number;
 };
@@ -33,6 +33,24 @@ export default function computeLayout<T extends ImageItem>({
 }: ComputeLayoutParams<T>): { imageData: LaidOutTile<T>[]; newTotalHeight: number } {
   // Compute the minimum aspect ratio that should be applied to the rows.
   const minAspectRatio = getMinAspectRatio(wrapperWidth, scaleOfImages);
+
+  if (settings.gridLayout === "square") {
+    const columns = Math.max(2, Math.round(minAspectRatio));
+    const tileGap = settings.gridGap;
+    const tileSize = parseFloat(((wrapperWidth - tileGap * (columns - 1)) / columns).toFixed(3));
+    const stride = tileSize + tileGap;
+    const laidOut: LaidOutTile<T>[] = imageData.map((img, index) => ({
+      ...img,
+      style: {
+        width: tileSize,
+        height: tileSize,
+        translateX: Math.round((index % columns) * stride),
+        translateY: Math.round(Math.floor(index / columns) * stride),
+      },
+    }));
+    const rows = imageData.length > 0 ? Math.ceil(imageData.length / columns) : 0;
+    return { imageData: laidOut, newTotalHeight: rows > 0 ? Math.round(rows * stride - tileGap) : 0 };
+  }
 
   // State
   let row: T[] = []; // The list of images in the current row.

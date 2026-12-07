@@ -15,7 +15,7 @@ type Group = {
 };
 
 type GroupHeaderProps = {
-  settings: Pick<PigSettings, "gridGap" | "bgColor">;
+  settings: Pick<PigSettings, "gridGap" | "bgColor"> & Partial<Pick<PigSettings, "gridLayout">>;
   group: Group;
   textAlignment?: "left" | "right";
   headerSize?: HeaderSize;
@@ -37,6 +37,7 @@ export default function GroupHeader({
   textAlignment = "right",
   headerSize = "large",
 }: GroupHeaderProps) {
+  if (settings.gridLayout === "square") return null;
   const showsPlace = group.width === undefined || group.width >= MIN_WIDTH_WITH_PLACE;
   const location = showsPlace ? group.location : null;
   const dateTitle = showsPlace ? undefined : (group.location ?? undefined);

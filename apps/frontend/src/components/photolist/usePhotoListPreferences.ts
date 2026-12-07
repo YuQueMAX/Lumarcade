@@ -13,10 +13,10 @@ export const isHeaderSize = (value: string): value is HeaderSize =>
 
 export const isScrubberStyle = (value: string): value is ScrubberStyle => ScrubberStyle.safeParse(value).success;
 
-export type GridLayoutPreference = "standard" | "compact";
+export type GridLayoutPreference = "standard" | "compact" | "square";
 
 export const isGridLayoutPreference = (value: string): value is GridLayoutPreference =>
-  value === "standard" || value === "compact";
+  value === "standard" || value === "compact" || value === "square";
 
 type DisplayPreferences = {
   image_scale: number;
@@ -58,7 +58,7 @@ export const usePhotoListPreferences = (userSelfDetails: PreferenceFields | unde
     text_alignment: userSelfDetails?.text_alignment ?? "left",
     header_size: userSelfDetails?.header_size ?? "normal",
     // 1.6.0.34; an older server does not send it, and its lists are compact.
-    grid_layout: userSelfDetails?.grid_layout ?? "compact",
+    grid_layout: userSelfDetails?.grid_layout ?? "square",
     // An older server does not send it.
     scrubber_style: userSelfDetails?.scrubber_style ?? "thumb",
   };

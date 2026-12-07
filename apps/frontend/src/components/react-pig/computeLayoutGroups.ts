@@ -178,6 +178,61 @@ function layOutStandard<T extends ImageItem>({
   return { groups, totalHeight: top - dayGap - tileGap };
 }
 
+/**
+ * Uniform 1:1 square grid with no date headers or day breaks, like a classic album grid.
+ * Items stay grouped in the returned structure so lazy day-page loading (`updateGroups`)
+ * continues to know which days are visible on screen.
+ */
+function layOutSquare<T extends ImageItem>({
+  imageData,
+  wrapperWidth,
+  minAspectRatio,
+  tileGap,
+}: {
+  imageData: readonly GroupedImageItem<T>[];
+  wrapperWidth: number;
+  minAspectRatio: number;
+  tileGap: number;
+}): { groups: LaidOutGroup<T>[]; totalHeight: number } {
+  const columns = Math.max(2, Math.round(minAspectRatio));
+  const tileSize = parseFloat(((wrapperWidth - tileGap * (columns - 1)) / columns).toFixed(3));
+  const stride = tileSize + tileGap;
+  const groups: LaidOutGroup<T>[] = [];
+  let globalIndex = 0;
+
+  imageData.forEach(g => {
+    const items: LaidOutTile<T>[] = [];
+    let minY = Number.POSITIVE_INFINITY;
+    let maxBottom = 0;
+    g.items.forEach(img => {
+      const col = globalIndex % columns;
+      const row = Math.floor(globalIndex / columns);
+      const translateX = Math.round(col * stride);
+      const translateY = Math.round(row * stride);
+      items.push({
+        ...img,
+        style: { width: tileSize, height: tileSize, translateX, translateY },
+      });
+      if (translateY < minY) minY = translateY;
+      const bottom = translateY + tileSize;
+      if (bottom > maxBottom) maxBottom = bottom;
+      globalIndex += 1;
+    });
+    groups.push({
+      ...g,
+      groupTranslateY: Number.isFinite(minY) ? minY : 0,
+      groupTranslateX: 0,
+      width: wrapperWidth,
+      items,
+      height: Number.isFinite(minY) ? Math.max(0, maxBottom - minY) : 0,
+    });
+  });
+
+  const rows = globalIndex > 0 ? Math.ceil(globalIndex / columns) : 0;
+  const totalHeight = rows > 0 ? Math.round(rows * stride - tileGap) : 0;
+  return { groups, totalHeight };
+}
+
 export default function computeLayoutGroups<T extends ImageItem>({
   imageData,
   settings,
@@ -196,9 +251,11 @@ export default function computeLayoutGroups<T extends ImageItem>({
   const days = imageData.filter(g => g.items && g.items.length > 0);
 
   const { groups, totalHeight } =
-    settings.gridLayout === "compact"
-      ? layOutCompact({ imageData: days, wrapperWidth, minAspectRatio, metrics })
-      : layOutStandard({ imageData: days, wrapperWidth, minAspectRatio, metrics });
+    settings.gridLayout === "square"
+      ? layOutSquare({ imageData: days, wrapperWidth, minAspectRatio, tileGap: settings.gridGap })
+      : settings.gridLayout === "compact"
+        ? layOutCompact({ imageData: days, wrapperWidth, minAspectRatio, metrics })
+        : layOutStandard({ imageData: days, wrapperWidth, minAspectRatio, metrics });
 
   // No space below the last image
   return { imageData: groups, newTotalHeight: totalHeight };

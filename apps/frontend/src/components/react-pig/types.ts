@@ -129,7 +129,7 @@ export type HeaderSize = "large" | "normal" | "small";
  * line, so every date sits on the content's left edge; "compact" lets the short days of a line
  * share it under their own headers, so no width is left empty. The user's choice, on `User`.
  */
-export type GridLayout = "standard" | "compact";
+export type GridLayout = "standard" | "compact" | "square";
 
 export type PigSettings = {
   gridGap: number;
