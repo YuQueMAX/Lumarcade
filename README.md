@@ -18,9 +18,9 @@
 </p>
 
 <!-- LATEST_VERSION_START -->
-> **最新版本**：[`1.7.0.70`](https://github.com/YuQueMAX/Lumarcade/releases/tag/1.7.0.70)（2026-12-08 03:12 北京时间） · [⬇️ 直接下载 Windows x64 独立版](https://github.com/YuQueMAX/Lumarcade/releases/download/1.7.0.70/librephotos-1.7.0.70-windows-x64.zip) · [📦 全部版本](https://github.com/YuQueMAX/Lumarcade/releases)
+> **最新版本**：[`1.7.0.71`](https://github.com/YuQueMAX/Lumarcade/releases/tag/1.7.0.71)（2026-12-08 05:48 北京时间） · [⬇️ 直接下载 Windows x64 独立版](https://github.com/YuQueMAX/Lumarcade/releases/download/1.7.0.71/librephotos-1.7.0.71-windows-x64.zip) · [📦 全部版本](https://github.com/YuQueMAX/Lumarcade/releases)
 >
-> <sub>官网自动同步时间（北京时间）：2026-12-08 05:41（每日 13:30 自动更新）</sub>
+> <sub>官网自动同步时间（北京时间）：2026-12-08 05:52（每日 13:30 自动更新）</sub>
 <!-- LATEST_VERSION_END -->
 
 </div>
@@ -92,6 +92,17 @@
 
 <!-- LATEST_RELEASES_START -->
 <details open>
+<summary><strong>1.7.0.71</strong> · 2026-12-08 05:48 — <a href="https://github.com/YuQueMAX/Lumarcade/releases/tag/1.7.0.71">查看详情</a> · <a href="https://github.com/YuQueMAX/Lumarcade/releases/download/1.7.0.71/librephotos-1.7.0.71-windows-x64.zip">下载安装包</a></summary>
+
+本版是 LibrePhotos（MIT，© 2017 Hooram Nam）的修改版本，非官方发布，与 LibrePhotos 项目无隶属关系。
+- 新增「智能闲时自动调度」（管理区域 → 概览与性能）：在本地按 24 小时统计活跃时段（无隐私数据），自动学习低活跃空闲窗口；当连续空闲达到设定时长（15 / 30 / 60 分钟）且队列空闲时，自动执行勾选的增量扫描、补扫人脸（含视频多帧）与人脸聚类训练。
+- 支持「使用期间自动降档让路」：检测到用户正在浏览或播放视频时，后台 Worker 自动临时降至「安静」档位避免抢占硬盘与显卡，离开 5 分钟后自动恢复设定档位；管理界面新增 24 小时活跃/闲时柱状图与重置学习记录按钮。
+- 修复手机端两段点击视频预览会被模拟鼠标 `pointerleave` 或 1px 地址栏滚动抖动提前取消的问题：首次轻点后会稳定保持原地静音播放，之后任意时间再次轻点都能直接进入灯箱，仅在页面真实滚动超过 24px 或点击其他区域时停止。
+- 修复部分 Android 浏览器实时转码播放 HEVC 视频时无声的问题：实时转码命令显式输出标准立体声 `AAC (44.1 kHz, 128 kbps)`，并在进入灯箱播放时主动停止残留的网格静音预览。
+
+</details>
+
+<details>
 <summary><strong>1.7.0.70</strong> · 2026-12-08 03:12 — <a href="https://github.com/YuQueMAX/Lumarcade/releases/tag/1.7.0.70">查看详情</a> · <a href="https://github.com/YuQueMAX/Lumarcade/releases/download/1.7.0.70/librephotos-1.7.0.70-windows-x64.zip">下载安装包</a></summary>
 
 本版是 LibrePhotos（MIT，© 2017 Hooram Nam）的修改版本，非官方发布，与 LibrePhotos 项目无隶属关系。
@@ -146,17 +157,6 @@
 - 灯箱新增未放大状态下的下拉关闭手势：向下拖拽时画面跟手位移、轻微缩放并渐隐，拉过阈值或快速下滑即关闭灯箱，短拉则平滑回弹。
 - 图库与视频列表多选操作栏改为底部居中毛玻璃悬浮胶囊（手机端自动避开底部导航栏），并支持按 `Esc` 一键退出多选；长列表向下滚动后右下角浮现轻量「回到顶部」按钮。
 - 微调手机底部导航栏 5 个入口在窄屏下的间距、胶囊宽度与点击热区，加入轻按回弹反馈并遵守系统减弱动态效果偏好。
-
-</details>
-
-<details>
-<summary><strong>1.7.0.65</strong> · 2026-12-07 19:59 — <a href="https://github.com/YuQueMAX/Lumarcade/releases/tag/1.7.0.65">查看详情</a> · <a href="https://github.com/YuQueMAX/Lumarcade/releases/download/1.7.0.65/librephotos-1.7.0.65-windows-x64.zip">下载安装包</a></summary>
-
-本版是 LibrePhotos（MIT，© 2017 Hooram Nam）的修改版本，非官方发布，与 LibrePhotos 项目无隶属关系。
-- 新增独立沉浸式竖向视频入口「连播」（桌面侧边栏位于「视频」下方，手机底部导航栏同步加入口）：进入后全屏黑底展示视频，支持触摸上下滑、鼠标滚轮与键盘 `↑ / ↓` 切换下一条，`Esc` 返回。
-- 「连播」页顶部提供「全部 / 竖屏 / 横屏」方向筛选，由后端按画面宽高比筛选后随机下发，滚动接近队列尾部时自动预拉下一批并去重，刷完一轮后自动重新循环。
-- 播放器直接复用现有视频播放器（保留原生控制栏、音量、全屏、倍速、画中画及转码兜底能力），画面不叠加左下角日期、地点、标题或时长文字；仅当前播放条挂载活跃视频，远离视口的条目自动卸载以控制内存占用。
-- 每条视频播放完毕后在控制栏上方显示 5 秒倒计时提示，附带「立即下一条」和「取消」按钮，倒计时结束自动切入下一条；期间手动滑动、点击取消或重播当前视频会立即中止倒计时。
 
 </details>
 <!-- LATEST_RELEASES_END -->
