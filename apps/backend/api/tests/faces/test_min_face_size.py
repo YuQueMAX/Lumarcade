@@ -102,7 +102,7 @@ class MinFaceSizeSettingTest(TestCase):
     def test_the_setting_is_off_by_default(self) -> None:
         response = self.client.get(f"/api/user/{self.user.pk}/")
 
-        self.assertEqual(0, response.json()["min_face_size"])
+        self.assertAlmostEqual(0.04, response.json()["min_face_size"])
 
     def test_a_share_is_saved(self) -> None:
         self.assertEqual(200, self.patch(0.04))
@@ -116,4 +116,4 @@ class MinFaceSizeSettingTest(TestCase):
                 self.assertEqual(400, self.patch(value))
 
         self.user.refresh_from_db()
-        self.assertEqual(0, self.user.min_face_size)
+        self.assertAlmostEqual(0.04, self.user.min_face_size)

@@ -240,6 +240,21 @@ export function FaceDashboard() {
   const foldable = useMemo(() => currentTabList.filter(isFoldable), [currentTabList]);
   const allCollapsed = foldable.length > 0 && foldable.every(person => collapsedInActiveTab.has(person.id));
 
+  // Default the Labeled faces tab to collapsed so the user sees a compact grid of people first.
+  const labeledFoldedInitRef = useRef(false);
+  useEffect(() => {
+    if (labeledFoldedInitRef.current) return;
+    const labeledFoldable = lists.labeled.filter(isFoldable);
+    if (labeledFoldable.length === 0) return;
+    labeledFoldedInitRef.current = true;
+    if (collapsedPersons.labeled.size === 0) {
+      setCollapsedForTab(
+        "labeled",
+        labeledFoldable.map(person => person.id)
+      );
+    }
+  }, [lists.labeled, collapsedPersons.labeled.size, setCollapsedForTab]);
+
   const toggleAllCollapsed = useCallback(() => {
     setCollapsedForTab(activeTab, allCollapsed ? [] : foldable.map(person => person.id));
   }, [activeTab, allCollapsed, foldable, setCollapsedForTab]);

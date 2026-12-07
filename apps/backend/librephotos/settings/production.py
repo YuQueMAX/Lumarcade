@@ -599,7 +599,7 @@ CONSTANCE_CONFIG = {
         "ocr_model",
     ),
     "FACE_RECOGNITION_MODEL": (
-        "buffalo_sc",
+        "buffalo_l",
         "Face recognition model",
         "face_recognition_model",
     ),
