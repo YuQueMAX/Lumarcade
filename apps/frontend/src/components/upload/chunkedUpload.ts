@@ -1,7 +1,7 @@
 import { isHashMessage, md5OfBlob } from "./md5Hashing";
 
-// < 1MB chunks, because of the nginx default client_max_body_size
-const CHUNK_SIZE = 1000000;
+// 8 MB chunks: cuts HTTP & SQLite round-trip overhead ~8x and favors sequential disk writes.
+const CHUNK_SIZE = 8 * 1024 * 1024;
 
 /** How much of a file is read at a time to hash it: one slice is in memory at most. */
 const HASH_SLICE_BYTES = 25 * 1024 * 1024;

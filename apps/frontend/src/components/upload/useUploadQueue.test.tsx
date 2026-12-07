@@ -107,7 +107,7 @@ describe("useUploadQueue", () => {
 
   it("uploads new files in chunks, marks known files as duplicates and invalidates once at the end", async () => {
     stubs.exists.mockImplementation(async url => ({ exists: url.endsWith("md5-dup.jpg7") }));
-    const fresh = file("fresh.jpg", 1_500_000);
+    const fresh = file("fresh.jpg", 9_000_000);
     const dup = file("dup.jpg", 10);
 
     await act(async () => {

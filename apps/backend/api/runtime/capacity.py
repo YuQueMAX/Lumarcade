@@ -216,7 +216,9 @@ FAST = "fast"
 INTENTIONS = (GENTLE, BALANCED, FAST)
 LIGHT_LANE_MB = 600
 HEAVY_LANE_MB = 750
-SQLITE_MAX_WORKERS = 8
+SQLITE_MAX_WORKERS = 4
+SQLITE_FAST_MAX_WORKERS = 8
+SQLITE_GENTLE_MAX_WORKERS = 2
 LOW_WATER_MB = 512
 MAX_REPLICAS = 8
 GPU_SHARE = 2
@@ -365,7 +367,12 @@ def plan_workers(
     if intention != GENTLE:
         limits["cores"] = found.cores
     if sqlite:
-        limits["database"] = SQLITE_MAX_WORKERS
+        if intention == FAST:
+            limits["database"] = SQLITE_FAST_MAX_WORKERS
+        elif intention == GENTLE:
+            limits["database"] = SQLITE_GENTLE_MAX_WORKERS
+        else:
+            limits["database"] = SQLITE_MAX_WORKERS
     if override:
         limits = {"setting": override}
     limited_by = min(limits, key=lambda key: limits[key])
