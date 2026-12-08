@@ -1,9 +1,5 @@
 import { Badge, Button, Stack, Text, Title } from "@mantine/core";
-import {
-  IconArrowRight as EnterIcon,
-  IconLockOpen as LockOpen,
-  IconShieldLock as ShieldLock,
-} from "@tabler/icons-react";
+import { IconArrowRight as EnterIcon, IconLock as Lock, IconLockOpen as LockOpen } from "@tabler/icons-react";
 import React from "react";
 import { useTranslation } from "react-i18next";
 import classes from "./VaultEntryPanel.module.css";
@@ -32,7 +28,7 @@ export function VaultEntryPanel({ hasPassphrase, unlocked, minutesLeft, onEnter,
         <div className={classes.card}>
           <Stack gap="md">
             <div className={classes.medallion} aria-hidden>
-              <ShieldLock size={34} stroke={1.7} />
+              <Lock size={30} stroke={1.7} />
             </div>
             <Stack gap={4} className={classes.header}>
               <Title order={3}>{t("vault.title")}</Title>
@@ -50,7 +46,7 @@ export function VaultEntryPanel({ hasPassphrase, unlocked, minutesLeft, onEnter,
         <div className={classes.card}>
           <Stack gap="md">
             <div className={classes.medallion} aria-hidden>
-              <ShieldLock size={34} stroke={1.7} />
+              <Lock size={30} stroke={1.7} />
             </div>
             <Stack gap={4} className={classes.header}>
               <Title order={3}>{t("vault.title")}</Title>

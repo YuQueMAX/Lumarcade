@@ -64,10 +64,16 @@ export function EmptyState({
   const progressPercent = progress && progress.target > 0 ? (progress.current / progress.target) * 100 : undefined;
 
   return (
-    <Center py={80} className={dropZone ? classes.dropZone : undefined} data-drop-zone={dropZone || undefined}>
-      <Stack align="center" gap="md" maw={400} w="100%">
-        <ThemeIcon size={80} radius="xl" variant="light" color={iconColor ?? (progress ? "brand" : "gray")}>
-          {icon || <IconPhoto size={40} />}
+    <Center py={64} px="md" className={dropZone ? classes.dropZone : undefined} data-drop-zone={dropZone || undefined}>
+      <Stack
+        align="center"
+        gap="md"
+        className={dropZone ? undefined : classes.card}
+        maw={dropZone ? 400 : 440}
+        w="100%"
+      >
+        <ThemeIcon size={64} radius={18} variant="light" color={iconColor ?? (progress ? "brand" : "gray")}>
+          {icon || <IconPhoto size={30} />}
         </ThemeIcon>
         <Title order={3} ta="center">
           {title}
@@ -92,7 +98,7 @@ export function EmptyState({
         {(actionLabel || secondaryActionLabel) && (
           <Stack gap="xs" mt="md">
             {actionLabel && (
-              <Button variant="light" onClick={handlePrimaryClick} loading={actionLoading}>
+              <Button variant="light" radius="xl" onClick={handlePrimaryClick} loading={actionLoading}>
                 {actionLabel}
               </Button>
             )}
