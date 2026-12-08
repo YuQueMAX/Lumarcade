@@ -1,12 +1,24 @@
 {
   "repo": "YuQueMAX/Lumarcade",
-  "synced_at_bjt": "2026-12-08 06:31",
+  "synced_at_bjt": "2026-12-08 19:03",
   "releases": [
+    {
+      "tag": "1.7.0.73",
+      "html_url": "https://github.com/YuQueMAX/Lumarcade/releases/tag/1.7.0.73",
+      "zip_url": "https://github.com/YuQueMAX/Lumarcade/releases/tag/1.7.0.73",
+      "zip_mb": null,
+      "bjt_time": "2026-12-08 19:01",
+      "bullets": [
+        "本版是 LibrePhotos（MIT，© 2017 Hooram Nam）的修改版本，非官方发布，与 LibrePhotos 项目无隶属关系。",
+        "- 统一私密空间入口图标为与侧边栏一致的锁头图标（未解锁为锁闭、已解锁为开锁），将入口卡片顶部光晕优化为铺满顶部的柔和宽幅渐变氛围光，视觉更自然克制。",
+        "- 将全站空状态页面（回收站为空、收藏为空、相册为空、搜索无结果、无权限提示等）统一升级为同款居中磨砂玻璃卡片、柔和顶部氛围光、圆角图标徽章与胶囊按钮风格。"
+      ]
+    },
     {
       "tag": "1.7.0.72",
       "html_url": "https://github.com/YuQueMAX/Lumarcade/releases/tag/1.7.0.72",
-      "zip_url": "https://github.com/YuQueMAX/Lumarcade/releases/tag/1.7.0.72",
-      "zip_mb": null,
+      "zip_url": "https://github.com/YuQueMAX/Lumarcade/releases/download/1.7.0.72/librephotos-1.7.0.72-windows-x64.zip",
+      "zip_mb": 270,
       "bjt_time": "2026-12-08 06:29",
       "bullets": [
         "本版是 LibrePhotos（MIT，© 2017 Hooram Nam）的修改版本，非官方发布，与 LibrePhotos 项目无隶属关系。",
@@ -99,20 +111,6 @@
         "- 灯箱新增未放大状态下的下拉关闭手势：向下拖拽时画面跟手位移、轻微缩放并渐隐，拉过阈值或快速下滑即关闭灯箱，短拉则平滑回弹。",
         "- 图库与视频列表多选操作栏改为底部居中毛玻璃悬浮胶囊（手机端自动避开底部导航栏），并支持按 `Esc` 一键退出多选；长列表向下滚动后右下角浮现轻量「回到顶部」按钮。",
         "- 微调手机底部导航栏 5 个入口在窄屏下的间距、胶囊宽度与点击热区，加入轻按回弹反馈并遵守系统减弱动态效果偏好。"
-      ]
-    },
-    {
-      "tag": "1.7.0.65",
-      "html_url": "https://github.com/YuQueMAX/Lumarcade/releases/tag/1.7.0.65",
-      "zip_url": "https://github.com/YuQueMAX/Lumarcade/releases/download/1.7.0.65/librephotos-1.7.0.65-windows-x64.zip",
-      "zip_mb": 270,
-      "bjt_time": "2026-12-07 19:59",
-      "bullets": [
-        "本版是 LibrePhotos（MIT，© 2017 Hooram Nam）的修改版本，非官方发布，与 LibrePhotos 项目无隶属关系。",
-        "- 新增独立沉浸式竖向视频入口「连播」（桌面侧边栏位于「视频」下方，手机底部导航栏同步加入口）：进入后全屏黑底展示视频，支持触摸上下滑、鼠标滚轮与键盘 `↑ / ↓` 切换下一条，`Esc` 返回。",
-        "- 「连播」页顶部提供「全部 / 竖屏 / 横屏」方向筛选，由后端按画面宽高比筛选后随机下发，滚动接近队列尾部时自动预拉下一批并去重，刷完一轮后自动重新循环。",
-        "- 播放器直接复用现有视频播放器（保留原生控制栏、音量、全屏、倍速、画中画及转码兜底能力），画面不叠加左下角日期、地点、标题或时长文字；仅当前播放条挂载活跃视频，远离视口的条目自动卸载以控制内存占用。",
-        "- 每条视频播放完毕后在控制栏上方显示 5 秒倒计时提示，附带「立即下一条」和「取消」按钮，倒计时结束自动切入下一条；期间手动滑动、点击取消或重播当前视频会立即中止倒计时。"
       ]
     }
   ]
