@@ -30,6 +30,7 @@ IGNORED_PREFIXES = (
     "/api/rqavailable",
     "/api/serverstats",
     "/api/admin/idle-schedule",
+    "/api/ai-restore/jobs/",
     "/api/parallel-workers",
     "/api/processing-status",
     "/static/",

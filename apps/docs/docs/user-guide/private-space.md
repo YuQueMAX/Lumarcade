@@ -34,6 +34,12 @@ The passphrase is stored hashed, and it is separate from your account password. 
 
 The album is optional: the dialog starts on your first private album, and if the space has no album yet it creates one named **Private space**. You can clear the picker to use that default.
 
+## Roam and continuous play
+
+<Since version="1.7.0.74" /> **Roam** draws a random batch from the album on screen, or from the whole space while **All** is selected. **New batch** draws again without the items the batch just showed, and **Leave roam** returns to the grid.
+
+**Play all** starts the batch, or the album, as one continuous run: a photo moves on after the slideshow interval from your account settings, a video when it ends, and after the last item the run starts over. The pause and play control sits beside the thumbnails in the viewer.
+
 ## What it does not do
 
 - It does not encrypt files, and it does not protect them from someone with access to this computer or its backups.

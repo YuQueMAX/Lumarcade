@@ -34,6 +34,14 @@
   text-align: center;
 }
 
+.roamBar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--mantine-spacing-xs);
+  flex-wrap: wrap;
+}
+
 .selectionBar {
   position: fixed;
   left: 50%;

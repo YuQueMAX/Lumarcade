@@ -586,6 +586,18 @@ export const vaultKeys = {
   trashedItems: (grant: string) => [...vaultRoot, "trashedItems", grant] as const,
 };
 
+const vaultRoamRoot = ["vaultRoam"] as const;
+
+/**
+ * The private space's wander batches. Their own root, so trashing or moving an item out does not
+ * redraw the batch on screen; a new batch is a new key because the skipped ids are part of it.
+ */
+export const vaultRoamKeys = {
+  all: vaultRoamRoot,
+  batch: (grant: string, albumId: number | null, exclude: readonly number[]) =>
+    [...vaultRoamRoot, "batch", grant, albumId, exclude] as const,
+};
+
 const transcodeCacheRoot = ["transcodeCache"] as const;
 
 /** The converted videos' disk cache (1.6.0.39): its figures, and emptying it. */
@@ -621,4 +633,12 @@ export const accessKeys = {
 export const libraryHealthKeys = {
   all: libraryHealthRoot,
   counts: () => [...libraryHealthRoot, "counts"] as const,
+};
+
+const aiRestoreRoot = ["aiRestore"] as const;
+
+export const aiRestoreKeys = {
+  all: aiRestoreRoot,
+  config: () => [...aiRestoreRoot, "config"] as const,
+  job: (jobId: string | null) => [...aiRestoreRoot, "job", jobId] as const,
 };

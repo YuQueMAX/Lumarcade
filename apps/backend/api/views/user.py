@@ -31,7 +31,7 @@ from api.drf.params import parse_body, parse_query
 from api.metadata.datetime_rules import DEFAULT_RULES_JSON, PREDEFINED_RULES_JSON
 from api.models import User
 from api.photos.outside_library import photos_outside_library
-from api.photos.paths import is_valid_path
+from api.photos.paths import allowed_directory_roots, is_in_allowed_roots, is_valid_path
 from api.serializers.folders import (
     CreatedFolderSerializer,
     CreateFolderRequest,
@@ -113,7 +113,7 @@ class RootPathTreeView(APIView):
     @extend_schema(parameters=[FolderPathQuery], responses=DirTreeSerializer(many=True))
     def get(self, request: Request, format: str | None = None) -> Response:
         path = parse_query(request, FolderPathQuery).get("path")
-        roots = list(settings.DIRECTORY_PICKER_ROOTS) or [settings.DATA_ROOT]
+        roots = allowed_directory_roots()
 
         # Without a path the picker lists its roots: the data root on a server,
         # every drive on the Windows desktop so a library on another disk is
@@ -148,7 +148,9 @@ class CreateFolderView(APIView):
     @extend_schema(request=CreateFolderRequest, responses=CreatedFolderSerializer)
     def post(self, request: Request, format: str | None = None) -> Response:
         body = parse_body(request, CreateFolderRequest)
-        folder = create_folder(body["parent_path"], body["name"], settings.DATA_ROOT)
+        folder = create_folder(
+            body["parent_path"], body["name"], allowed_directory_roots()
+        )
         parent = path_to_dict(os.path.dirname(folder), recurse=1)
         return Response(
             {"absolute_path": folder, "parent": parent}, status=status.HTTP_201_CREATED
@@ -178,7 +180,7 @@ class ScanDirectoryImpactView(APIView):
         owner = User.objects.filter(pk=user_id, is_active=True).first()
         if owner is None:
             raise NotFound("No such user.")
-        if not is_valid_path(query["scan_directory"], settings.DATA_ROOT):
+        if not is_in_allowed_roots(query["scan_directory"]):
             raise ValidationError(
                 {"scan_directory": "Scan directory must be inside the data root."}
             )

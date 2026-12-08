@@ -72,6 +72,7 @@ function NewFolderButton({ parent, onClick }: Readonly<{ parent: string | null; 
 }
 
 export function DirectoryPicker(props: DirectoryPickerProps) {
+  const { t } = useTranslation();
   const {
     value,
     onChange,
@@ -88,8 +89,16 @@ export function DirectoryPicker(props: DirectoryPickerProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [treeData, setTreeData] = useState<DirTree[]>([]);
   const [path, setPath] = useState(value);
+  const { data: rootTree } = useFetchDirsQuery("");
   const { data: directoryTree } = useFetchDirsQuery(path);
   const [creating, { open: startCreating, close: stopCreating }] = useDisclosure(false);
+
+  useEffect(() => {
+    if (!rootTree || rootTree.length === 0) return;
+    setTreeData(prev =>
+      prev.length === 0 ? rootTree : rootTree.reduce((tree, branch) => mergeDirTree(tree, branch), prev)
+    );
+  }, [rootTree]);
 
   useEffect(() => {
     if (!directoryTree) {
@@ -183,6 +192,23 @@ export function DirectoryPicker(props: DirectoryPickerProps) {
       {/* Grows with the expanded folders up to treeHeight instead of reserving
           it: the tree starts as a single row. The border shows it is a list. */}
       <Panel p={4} mt={4} mah={treeHeight} style={{ overflow: "auto" }}>
+        {treeData.length > 1 && (
+          <Group gap={6} mb={6} px={4} wrap="wrap">
+            <Text size="xs" c="dimmed">
+              {t("directorypicker.drives")}
+            </Text>
+            {treeData.map(root => (
+              <Button
+                key={root.absolute_path}
+                variant={value.toLowerCase().startsWith(root.absolute_path.toLowerCase()) ? "filled" : "light"}
+                size="compact-xs"
+                onClick={() => choose(root.absolute_path)}
+              >
+                {root.title}
+              </Button>
+            ))}
+          </Group>
+        )}
         {creating && parentForNew !== null && (
           <NewFolderRow parent={parentForNew} onCreated={folderCreated} onCancel={stopCreating} />
         )}

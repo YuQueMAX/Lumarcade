@@ -44,6 +44,7 @@ from api.serializers.vault import (
     VaultItemPageResponse,
     VaultItemResponse,
     VaultMediaQuery,
+    VaultRoamQuery,
     VaultSetPassphraseRequest,
     VaultStatusResponse,
     VaultTrashRequest,
@@ -229,6 +230,39 @@ class VaultLockView(APIView):
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
+class VaultRoamView(APIView):
+    """A random handful of the private space, to browse without a goal.
+
+    ``exclude`` carries the ids the page already showed, so "a new batch" keeps
+    moving; ``album_id`` narrows the draw to one album, and trashed items are
+    never drawn.
+    """
+
+    permission_classes = (IsAuthenticated,)
+
+    @extend_schema(
+        parameters=[VAULT_TOKEN, VaultRoamQuery],
+        responses=VaultItemResponse(many=True),
+    )
+    def get(self, request: Request) -> Response:
+        user = request_user(request)
+        unlock.require_unlocked(user, token_of(request))
+        query = parse_query(request, VaultRoamQuery)
+        items = VaultItem.objects.owned_by(user).filter(trashed_at__isnull=True)
+        album_id = query.get("album_id")
+        if album_id is not None:
+            album_of(user, album_id)
+            items = items.filter(album_id=album_id)
+        if query["videos_only"]:
+            items = items.filter(media_type=VaultItem.VIDEO)
+        if query["exclude"]:
+            items = items.exclude(pk__in=query["exclude"])
+        drawn = items.order_by("?")[: query["count"]]
+        return Response(
+            VaultItemResponse([item_payload(item) for item in drawn], many=True).data
+        )
+
+
 class VaultAlbumView(PaginatedViewMixin, APIView):
     permission_classes = (IsAuthenticated,)
 
@@ -333,9 +367,7 @@ def _store_upload(user: User, album: VaultAlbum | None, request: Request) -> Vau
     item.save(update_fields=["size"])
     # A still for the grid, made now so opening the vault stays one small
     # request per tile (1.6.0.27). A file nothing can read keeps none.
-    vault_thumbnails.make(
-        item, str(storage.item_path(item.owner_id, item.stored_name))
-    )
+    vault_thumbnails.make(item, str(storage.item_path(item.owner_id, item.stored_name)))
     return item
 
 

@@ -113,6 +113,8 @@ export type LightboxControlsProps = {
   panorama?: PanoramaMode;
   /** In the middle of the toolbar: the photo's date, place and position (LightboxTitle). */
   title?: React.ReactNode;
+  /** Opens the AI temporal restoration modal when enabled in admin settings. */
+  onOpenAIRestore?: () => void;
 };
 
 export type FaceOverlayProps = {

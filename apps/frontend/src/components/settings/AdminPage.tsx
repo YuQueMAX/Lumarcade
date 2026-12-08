@@ -14,6 +14,7 @@ import { JobList } from "../job/JobList";
 import { PageHeader } from "../PageHeader";
 import { SettingsPageFrame } from "../SettingsPageFrame";
 import { AdminUserTable } from "./AdminUserTable";
+import { AIRestoreCard } from "./AIRestoreCard";
 import { CheckFileContentsTool } from "./CheckFileContentsTool";
 import { DeduplicateFacesTool } from "./DeduplicateFacesTool";
 import { EmailSettings } from "./EmailSettings";
@@ -219,6 +220,7 @@ export function AdminPage() {
               <SiteSettings />
             </SettingsSection>
             <IdleScheduleCard />
+            <AIRestoreCard />
             <SettingsSection id={ADMIN_SECTIONS.features}>
               <FeaturesCard />
             </SettingsSection>

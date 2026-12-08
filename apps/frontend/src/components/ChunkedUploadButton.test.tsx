@@ -17,6 +17,9 @@ vi.mock("./upload/useCanUpload", () => ({ useCanUpload: () => stubs.availability
 vi.mock("./upload", () => ({
   useUpload: (): Pick<UploadQueue, "start" | "isUploading"> => ({ start: stubs.start, isUploading: false }),
 }));
+vi.mock("./upload/LibraryUploadModal", () => ({
+  LibraryUploadModal: ({ opened }: { opened: boolean }) => (opened ? <div data-testid="upload-modal-open" /> : null),
+}));
 
 let root: Root;
 let container: HTMLDivElement;
@@ -33,7 +36,6 @@ const render = async (availability: UploadAvailability) => {
 };
 
 const uploadButton = () => container.querySelector<HTMLButtonElement>('button[aria-label="Upload photos and videos"]');
-const input = () => defined(container.querySelector<HTMLInputElement>('[data-testid="upload-input"]'));
 
 beforeAll(async () => {
   window.matchMedia = (query: string): MediaQueryList => ({
@@ -65,22 +67,14 @@ afterEach(async () => {
 });
 
 describe("ChunkedUploadButton", () => {
-  it("opens the file picker and uploads the picked files", async () => {
+  it("opens the upload destination modal when clicked", async () => {
     await render("ready");
-    const pickerClick = vi.spyOn(input(), "click").mockImplementation(() => {});
+    expect(container.querySelector('[data-testid="upload-modal-open"]')).toBeNull();
 
     await act(async () => {
       defined(uploadButton()).click();
     });
-    expect(pickerClick).toHaveBeenCalledTimes(1);
-
-    const picked = [new File([new Uint8Array(4)], "a.jpg", { type: "image/jpeg" })];
-    Object.defineProperty(input(), "files", { value: picked });
-    await act(async () => {
-      input().dispatchEvent(new Event("change", { bubbles: true }));
-    });
-    await act(() => new Promise<void>(resolve => setTimeout(resolve, 0)));
-    expect(stubs.start).toHaveBeenCalledWith(picked);
+    expect(container.querySelector('[data-testid="upload-modal-open"]')).not.toBeNull();
   });
 
   it("is disabled without a scan directory", async () => {

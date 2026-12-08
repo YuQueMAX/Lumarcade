@@ -1,11 +1,13 @@
 import { Modal } from "@mantine/core";
-import { useFullscreenDocument, useHotkeys } from "@mantine/hooks";
+import { useDisclosure, useFullscreenDocument, useHotkeys } from "@mantine/hooks";
 import React, { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useFetchPhotoDetailsQuery } from "../../api_client/photos/hooks";
+import { useAIRestoreConfigQuery } from "../../api_client/server/useAIRestore";
 import { useCopyPhotoToClipboard } from "../../hooks/useCopyPhotoToClipboard";
 import { ModalPersonEdit } from "../modals/ModalPersonEdit";
 import { isPhotoSphere } from "../panorama/photoSphere";
+import { AIRestoreModal } from "./AIRestoreModal";
 import classes from "./ContentViewer.module.css";
 import { escapeTargetsDialog } from "./escapeTarget";
 import { ImagePreloader } from "./ImagePreloader";
@@ -90,6 +92,8 @@ export function ContentViewer(props: ContentViewerProps) {
   // Use image_hash for API calls since backend still uses image_hash for lookup
   // Skip this query on public pages since we don't have authenticated access to photo details
   const { data: photoDetails, isLoading: isPhotoDetailsLoading } = useFetchPhotoDetailsQuery(mainSrcHash, isPublic);
+  const { data: aiRestoreConfig } = useAIRestoreConfigQuery(!isPublic);
+  const [aiRestoreOpened, { open: openAIRestore, close: closeAIRestore }] = useDisclosure(false);
   const { mainType } = mainSlide(type, isPublic, isPhotoDetailsLoading);
   const { t } = useTranslation();
   // Marking a face the detector missed; the hover box of a listed face would cover the drawing.
@@ -248,6 +252,7 @@ export function ContentViewer(props: ContentViewerProps) {
                   onAfterTrashToggle={handleAfterTrashToggle}
                   beforeTrash={props.beforeTrash}
                   title={props.toolbarTitle}
+                  onOpenAIRestore={aiRestoreConfig?.enabled ? openAIRestore : undefined}
                 />
 
                 <LightboxStage
@@ -345,6 +350,15 @@ export function ContentViewer(props: ContentViewerProps) {
         </Modal.Content>
       </Modal.Root>
       <WallDisplayModal {...wallDisplay.dialog} />
+      {!isPublic && aiRestoreConfig?.enabled && photoDetails && (
+        <AIRestoreModal
+          opened={aiRestoreOpened}
+          onClose={closeAIRestore}
+          photo={photoDetails}
+          config={aiRestoreConfig}
+          onPhotoSelect={onPhotoSelect}
+        />
+      )}
     </LightboxCommandsContext.Provider>
   );
 }

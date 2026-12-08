@@ -3506,6 +3506,27 @@ export async function fetchVaultAlbumItems(client: ApiClient, albumId: number, t
   return parseResponse(S.VaultItem.array(), rows, "vault items");
 }
 
+/**
+ * A random batch of the private space, one album or all of it, skipping the ids the page already
+ * showed so the next batch is new. Trashed items are never drawn.
+ */
+export async function fetchVaultRoam(
+  client: ApiClient,
+  token: string,
+  options: { albumId?: number | null; count?: number; videosOnly?: boolean; exclude?: readonly number[] } = {}
+): Promise<S.VaultItem[]> {
+  const res = await client.request<unknown>(
+    `/vault/roam/${buildQuery({
+      album_id: options.albumId ?? undefined,
+      count: options.count,
+      videos_only: options.videosOnly ? "true" : undefined,
+      exclude: options.exclude,
+    })}`,
+    { method: "GET", headers: vaultHeaders(token) }
+  );
+  return parseResponse(S.VaultItem.array(), res, "vault roam");
+}
+
 /** Copy one file into the vault (optionally into one album and/or library folder). */
 export async function uploadVaultItem(
   client: ApiClient,
@@ -3653,6 +3674,121 @@ export async function fetchIdleSchedule(client: ApiClient): Promise<IdleSchedule
 /** Update smart idle auto-scheduler settings or reset learned activity. */
 export async function updateIdleSchedule(client: ApiClient, patch: IdleSchedulePatch): Promise<IdleScheduleStatus> {
   return client.request<IdleScheduleStatus>("/admin/idle-schedule/", { method: "POST", body: patch });
+}
+
+/* ---- optional ComfyUI AI temporal restoration --------------------------- */
+
+export type AIRestoreConfig = {
+  enabled: boolean;
+  default_resolution: number;
+  default_frames: number;
+  default_fps: number;
+  default_prompt: string;
+  default_negative_prompt: string;
+  comfyui_url?: string;
+  timeout_seconds?: number;
+  workflow_json?: string;
+  default_workflow_template?: string;
+};
+
+export type AIRestoreConfigPatch = {
+  enabled?: boolean;
+  comfyui_url?: string;
+  default_resolution?: number;
+  default_frames?: number;
+  default_fps?: number;
+  default_prompt?: string;
+  default_negative_prompt?: string;
+  timeout_seconds?: number;
+  workflow_json?: string;
+};
+
+export type AIRestoreDevice = {
+  name: string;
+  type: string;
+  vram_total: number;
+  vram_free: number;
+};
+
+export type AIRestoreTestResult = {
+  reachable: boolean;
+  comfyui_version?: string;
+  devices: AIRestoreDevice[];
+  error?: string;
+};
+
+export type AIRestoreRegion = {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+};
+
+export type AIRestoreStartRequest = {
+  image_hash: string;
+  region: AIRestoreRegion;
+  resolution?: number;
+  frames?: number;
+  fps?: number;
+  start_time?: number;
+  prompt?: string;
+  negative_prompt?: string;
+};
+
+export type AIRestoreStartResponse = {
+  status: boolean;
+  job_id: string;
+  job_ids: string[];
+};
+
+export type AIRestoreJobStatus = {
+  job_id: string;
+  finished: boolean;
+  failed: boolean;
+  cancelled: boolean;
+  progress_current: number;
+  progress_target: number;
+  progress_step: string | null;
+  result: {
+    source_image_hash?: string;
+    restored_image_hash?: string | null;
+    output_path?: string;
+    resolution?: number;
+    frames?: number;
+    error?: string;
+  };
+  error?: string | null;
+};
+
+/** Read AI temporal restoration settings (full config for admins, public defaults for users). */
+export async function fetchAIRestoreConfig(client: ApiClient): Promise<AIRestoreConfig> {
+  return client.request<AIRestoreConfig>("/ai-restore/config/", { method: "GET" });
+}
+
+/** Update AI temporal restoration settings (admin only). */
+export async function updateAIRestoreConfig(client: ApiClient, patch: AIRestoreConfigPatch): Promise<AIRestoreConfig> {
+  return client.request<AIRestoreConfig>("/ai-restore/config/", { method: "POST", body: patch });
+}
+
+/** Test connectivity to a ComfyUI server (admin only). */
+export async function testAIRestoreConnection(client: ApiClient, comfyuiUrl?: string): Promise<AIRestoreTestResult> {
+  return client.request<AIRestoreTestResult>("/ai-restore/test/", {
+    method: "POST",
+    body: comfyuiUrl !== undefined ? { comfyui_url: comfyuiUrl } : {},
+  });
+}
+
+/** Start a non-destructive AI temporal restoration job for a photo or video. */
+export async function startAIRestore(
+  client: ApiClient,
+  payload: AIRestoreStartRequest
+): Promise<AIRestoreStartResponse> {
+  return client.request<AIRestoreStartResponse>("/ai-restore/start/", { method: "POST", body: payload });
+}
+
+/** Poll status of an AI temporal restoration job. */
+export async function fetchAIRestoreJobStatus(client: ApiClient, jobId: string): Promise<AIRestoreJobStatus> {
+  return client.request<AIRestoreJobStatus>(`/ai-restore/jobs/${encodeURIComponent(jobId)}/`, { method: "GET" });
 }
 
 /* ---- the library in one flat order -------------------------------------- */

@@ -55,6 +55,7 @@ from api.models import User
 from api.sharing.gallery import gallery_indexable
 from api.views import (
     access,
+    ai_restore,
     album_auto,
     album_collections,
     album_comments,
@@ -814,11 +815,18 @@ urlpatterns = [
     ),
     # The private space: outside the library, gated by its own passphrase.
     path("api/admin/idle-schedule/", idle_schedule.IdleScheduleView.as_view()),
+    path("api/ai-restore/config/", ai_restore.AIRestoreConfigView.as_view()),
+    path("api/ai-restore/test/", ai_restore.AIRestoreTestView.as_view()),
+    path("api/ai-restore/start/", ai_restore.AIRestoreStartView.as_view()),
+    path(
+        "api/ai-restore/jobs/<str:job_id>/", ai_restore.AIRestoreJobStatusView.as_view()
+    ),
     path("api/vault/status/", vault.VaultStatusView.as_view()),
     path("api/vault/passphrase/", vault.VaultPassphraseView.as_view()),
     path("api/vault/unlock/", vault.VaultUnlockView.as_view()),
     path("api/vault/lock/", vault.VaultLockView.as_view()),
     path("api/vault/albums/", vault.VaultAlbumView.as_view()),
+    path("api/vault/roam/", vault.VaultRoamView.as_view()),
     path("api/vault/import/", vault.VaultImportView.as_view()),
     path("api/vault/albums/<int:album_id>/", vault.VaultAlbumDeleteView.as_view()),
     path("api/vault/albums/<int:album_id>/items/", vault.VaultAlbumItemsView.as_view()),

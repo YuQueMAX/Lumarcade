@@ -33,8 +33,8 @@ export type UploadQueue = {
   run: QueueRun;
   /** The worker is running (`run` is not idle). */
   isUploading: boolean;
-  /** Append files to the queue, filed into `album` and `folder` when given, and start uploading if idle. */
-  start: (files: File[], album?: UploadAlbumTarget, folder?: string) => void;
+  /** Append files to the queue, filed into `album`, `folder`, and `targetFolder` when given, and start uploading if idle. */
+  start: (files: File[], album?: UploadAlbumTarget, folder?: string, targetFolder?: string) => void;
   /** Re-queue these items; one not failed or cancelled by now (a second click) is ignored. */
   retry: (ids: readonly string[]) => void;
   /**
@@ -139,9 +139,10 @@ export function useUploadQueue(): UploadQueue {
 
   const userRef = useRef(userSelfDetails);
   userRef.current = userSelfDetails;
-  // The subfolder an upload goes into (1.6.0.51), by item: the queue's rows carry the album only,
-  // and an entry lives until reset() so a retried file goes into the same folder.
+  // The subfolder and optional library folder an upload goes into, by item: the queue's rows carry the album only,
+  // and entries live until reset() so a retried file goes into the same folder.
   const folders = useRef(new Map<string, string>());
+  const targetFolders = useRef(new Map<string, string>());
 
   /** The file in flight is cancelled from cancel() until it ends. */
   const isCancelled = () => store.get().run === "cancelling";
@@ -187,7 +188,12 @@ export function useUploadQueue(): UploadQueue {
    */
   const completeUpload = async (item: UploadItem, fields: Record<string, string>): Promise<Completed> => {
     const folder = folders.current.get(item.id);
-    const form = folder ? { ...fields, folder } : fields;
+    const targetFolder = targetFolders.current.get(item.id);
+    const form = {
+      ...fields,
+      ...(folder ? { folder } : {}),
+      ...(targetFolder ? { target_folder: targetFolder } : {}),
+    };
     if (!item.album) return { answer: await complete(form) };
     try {
       return { answer: await complete(form, item.album.id) };
@@ -264,10 +270,11 @@ export function useUploadQueue(): UploadQueue {
     }
   };
 
-  const start = (files: File[], album?: UploadAlbumTarget, folder?: string) => {
+  const start = (files: File[], album?: UploadAlbumTarget, folder?: string, targetFolder?: string) => {
     const added = files.map(file => {
       const id = newId();
       if (folder) folders.current.set(id, folder);
+      if (targetFolder) targetFolders.current.set(id, targetFolder);
       return { id, file, status: "pending" as const, progress: 0, album };
     });
     dispatch({ type: "added", items: added });
@@ -283,6 +290,7 @@ export function useUploadQueue(): UploadQueue {
 
   const reset = () => {
     folders.current.clear();
+    targetFolders.current.clear();
     dispatch({ type: "reset" });
   };
 

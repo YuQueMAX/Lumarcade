@@ -11,15 +11,16 @@ type Props = Readonly<{
   selected: boolean;
   selectionMode: boolean;
   previewing: boolean;
-  onPreviewStart: (id: number) => void;
-  onPreviewStop: (id: number) => void;
-  onToggleSelect: (id: number) => void;
+  onPreviewStart?: (id: number) => void;
+  onPreviewStop?: (id: number) => void;
+  onToggleSelect?: (id: number) => void;
   onOpen: () => void;
 }>;
 
 /**
  * Native-style 1:1 square tile for the private space: edge-to-edge still, hover/two-step-tap
- * video preview, and top-left circular selection control.
+ * video preview, and top-left circular selection control. Without the interaction callbacks it is
+ * a tile for looking at only, which is what the roam shows.
  */
 export function VaultItemTile({
   item,
@@ -45,7 +46,7 @@ export function VaultItemTile({
   );
 
   const handleMouseEnter = () => {
-    if (!isVideo || selectionMode) return;
+    if (!isVideo || selectionMode || !onPreviewStart) return;
     if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current);
     hoverTimerRef.current = setTimeout(() => onPreviewStart(item.id), HOVER_DELAY_MS);
   };
@@ -55,7 +56,7 @@ export function VaultItemTile({
       clearTimeout(hoverTimerRef.current);
       hoverTimerRef.current = null;
     }
-    if (previewing) onPreviewStop(item.id);
+    if (previewing) onPreviewStop?.(item.id);
   };
 
   const handlePointerDown = (event: React.PointerEvent) => {
@@ -64,11 +65,11 @@ export function VaultItemTile({
 
   const handleClick = () => {
     if (selectionMode) {
-      onToggleSelect(item.id);
+      onToggleSelect?.(item.id);
       return;
     }
     // Touch two-step tap: first tap previews inline, second tap opens lightbox.
-    if (isVideo && lastPointerTypeRef.current !== "mouse" && !previewing) {
+    if (isVideo && lastPointerTypeRef.current !== "mouse" && !previewing && onPreviewStart) {
       onPreviewStart(item.id);
       return;
     }
@@ -105,20 +106,22 @@ export function VaultItemTile({
           </span>
         ) : null}
       </button>
-      <button
-        type="button"
-        className={`${classes.selectBtn} ${selectionMode ? classes.selectBtnVisible : ""} ${
-          selected ? classes.selectBtnChecked : ""
-        }`}
-        aria-label={selected ? t("vault.deselect") : t("vault.select")}
-        aria-pressed={selected}
-        onClick={event => {
-          event.stopPropagation();
-          onToggleSelect(item.id);
-        }}
-      >
-        {selected ? <Check size={14} stroke={2.5} /> : null}
-      </button>
+      {onToggleSelect ? (
+        <button
+          type="button"
+          className={`${classes.selectBtn} ${selectionMode ? classes.selectBtnVisible : ""} ${
+            selected ? classes.selectBtnChecked : ""
+          }`}
+          aria-label={selected ? t("vault.deselect") : t("vault.select")}
+          aria-pressed={selected}
+          onClick={event => {
+            event.stopPropagation();
+            onToggleSelect(item.id);
+          }}
+        >
+          {selected ? <Check size={14} stroke={2.5} /> : null}
+        </button>
+      ) : null}
     </div>
   );
 }

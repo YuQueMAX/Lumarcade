@@ -1,12 +1,9 @@
 import type { VaultItem } from "@librephotos/api-client";
 import { ActionIcon, Box, Button, Group, Modal, Text } from "@mantine/core";
-import { useMediaQuery } from "@mantine/hooks";
 import {
   IconX as Close,
   IconLogout as MoveOut,
   IconChevronRight as Next,
-  IconPhoto as Photo,
-  IconPlayerPlayFilled as Play,
   IconChevronLeft as Previous,
   IconRestore as Restore,
   IconTrash as Trash,
@@ -14,12 +11,12 @@ import {
 import React, { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ICON_SIZE } from "../../uiConstants";
+import { useVaultPlayback } from "./useVaultPlayback";
 import classes from "./VaultViewer.module.css";
+import { VaultViewerStrip } from "./VaultViewerStrip";
 
 const SWIPE_THRESHOLD_PX = 55;
 const DISMISS_THRESHOLD_PX = 100;
-const DESKTOP_STRIP_COUNT = 7;
-const MOBILE_STRIP_COUNT = 5;
 
 type Props = Readonly<{
   items: VaultItem[];
@@ -27,26 +24,20 @@ type Props = Readonly<{
   inTrash?: boolean;
   onClose: () => void;
   onIndex: (index: number) => void;
-  onDelete: (item: VaultItem) => void;
+  onDelete?: (item: VaultItem) => void;
   onMoveOut?: (item: VaultItem) => void;
   onRestore?: (item: VaultItem) => void;
   deleting: boolean;
+  /** Continuous play: a photo moves on when its time is up, a video when it ends. */
+  playing: boolean;
+  onPlayingChange: (playing: boolean) => void;
+  secondsPerItem: number;
 }>;
-
-function visibleStripIndices(total: number, current: number, maxCount: number): number[] {
-  if (total <= 1) return [];
-  const count = Math.min(total, maxCount);
-  const half = Math.floor(count / 2);
-  let start = current - half;
-  if (start < 0) start = 0;
-  if (start + count > total) start = total - count;
-  return Array.from({ length: count }, (_, offset) => start + offset);
-}
 
 /**
  * Full-screen native-style lightbox for the private space: streams from signed URLs, supports
- * keyboard & swipe navigation, pull-down-to-close, a 7/5-item bottom thumbnail strip, and
- * confirmed deletion.
+ * keyboard & swipe navigation, pull-down-to-close, a 7/5-item bottom thumbnail strip, confirmed
+ * deletion, and continuous play that wraps around the list.
  */
 export function VaultViewer({
   items,
@@ -58,14 +49,30 @@ export function VaultViewer({
   onMoveOut,
   onRestore,
   deleting,
+  playing,
+  onPlayingChange,
+  secondsPerItem,
 }: Props) {
   const { t } = useTranslation();
-  const isPhone = useMediaQuery("(max-width: 767px)");
   const [confirming, setConfirming] = useState(false);
   const [failed, setFailed] = useState(false);
   const [drag, setDrag] = useState<{ x: number; y: number } | null>(null);
   const touchStartRef = useRef<{ x: number; y: number; axis: "x" | "y" | null } | null>(null);
   const item = items[index];
+  const isVideo = item?.media_type === "video";
+  const continuous = playing && !confirming;
+
+  const advance = () => {
+    if (items.length > 0) onIndex((index + 1) % items.length);
+  };
+
+  useVaultPlayback({
+    playing: continuous,
+    isVideo,
+    seconds: secondsPerItem,
+    itemId: item?.id ?? 0,
+    onAdvance: advance,
+  });
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -85,7 +92,6 @@ export function VaultViewer({
   if (!item) return null;
   const hasPrevious = index > 0;
   const hasNext = index < items.length - 1;
-  const stripIndices = visibleStripIndices(items.length, index, isPhone ? MOBILE_STRIP_COUNT : DESKTOP_STRIP_COUNT);
 
   const handleTouchStart = (event: React.TouchEvent) => {
     if (event.touches.length !== 1) return;
@@ -131,15 +137,7 @@ export function VaultViewer({
     : undefined;
 
   return (
-    <Modal
-      opened
-      onClose={onClose}
-      fullScreen
-      padding={0}
-      withCloseButton={false}
-      aria-label={t("vault.viewer")}
-      styles={{ content: { background: "#000" } }}
-    >
+    <Modal opened onClose={onClose} fullScreen padding={0} withCloseButton={false} aria-label={t("vault.viewer")}>
       <div className={classes.modalBody}>
         <Box className={classes.topBar}>
           <Text fw={500} size="sm" lineClamp={1} title={item.name} className={classes.name}>
@@ -173,15 +171,17 @@ export function VaultViewer({
                 {t("vault.moveOut")}
               </Button>
             ) : null}
-            <Button
-              variant="subtle"
-              color="red"
-              size="compact-sm"
-              leftSection={<Trash size={ICON_SIZE.menu} />}
-              onClick={() => setConfirming(true)}
-            >
-              {inTrash ? t("vault.purge") : t("delete")}
-            </Button>
+            {onDelete ? (
+              <Button
+                variant="subtle"
+                color="red"
+                size="compact-sm"
+                leftSection={<Trash size={ICON_SIZE.menu} />}
+                onClick={() => setConfirming(true)}
+              >
+                {inTrash ? t("vault.purge") : t("delete")}
+              </Button>
+            ) : null}
             <ActionIcon variant="subtle" color="gray" aria-label={t("close")} onClick={onClose}>
               <Close size={ICON_SIZE.toolbar} />
             </ActionIcon>
@@ -209,6 +209,9 @@ export function VaultViewer({
                 playsInline
                 preload="metadata"
                 onError={() => setFailed(true)}
+                onEnded={() => {
+                  if (continuous) advance();
+                }}
               />
             ) : (
               <img
@@ -249,7 +252,7 @@ export function VaultViewer({
         </Box>
 
         <Box className={classes.bottomBar}>
-          {confirming ? (
+          {confirming && onDelete ? (
             <div className={classes.confirmBar}>
               <Text size="sm" c="white">
                 {inTrash ? t("vault.purgeConfirm") : t("vault.moveToTrash")}
@@ -263,32 +266,15 @@ export function VaultViewer({
                 </Button>
               </Group>
             </div>
-          ) : stripIndices.length > 0 ? (
-            <div className={classes.strip} role="tablist" aria-label={t("vault.viewer")}>
-              {stripIndices.map(targetIdx => {
-                const thumbItem = items[targetIdx];
-                if (!thumbItem) return null;
-                const active = targetIdx === index;
-                return (
-                  <button
-                    key={thumbItem.id}
-                    type="button"
-                    className={`${classes.thumbBtn} ${active ? classes.thumbBtnActive : ""}`}
-                    onClick={() => onIndex(targetIdx)}
-                    aria-label={thumbItem.name}
-                    aria-current={active ? "true" : undefined}
-                  >
-                    {thumbItem.thumb_url ? (
-                      <img src={thumbItem.thumb_url} alt="" className={classes.thumbImg} loading="lazy" />
-                    ) : (
-                      <Photo size={18} color="#999" />
-                    )}
-                    {thumbItem.media_type === "video" ? <Play size={12} className={classes.thumbPlay} /> : null}
-                  </button>
-                );
-              })}
-            </div>
-          ) : null}
+          ) : (
+            <VaultViewerStrip
+              items={items}
+              index={index}
+              playing={playing}
+              onIndex={onIndex}
+              onPlayingChange={onPlayingChange}
+            />
+          )}
         </Box>
       </div>
     </Modal>

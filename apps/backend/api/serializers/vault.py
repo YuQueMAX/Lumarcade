@@ -6,7 +6,7 @@ from typing import Any
 
 from rest_framework import serializers
 
-from api.drf.params import required_string
+from api.drf.params import ClampedIntegerField, required_string
 from api.vault.models import VaultItem
 from api.vault.unlock import MIN_PASSPHRASE_LENGTH
 
@@ -65,6 +65,29 @@ class VaultAlbumResponse(serializers.Serializer[Any]):
     title = serializers.CharField()
     item_count = serializers.IntegerField()
     created_at = serializers.DateTimeField()
+
+
+class VaultRoamQuery(serializers.Serializer[Any]):
+    """What ``/api/vault/roam/`` takes: how many, from which album, and what to skip."""
+
+    count = ClampedIntegerField(
+        default=10,
+        lowest=1,
+        highest=50,
+        help_text="How many items to draw (default 10, at most 50).",
+    )
+    album_id = serializers.IntegerField(
+        required=False,
+        allow_null=True,
+        help_text="Draw only from this album; absent or null draws from the whole space.",
+    )
+    videos_only = serializers.BooleanField(default=False, help_text="Draw only videos.")
+    exclude = serializers.ListField(
+        child=serializers.IntegerField(),
+        default=list,
+        allow_empty=True,
+        help_text="Ids the page already showed, so the next batch is new.",
+    )
 
 
 class VaultMediaQuery(serializers.Serializer[Any]):

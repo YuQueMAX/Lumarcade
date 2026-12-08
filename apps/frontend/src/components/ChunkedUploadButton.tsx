@@ -1,32 +1,23 @@
 import { ActionIcon, Indicator, Tooltip } from "@mantine/core";
+import { useDisclosure } from "@mantine/hooks";
 import { IconUpload as Upload } from "@tabler/icons-react";
 import React from "react";
-import { useDropzone } from "react-dropzone";
 import { useTranslation } from "react-i18next";
 import { useUpload } from "./upload";
-import { UPLOAD_ACCEPT } from "./upload/uploadAccept";
+import { LibraryUploadModal } from "./upload/LibraryUploadModal";
 import { useCanUpload } from "./upload/useCanUpload";
 
 /**
- * The header's upload tile: opens the file picker. Dropped files are taken
- * anywhere in the app by `UploadDropTarget`, which also keeps a drop from
+ * The header's upload tile: opens the upload modal where the user picks files/folders and destination.
+ * Dropped files are taken anywhere in the app by `UploadDropTarget`, which also keeps a drop from
  * opening the file in the tab.
  */
 export function ChunkedUploadButton() {
   const { t } = useTranslation();
   const availability = useCanUpload();
-  const { start, isUploading } = useUpload();
+  const { isUploading } = useUpload();
+  const [opened, { open, close }] = useDisclosure(false);
   const ready = availability === "ready";
-
-  const { getInputProps, open } = useDropzone({
-    accept: UPLOAD_ACCEPT,
-    noDrag: true,
-    noClick: true,
-    noKeyboard: true,
-    preventDropOnDocument: false,
-    onDrop: files => start(files),
-    disabled: !ready,
-  });
 
   if (availability === "off") {
     return null;
@@ -34,7 +25,6 @@ export function ChunkedUploadButton() {
 
   const uploadContent = (
     <div style={{ alignItems: "center", display: "flex" }}>
-      <input {...getInputProps()} data-testid="upload-input" />
       {/* Same round 36px button and 20px glyph as the colour scheme toggle beside it.
           A block Indicator gave the button a line box that lifted it ~2px. */}
       <Indicator processing disabled={!isUploading} size={8} offset={3} style={{ display: "flex" }}>
@@ -51,6 +41,7 @@ export function ChunkedUploadButton() {
           <Upload size={20} stroke={1.75} />
         </ActionIcon>
       </Indicator>
+      {ready && <LibraryUploadModal opened={opened} onClose={close} />}
     </div>
   );
 

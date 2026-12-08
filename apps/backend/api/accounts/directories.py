@@ -16,7 +16,7 @@ from django.conf import settings
 from rest_framework.exceptions import ValidationError
 
 from api.models import LibraryFolder, User
-from api.photos.paths import is_valid_path
+from api.photos.paths import is_in_allowed_roots, is_valid_path
 
 logger = logging.getLogger(__name__)
 
@@ -152,7 +152,7 @@ def normalize_scan_directory(
 
     abs_scan_directory = os.path.abspath(scan_directory)
 
-    if not is_valid_path(abs_scan_directory, settings.DATA_ROOT):
+    if not is_in_allowed_roots(abs_scan_directory):
         raise ValidationError(f"{label} must be inside the data root.")
 
     if not os.path.exists(abs_scan_directory):
@@ -186,7 +186,7 @@ def normalize_library_folder(path: str, user: User) -> str:
         raise ValidationError(
             {"path": f"A library has at most {MAX_LIBRARY_FOLDERS} further folders."}
         )
-    if not is_valid_path(abs_path, settings.DATA_ROOT):
+    if not is_in_allowed_roots(abs_path):
         raise ValidationError({"path": f"{label} must be inside the data root."})
     if not os.path.isdir(abs_path):
         raise ValidationError({"path": f"{label} does not exist."})

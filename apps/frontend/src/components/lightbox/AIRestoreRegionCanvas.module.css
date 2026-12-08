@@ -1,0 +1,33 @@
+.container {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--mantine-color-dark-8);
+}
+
+.media {
+  display: block;
+  max-width: 100%;
+  max-height: 52vh;
+  object-fit: contain;
+  user-select: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.selectionBox {
+  position: absolute;
+  border: 2px solid var(--mantine-primary-color-4);
+  background: var(--app-scrim-white-12);
+  box-shadow: 0 0 0 9999px var(--app-scrim-black-35);
+  pointer-events: none;
+}

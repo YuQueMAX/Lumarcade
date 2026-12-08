@@ -47,6 +47,8 @@ from api.models import LongRunningJob, Photo
 from api.models.album_user import AlbumUser
 from api.models.user import User
 from api.photos.media_files import calculate_hash
+from api.photos.paths import is_valid_path, library_roots
+from api.serving.directory_tree import resolves_inside
 from api.serializers.job import with_job_relations
 from api.serializers.upload import (
     UploadCompleteRequest,
@@ -406,18 +408,19 @@ class UploadPhotosChunkedComplete(UploaderScopedMixin, ChunkedUploadCompleteView
         filename: str,
         image_hash: str,
         folder: str = "",
+        upload_dir: str = "",
     ) -> str:
         """Destination for the upload, or "" when it is a known duplicate.
 
         ``folder`` is the subfolder the person picked (1.6.0.51), relative to
-        the upload root; empty keeps the per-device folder as before.
+        ``upload_dir`` (or the upload root); empty keeps the per-device folder.
         """
         if Photo.objects.owned_by(user).holding_content(image_hash).exists():
             logger.info("Photo %s duplicated with hash %s ", filename, image_hash)
             return ""
 
-        upload_dir = os.path.join(user.upload_root(), folder or device)
-        photo_path = os.path.join(upload_dir, filename)
+        dest_dir = upload_dir or os.path.join(user.upload_root(), folder or device)
+        photo_path = os.path.join(dest_dir, filename)
         if not os.path.exists(photo_path):
             return photo_path
 
@@ -428,7 +431,7 @@ class UploadPhotosChunkedComplete(UploaderScopedMixin, ChunkedUploadCompleteView
 
         file_name, file_name_extension = os.path.splitext(os.path.basename(filename))
         return os.path.join(
-            upload_dir, file_name + "_" + image_hash + file_name_extension
+            dest_dir, file_name + "_" + image_hash + file_name_extension
         )
 
     def import_photo(
@@ -524,13 +527,29 @@ class UploadPhotosChunkedComplete(UploaderScopedMixin, ChunkedUploadCompleteView
         if folder.startswith("."):
             folder = ""
 
-        os.makedirs(os.path.join(user.upload_root(), folder or device), exist_ok=True)
+        raw_target = str(request.POST.get("target_folder") or "").strip()
+        if raw_target:
+            abs_target = os.path.normpath(os.path.abspath(raw_target))
+            roots = library_roots(user)
+            if not any(
+                is_valid_path(abs_target, root) and resolves_inside(abs_target, root)
+                for root in roots
+            ):
+                self.delete_chunked_upload(request, uploaded_file)
+                raise _bad_request("Target folder must be inside your library folders.")
+            upload_dir = os.path.join(abs_target, folder) if folder else abs_target
+        else:
+            upload_dir = os.path.join(user.upload_root(), folder or device)
+
+        os.makedirs(upload_dir, exist_ok=True)
 
         # Hashed and copied from the staged file on disk: read into memory,
         # a large video cost the web worker its whole size in RAM.
         staged_path = _staged_path(uploaded_file)
         image_hash = calculate_hash(user, staged_path)
-        photo_path = self.target_path(user, device, filename, image_hash, folder)
+        photo_path = self.target_path(
+            user, device, filename, image_hash, folder, upload_dir=upload_dir
+        )
 
         if not photo_path:
             return self.answer_duplicate(

@@ -2,7 +2,7 @@
 
 import logging
 import os
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from typing import TypedDict
 
 from rest_framework.exceptions import ValidationError
@@ -122,24 +122,24 @@ def resolves_inside(path: str, root: str) -> bool:
     return real_path.startswith(prefix)
 
 
-def create_folder(parent: str, name: str, data_root: str) -> str:
+def create_folder(parent: str, name: str, data_root: str | Sequence[str]) -> str:
     """Make the folder ``name`` in ``parent`` for the folder picker (#2035).
 
-    ``parent`` has to be an existing folder inside ``data_root``, as written
-    and with its symlinks followed, so a link cannot point the new folder
-    outside. Returns the new folder's path, spelled like ``parent`` (not
-    normalised: the picker's tree spells paths from the data root as
-    configured, and finds the new folder by that spelling). A 400 for a
-    bad name or parent or a folder the server may not write to, a 409 when
+    ``parent`` has to be an existing folder inside ``data_root`` (or one of the
+    allowed roots), as written and with its symlinks followed, so a link cannot
+    point the new folder outside. Returns the new folder's path, spelled like
+    ``parent`` (not normalised: the picker's tree spells paths from the data
+    root as configured, and finds the new folder by that spelling). A 400 for
+    a bad name or parent or a folder the server may not write to, a 409 when
     the name is taken.
     """
     problem = folder_name_problem(name)
     if problem is not None:
         raise ValidationError({"name": problem}, code="invalid_folder_name")
-    inside = (
-        os.path.isabs(parent)
-        and is_valid_path(parent, data_root)
-        and resolves_inside(parent, data_root)
+    roots = [data_root] if isinstance(data_root, str) else list(data_root)
+    inside = os.path.isabs(parent) and any(
+        is_valid_path(parent, root) and resolves_inside(parent, root)
+        for root in roots
     )
     if not inside or not os.path.isdir(parent):
         raise ValidationError(

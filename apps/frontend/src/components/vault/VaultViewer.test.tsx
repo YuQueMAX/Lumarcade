@@ -57,25 +57,46 @@ afterEach(async () => {
   container = undefined;
 });
 
-async function render(items: VaultItem[], index: number, deleting = false) {
+const onPlayingChange = vi.fn<(playing: boolean) => void>();
+
+function element(items: VaultItem[], index: number, deleting: boolean, playing: boolean) {
+  return (
+    <MantineProvider env="test">
+      <VaultViewer
+        items={items}
+        index={index}
+        onClose={onClose}
+        onIndex={onIndex}
+        onDelete={onDelete}
+        deleting={deleting}
+        playing={playing}
+        onPlayingChange={onPlayingChange}
+        secondsPerItem={5}
+      />
+    </MantineProvider>
+  );
+}
+
+async function render(items: VaultItem[], index: number, deleting = false, playing = false) {
   container = document.createElement("div");
   document.body.appendChild(container);
   root = createRoot(container);
   await act(async () => {
-    root?.render(
-      <MantineProvider env="test">
-        <VaultViewer
-          items={items}
-          index={index}
-          onClose={onClose}
-          onIndex={onIndex}
-          onDelete={onDelete}
-          deleting={deleting}
-        />
-      </MantineProvider>
-    );
+    root?.render(element(items, index, deleting, playing));
   });
   return container;
+}
+
+async function replace(items: VaultItem[], index: number, playing: boolean) {
+  await act(async () => {
+    root?.render(element(items, index, false, playing));
+  });
+}
+
+async function click(view: ParentNode, label: string) {
+  await act(async () =>
+    defined(view.querySelector(`[aria-label="${label}"]`)).dispatchEvent(new MouseEvent("click", { bubbles: true }))
+  );
 }
 
 describe("VaultViewer", () => {
@@ -128,5 +149,51 @@ describe("VaultViewer", () => {
       defined(view.querySelector('[aria-label="Close"]')).dispatchEvent(new MouseEvent("click", { bubbles: true }))
     );
     expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it("starts continuous play from its own control", async () => {
+    const view = await render([item(1), item(2)], 0);
+    await click(view, "Play all");
+    expect(onPlayingChange).toHaveBeenLastCalledWith(true);
+  });
+
+  it("pauses continuous play from the same control", async () => {
+    const view = await render([item(1), item(2)], 0, false, true);
+    await click(view, "Pause");
+    expect(onPlayingChange).toHaveBeenLastCalledWith(false);
+  });
+
+  it("moves on when a photo's time is up, and wraps after the last one", async () => {
+    await render([item(1), item(2)], 0);
+    vi.useFakeTimers();
+    try {
+      await replace([item(1), item(2)], 0, true);
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(5000);
+      });
+      expect(onIndex).toHaveBeenLastCalledWith(1);
+
+      await replace([item(1), item(2)], 1, true);
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(5000);
+      });
+      expect(onIndex).toHaveBeenLastCalledWith(0);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("leaves a video to its own ending instead of a timer", async () => {
+    await render([item(3, "video"), item(4)], 0);
+    vi.useFakeTimers();
+    try {
+      await replace([item(3, "video"), item(4)], 0, true);
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(20_000);
+      });
+      expect(onIndex).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

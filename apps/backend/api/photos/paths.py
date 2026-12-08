@@ -139,6 +139,24 @@ def _is_within(path: str, root_path: str, pathmod: ModuleType) -> bool:
     return abs_path.startswith(root_prefix)
 
 
+def allowed_directory_roots() -> list[str]:
+    """Roots the folder picker and scan-directory validation accept.
+
+    On a server this is ``[settings.DATA_ROOT]``. On Windows desktop builds
+    (``standalone.py``), ``DIRECTORY_PICKER_ROOTS`` includes every mounted
+    drive so libraries on D:/E:/G: drives are selectable without junctions.
+    """
+    configured = [
+        root for root in (getattr(settings, "DIRECTORY_PICKER_ROOTS", ()) or ()) if root
+    ]
+    return configured or [settings.DATA_ROOT]
+
+
+def is_in_allowed_roots(path: str) -> bool:
+    """Whether ``path`` is inside ``DATA_ROOT`` or any configured picker root."""
+    return any(is_valid_path(path, root) for root in allowed_directory_roots())
+
+
 def path_label(path: str, root_path: str | None) -> str:
     """*path* as the owner sees it: below their library folder, else the file name.
 

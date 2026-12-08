@@ -4,6 +4,7 @@ import {
   IconInfoCircle as InfoCircle,
   IconInfoCircleFilled as InfoCircleFilled,
   IconPlayerPause as Pause,
+  IconSparkles as Sparkles,
 } from "@tabler/icons-react";
 import React, { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
@@ -132,6 +133,7 @@ export function LightboxControls({
   beforeTrash,
   panorama,
   title,
+  onOpenAIRestore,
 }: LightboxControlsProps) {
   const { t } = useTranslation();
   const compact = useCompactViewer();
@@ -217,6 +219,11 @@ export function LightboxControls({
           )}
           {!compact && share}
           {!compact && edit}
+          {ownPhoto && onOpenAIRestore && (
+            <LightboxToolbarButton label={t("airestore.toolbarButton")} onClick={onOpenAIRestore}>
+              <Sparkles size={TOOLBAR_ICON_SIZE} />
+            </LightboxToolbarButton>
+          )}
           {ownPhoto && <LightboxRating actions={actions} />}
           {!compact && info}
           {!compact && trash}

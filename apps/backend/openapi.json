@@ -1,9 +1,9 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "LibrePhotos API",
+    "title": "Lumarcade API",
     "version": "1.0.0",
-    "description": "The REST API of the LibrePhotos backend, used by the web app and the mobile app. Generated from the DRF serializers and views; packages/api-client checks its zod schemas against it."
+    "description": "The REST API of the Lumarcade backend, used by the web app and the mobile app. Generated from the DRF serializers and views; packages/api-client checks its zod schemas against it."
   },
   "paths": {
     "/api/access/": {
@@ -80,6 +80,164 @@
               }
             },
             "description": ""
+          }
+        }
+      }
+    },
+    "/api/admin/idle-schedule/": {
+      "get": {
+        "operationId": "api_admin_idle_schedule_retrieve",
+        "tags": [
+          "api"
+        ],
+        "security": [
+          {
+            "jwtAuth": []
+          },
+          {
+            "basicAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        }
+      },
+      "post": {
+        "operationId": "api_admin_idle_schedule_create",
+        "tags": [
+          "api"
+        ],
+        "security": [
+          {
+            "jwtAuth": []
+          },
+          {
+            "basicAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        }
+      }
+    },
+    "/api/ai-restore/config/": {
+      "get": {
+        "operationId": "api_ai_restore_config_retrieve",
+        "description": "Read or update ComfyUI AI restoration settings.",
+        "tags": [
+          "api"
+        ],
+        "security": [
+          {
+            "jwtAuth": []
+          },
+          {
+            "basicAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        }
+      },
+      "post": {
+        "operationId": "api_ai_restore_config_create",
+        "description": "Read or update ComfyUI AI restoration settings.",
+        "tags": [
+          "api"
+        ],
+        "security": [
+          {
+            "jwtAuth": []
+          },
+          {
+            "basicAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        }
+      }
+    },
+    "/api/ai-restore/jobs/{job_id}/": {
+      "get": {
+        "operationId": "api_ai_restore_jobs_retrieve",
+        "description": "Poll progress and result of a user's AI restoration job.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "tags": [
+          "api"
+        ],
+        "security": [
+          {
+            "jwtAuth": []
+          },
+          {
+            "basicAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        }
+      }
+    },
+    "/api/ai-restore/start/": {
+      "post": {
+        "operationId": "api_ai_restore_start_create",
+        "description": "Queue a non-destructive AI temporal restoration job for a photo or video.",
+        "tags": [
+          "api"
+        ],
+        "security": [
+          {
+            "jwtAuth": []
+          },
+          {
+            "basicAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        }
+      }
+    },
+    "/api/ai-restore/test/": {
+      "post": {
+        "operationId": "api_ai_restore_test_create",
+        "description": "Check connectivity and GPU stats of a ComfyUI server.",
+        "tags": [
+          "api"
+        ],
+        "security": [
+          {
+            "jwtAuth": []
+          },
+          {
+            "basicAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "No response body"
           }
         }
       }
@@ -11782,6 +11940,14 @@
               "type": "integer"
             },
             "description": "How many to draw (default 5)"
+          },
+          {
+            "in": "query",
+            "name": "orientation",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter by orientation: all (default), portrait, or landscape"
           }
         ],
         "tags": [
@@ -13040,7 +13206,7 @@
     "/api/photosedit/rotate/": {
       "post": {
         "operationId": "api_photosedit_rotate_create",
-        "description": "Non-destructive photo rotation.\n\nApplies a counter-clockwise rotation (and optional horizontal flip) to a photo by\nupdating the ``local_orientation`` field and regenerating thumbnails.\nThe original file is never modified unless the user has opted into\n``save_metadata_to_disk``: then the orientation is also written to the\nXMP sidecar, or into a JPEG, PNG, TIFF or WebP original (never into HEIC,\nAVIF or RAW).\n\n**Request body (JSON)**::\n\n    {\n        \"image_hash\": \"<md5-hash>\",   // required\n        \"angle\": 90,                  // degrees CCW, must be multiple of 90\n        \"flip_horizontal\": false      // optional, default false\n    }\n\nA positive ``angle`` turns the photo counter-clockwise as LibrePhotos shows\nit, a negative one clockwise: ``90`` turns it left, ``-90`` turns it right\n(the web app's clockwise button sends ``-90``). Each call composes on top of\nthe photo's current rotation (#2595).\n\n**Response**::\n\n    {\n        \"status\": true,\n        \"image_hash\": \"<md5-hash>\",\n        \"local_orientation\": 6,          // new orientation code (1–8), see below\n        \"last_modified\": \"2024-01-01T00:00:00Z\",  // for client cache-busting\n        \"write_error\": null  // why the file or sidecar was not written\n    }\n\n``local_orientation`` numbers the turn like EXIF Orientation, but 6 and 8\nrender swapped: 6 is a quarter turn counter-clockwise, 8 clockwise.\nTreat it as opaque; the thumbnails already show it.",
+        "description": "Non-destructive photo rotation.\n\nApplies a counter-clockwise rotation (and optional horizontal flip) to a photo by\nupdating the ``local_orientation`` field and regenerating thumbnails.\nThe original file is never modified unless the user has opted into\n``save_metadata_to_disk``: then the orientation is also written to the\nXMP sidecar, or into a JPEG, PNG, TIFF or WebP original (never into HEIC,\nAVIF or RAW).\n\n**Request body (JSON)**::\n\n    {\n        \"image_hash\": \"<md5-hash>\",   // required\n        \"angle\": 90,                  // degrees CCW, must be multiple of 90\n        \"flip_horizontal\": false      // optional, default false\n    }\n\nA positive ``angle`` turns the photo counter-clockwise as Lumarcade shows\nit, a negative one clockwise: ``90`` turns it left, ``-90`` turns it right\n(the web app's clockwise button sends ``-90``). Each call composes on top of\nthe photo's current rotation (#2595).\n\n**Response**::\n\n    {\n        \"status\": true,\n        \"image_hash\": \"<md5-hash>\",\n        \"local_orientation\": 6,          // new orientation code (1–8), see below\n        \"last_modified\": \"2024-01-01T00:00:00Z\",  // for client cache-busting\n        \"write_error\": null  // why the file or sidecar was not written\n    }\n\n``local_orientation`` numbers the turn like EXIF Orientation, but 6 and 8\nrender swapped: 6 is a quarter turn counter-clockwise, 8 clockwise.\nTreat it as opaque; the thumbnails already show it.",
         "tags": [
           "api"
         ],
@@ -16241,7 +16407,7 @@
     "/api/updates/restart/": {
       "post": {
         "operationId": "api_updates_restart_create",
-        "description": "**Restart to update** in the Windows app, once the update is ready:\nLibrePhotos quits, and the new release replaces the program folder and\nstarts (the old one stays as ``librephotos-old``). 409 ``job_running``\nwhile a job runs, unless ``force``.",
+        "description": "**Restart to update** in the Windows app, once the update is ready:\nLumarcade quits, and the new release replaces the program folder and\nstarts (the old one stays as ``librephotos-old``). 409 ``job_running``\nwhile a job runs, unless ``force``.",
         "tags": [
           "api"
         ],
@@ -17541,8 +17707,7 @@
                 "$ref": "#/components/schemas/VaultImportRequestRequest"
               }
             }
-          },
-          "required": true
+          }
         },
         "security": [
           {
@@ -17569,7 +17734,7 @@
     "/api/vault/items/": {
       "get": {
         "operationId": "api_vault_items_retrieve",
-        "description": "Every item of the space, across albums: the \"All\" view (1.6.0.27).",
+        "description": "Every item of the space, across albums: the \"All\" view (1.6.0.27), plus direct upload.",
         "parameters": [
           {
             "in": "header",
@@ -17613,6 +17778,48 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/VaultItemPageResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      },
+      "post": {
+        "operationId": "api_vault_items_create",
+        "description": "Every item of the space, across albums: the \"All\" view (1.6.0.27), plus direct upload.",
+        "tags": [
+          "api"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/VaultDirectUploadRequestRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/VaultDirectUploadRequestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "jwtAuth": []
+          },
+          {
+            "basicAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VaultUploadResponse"
                 }
               }
             },
@@ -17767,6 +17974,153 @@
         }
       }
     },
+    "/api/vault/items/move-out/": {
+      "post": {
+        "operationId": "api_vault_items_move_out_create",
+        "description": "Move vault items back into the main library.",
+        "tags": [
+          "api"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VaultItemIdsRequestRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/VaultItemIdsRequestRequest"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/VaultItemIdsRequestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "jwtAuth": []
+          },
+          {
+            "basicAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VaultMoveOutResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/vault/items/purge/": {
+      "post": {
+        "operationId": "api_vault_items_purge_create",
+        "description": "Permanently delete trashed vault items and their underlying files.",
+        "tags": [
+          "api"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VaultItemIdsRequestRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/VaultItemIdsRequestRequest"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/VaultItemIdsRequestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "jwtAuth": []
+          },
+          {
+            "basicAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VaultPurgeResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/vault/items/trash/": {
+      "post": {
+        "operationId": "api_vault_items_trash_create",
+        "description": "Move vault items into or out of the private space's own trash.",
+        "tags": [
+          "api"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VaultTrashRequestRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/VaultTrashRequestRequest"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/VaultTrashRequestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "jwtAuth": []
+          },
+          {
+            "basicAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VaultTrashResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
     "/api/vault/lock/": {
       "post": {
         "operationId": "api_vault_lock_create",
@@ -17828,6 +18182,86 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/VaultStatusResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/vault/roam/": {
+      "get": {
+        "operationId": "api_vault_roam_list",
+        "description": "A random handful of the private space, to browse without a goal.\n\n``exclude`` carries the ids the page already showed, so \"a new batch\" keeps\nmoving; ``album_id`` narrows the draw to one album, and trashed items are\nnever drawn.",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Vault-Token",
+            "schema": {
+              "type": "string"
+            },
+            "description": "The grant from /api/vault/unlock/."
+          },
+          {
+            "in": "query",
+            "name": "album_id",
+            "schema": {
+              "type": "integer",
+              "nullable": true
+            },
+            "description": "Draw only from this album; absent or null draws from the whole space."
+          },
+          {
+            "in": "query",
+            "name": "count",
+            "schema": {
+              "type": "integer",
+              "default": 10
+            },
+            "description": "How many items to draw (default 10, at most 50)."
+          },
+          {
+            "in": "query",
+            "name": "exclude",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "description": "Ids the page already showed, so the next batch is new."
+          },
+          {
+            "in": "query",
+            "name": "videos_only",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "description": "Draw only videos."
+          }
+        ],
+        "tags": [
+          "api"
+        ],
+        "security": [
+          {
+            "jwtAuth": []
+          },
+          {
+            "basicAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VaultItemResponse"
+                  }
                 }
               }
             },
@@ -18176,7 +18610,7 @@
           "write_error": {
             "type": "string",
             "nullable": true,
-            "description": "Why the edit, saved in LibrePhotos, was not written to the file or its sidecar; null when it was written or writing is off (#2294)"
+            "description": "Why the edit, saved in Lumarcade, was not written to the file or its sidecar; null when it was written or writing is off (#2294)"
           },
           "fitted": {
             "type": "boolean",
@@ -24159,10 +24593,11 @@
       "GridLayoutEnum": {
         "enum": [
           "standard",
-          "compact"
+          "compact",
+          "square"
         ],
         "type": "string",
-        "description": "* `standard` - Standard\n* `compact` - Compact"
+        "description": "* `standard` - Standard\n* `compact` - Compact\n* `square` - Square"
       },
       "GroupStats": {
         "type": "object",
@@ -24626,10 +25061,11 @@
           35,
           36,
           37,
-          38
+          38,
+          39
         ],
         "type": "integer",
-        "description": "* `1` - Scan Photos\n* `2` - Generate Event Albums\n* `3` - Regenerate Event Titles\n* `4` - Train Faces\n* `5` - Delete Missing Photos\n* `7` - Scan Faces\n* `6` - Calculate Clip Embeddings\n* `8` - Find Similar Faces\n* `9` - Download Selected Photos\n* `10` - Download Models\n* `11` - Add Geolocation\n* `12` - Generate Tags\n* `13` - Generate Face Embeddings\n* `14` - Scan Missing Photos\n* `15` - Detect Duplicate Photos\n* `16` - Repair File Variants\n* `17` - Classify Media Categories\n* `18` - Extract Text (OCR)\n* `19` - Probe Videos\n* `20` - Import Uploads\n* `22` - Detect Stacks\n* `23` - Remove Photo Details from Thumbnails\n* `24` - Empty Trash\n* `25` - Generate Captions\n* `26` - Apply Date Rules\n* `27` - Write Metadata to Files\n* `28` - Read Shutter Speeds Again\n* `29` - Look Up Place Names\n* `30` - Move Photos\n* `31` - Deduplicate Faces\n* `32` - Check File Contents\n* `33` - Trash Photos Outside the Library\n* `34` - Make Video Posters\n* `35` - Rename Photos\n* `36` - Repair Turned Faces\n* `37` - Make Photo Placeholders\n* `38` - Remove Small Thumbnails"
+        "description": "* `1` - Scan Photos\n* `2` - Generate Event Albums\n* `3` - Regenerate Event Titles\n* `4` - Train Faces\n* `5` - Delete Missing Photos\n* `7` - Scan Faces\n* `6` - Calculate Clip Embeddings\n* `8` - Find Similar Faces\n* `9` - Download Selected Photos\n* `10` - Download Models\n* `11` - Add Geolocation\n* `12` - Generate Tags\n* `13` - Generate Face Embeddings\n* `14` - Scan Missing Photos\n* `15` - Detect Duplicate Photos\n* `16` - Repair File Variants\n* `17` - Classify Media Categories\n* `18` - Extract Text (OCR)\n* `19` - Probe Videos\n* `20` - Import Uploads\n* `22` - Detect Stacks\n* `23` - Remove Photo Details from Thumbnails\n* `24` - Empty Trash\n* `25` - Generate Captions\n* `26` - Apply Date Rules\n* `27` - Write Metadata to Files\n* `28` - Read Shutter Speeds Again\n* `29` - Look Up Place Names\n* `30` - Move Photos\n* `31` - Deduplicate Faces\n* `32` - Check File Contents\n* `33` - Trash Photos Outside the Library\n* `34` - Make Video Posters\n* `35` - Rename Photos\n* `36` - Repair Turned Faces\n* `37` - Make Photo Placeholders\n* `38` - Remove Small Thumbnails\n* `39` - AI Restore"
       },
       "KeepEnum": {
         "enum": [
@@ -28372,6 +28808,9 @@
           "show_whats_new": {
             "type": "boolean"
           },
+          "show_memories_in_timeline": {
+            "type": "boolean"
+          },
           "support_prompt_seen": {
             "type": "boolean"
           },
@@ -29898,7 +30337,7 @@
             "items": {
               "$ref": "#/components/schemas/RightsFromFileEnum"
             },
-            "description": "The rights fields whose value is the file's, not set in LibrePhotos",
+            "description": "The rights fields whose value is the file's, not set in Lumarcade",
             "readOnly": true
           },
           "source": {
@@ -30237,7 +30676,7 @@
         "properties": {
           "license": {
             "nullable": true,
-            "description": "One of LibrePhotos' licenses; its deed is fixed per license\n\n* `all-rights-reserved` - All rights reserved\n* `cc-by-4.0` - CC BY 4.0\n* `cc-by-sa-4.0` - CC BY-SA 4.0\n* `cc-by-nc-4.0` - CC BY-NC 4.0\n* `cc-by-nc-sa-4.0` - CC BY-NC-SA 4.0\n* `cc-by-nd-4.0` - CC BY-ND 4.0\n* `cc-by-nc-nd-4.0` - CC BY-NC-ND 4.0\n* `cc0-1.0` - CC0 1.0\n* `pdm-1.0` - Public Domain Mark 1.0",
+            "description": "One of Lumarcade's licenses; its deed is fixed per license\n\n* `all-rights-reserved` - All rights reserved\n* `cc-by-4.0` - CC BY 4.0\n* `cc-by-sa-4.0` - CC BY-SA 4.0\n* `cc-by-nc-4.0` - CC BY-NC 4.0\n* `cc-by-nc-sa-4.0` - CC BY-NC-SA 4.0\n* `cc-by-nd-4.0` - CC BY-ND 4.0\n* `cc-by-nc-nd-4.0` - CC BY-NC-ND 4.0\n* `cc0-1.0` - CC0 1.0\n* `pdm-1.0` - Public Domain Mark 1.0",
             "oneOf": [
               {
                 "$ref": "#/components/schemas/PhotoLicenseEnum"
@@ -32044,7 +32483,7 @@
           "write_error": {
             "type": "string",
             "nullable": true,
-            "description": "Why the edit, saved in LibrePhotos, was not written to the file or its sidecar; null when it was written or writing is off (#2294)"
+            "description": "Why the edit, saved in Lumarcade, was not written to the file or its sidecar; null when it was written or writing is off (#2294)"
           }
         },
         "required": [
@@ -32342,7 +32781,7 @@
           "write_error": {
             "type": "string",
             "nullable": true,
-            "description": "Why the edit, saved in LibrePhotos, was not written to the file or its sidecar; null when it was written or writing is off (#2294)"
+            "description": "Why the edit, saved in Lumarcade, was not written to the file or its sidecar; null when it was written or writing is off (#2294)"
           }
         },
         "required": [
@@ -32893,7 +33332,7 @@
           "write_error": {
             "type": "string",
             "nullable": true,
-            "description": "Why the edit, saved in LibrePhotos, was not written to the file or its sidecar; null when it was written or writing is off (#2294)"
+            "description": "Why the edit, saved in Lumarcade, was not written to the file or its sidecar; null when it was written or writing is off (#2294)"
           }
         },
         "required": [
@@ -34394,7 +34833,7 @@
           },
           "support_prompts_enabled": {
             "type": "boolean",
-            "description": "Whether admins are asked once after their library is processed, and at the end of Rewind, to star or sponsor LibrePhotos. Sent to everyone."
+            "description": "Whether admins are asked once after their library is processed, and at the end of Rewind, to star or sponsor Lumarcade. Sent to everyone."
           },
           "rewind_enabled": {
             "type": "boolean",
@@ -34585,7 +35024,7 @@
           },
           "support_prompts_enabled": {
             "type": "boolean",
-            "description": "Ask admins once after their library is processed, and at the end of Rewind, to star or sponsor LibrePhotos."
+            "description": "Ask admins once after their library is processed, and at the end of Rewind, to star or sponsor Lumarcade."
           },
           "rewind_enabled": {
             "type": "boolean",
@@ -36518,6 +36957,9 @@
           "show_whats_new": {
             "type": "boolean"
           },
+          "show_memories_in_timeline": {
+            "type": "boolean"
+          },
           "support_prompt_seen": {
             "type": "boolean"
           },
@@ -36576,6 +37018,7 @@
           "scrubber_style",
           "semantic_search_topk",
           "share_people_names",
+          "show_memories_in_timeline",
           "show_whats_new",
           "skip_raw_files",
           "slideshow_interval",
@@ -36951,25 +37394,51 @@
           "title"
         ]
       },
+      "VaultDirectUploadRequestRequest": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary"
+          }
+        },
+        "required": [
+          "file"
+        ]
+      },
       "VaultImportRequestRequest": {
         "type": "object",
-        "description": "Which photos go into which private-space album (2026-12-04).",
+        "description": "Which photos go into the private space, optionally into one album.\n\nAccepts either ``image_hashes`` or ``select_all`` with ``query`` / ``excluded_hashes``.",
         "properties": {
-          "album_id": {
-            "type": "integer"
+          "select_all": {
+            "type": "boolean",
+            "default": false,
+            "description": "Apply to every photo the query matches"
+          },
+          "query": {
+            "type": "object",
+            "additionalProperties": {},
+            "description": "The photo filter, with select_all"
+          },
+          "excluded_hashes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Photos the query matches that are left out, with select_all"
           },
           "image_hashes": {
             "type": "array",
             "items": {
-              "type": "string",
-              "minLength": 1
-            }
+              "type": "string"
+            },
+            "description": "The photos, without select_all"
+          },
+          "album_id": {
+            "type": "integer",
+            "nullable": true
           }
-        },
-        "required": [
-          "album_id",
-          "image_hashes"
-        ]
+        }
       },
       "VaultImportResponse": {
         "type": "object",
@@ -36988,6 +37457,20 @@
         "required": [
           "imported",
           "skipped"
+        ]
+      },
+      "VaultItemIdsRequestRequest": {
+        "type": "object",
+        "properties": {
+          "item_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          }
+        },
+        "required": [
+          "item_ids"
         ]
       },
       "VaultItemPageResponse": {
@@ -37037,7 +37520,8 @@
             "type": "integer"
           },
           "album_id": {
-            "type": "integer"
+            "type": "integer",
+            "nullable": true
           },
           "name": {
             "type": "string"
@@ -37051,6 +37535,14 @@
           "created_at": {
             "type": "string",
             "format": "date-time"
+          },
+          "trashed_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "has_library_photo": {
+            "type": "boolean"
           },
           "has_thumb": {
             "type": "boolean"
@@ -37067,12 +37559,36 @@
           "album_id",
           "created_at",
           "file_url",
+          "has_library_photo",
           "has_thumb",
           "id",
           "media_type",
           "name",
           "size",
-          "thumb_url"
+          "thumb_url",
+          "trashed_at"
+        ]
+      },
+      "VaultMoveOutResponse": {
+        "type": "object",
+        "properties": {
+          "moved": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "moved"
+        ]
+      },
+      "VaultPurgeResponse": {
+        "type": "object",
+        "properties": {
+          "purged": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "purged"
         ]
       },
       "VaultSetPassphraseRequestRequest": {
@@ -37112,6 +37628,35 @@
           "expires_at",
           "has_passphrase",
           "unlocked"
+        ]
+      },
+      "VaultTrashRequestRequest": {
+        "type": "object",
+        "properties": {
+          "item_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "trashed": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "required": [
+          "item_ids"
+        ]
+      },
+      "VaultTrashResponse": {
+        "type": "object",
+        "properties": {
+          "updated": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "updated"
         ]
       },
       "VaultUnlockRequestRequest": {

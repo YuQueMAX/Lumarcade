@@ -108,3 +108,46 @@ describe("vault list endpoints", () => {
     expect(defined(sent[1]).token).toBe(GRANT);
   });
 });
+
+describe("vault roam", () => {
+  it("draws a batch with the album, the skipped ids, the kind and the grant", async () => {
+    const rows = [item(2)];
+    const sent: { url: string; token: string | null }[] = [];
+    const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      sent.push({
+        url: String(input),
+        token: new Headers(init?.headers).get("x-vault-token"),
+      });
+      return new Response(JSON.stringify(rows), {
+        status: 200,
+        headers: { "content-type": "application/json" },
+      });
+    });
+    const client = createApiClient({
+      baseUrl: "https://demo.example.com",
+      tokens: {
+        getAccessToken: () => FUTURE_JWT,
+        getRefreshToken: () => "r",
+        setAccessToken: () => {},
+        clearTokens: () => {},
+      },
+      fetch: fetchMock,
+    });
+
+    const drawn = await endpoints.fetchVaultRoam(client, GRANT, {
+      albumId: 4,
+      count: 3,
+      videosOnly: true,
+      exclude: [1, 2],
+    });
+
+    expect(drawn.map(row => row.id)).toEqual([2]);
+    const request = defined(sent[0]);
+    expect(request.url).toContain("/vault/roam/?");
+    expect(request.url).toContain("album_id=4");
+    expect(request.url).toContain("count=3");
+    expect(request.url).toContain("videos_only=true");
+    expect(request.url).toContain("exclude=1&exclude=2");
+    expect(request.token).toBe(GRANT);
+  });
+});

@@ -15,4 +15,15 @@
 export * from "./core";
 export * from "./hooks";
 export * from "./polling";
-export type { IdleSchedulePatch, IdleScheduleStatus } from "./endpoints";
+export type {
+  AIRestoreConfig,
+  AIRestoreConfigPatch,
+  AIRestoreDevice,
+  AIRestoreJobStatus,
+  AIRestoreRegion,
+  AIRestoreStartRequest,
+  AIRestoreStartResponse,
+  AIRestoreTestResult,
+  IdleSchedulePatch,
+  IdleScheduleStatus,
+} from "./endpoints";

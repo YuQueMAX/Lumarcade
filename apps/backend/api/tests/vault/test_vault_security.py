@@ -6,6 +6,7 @@ vault is unlocked by POSTing its passphrase exactly as a client does.
 
 from __future__ import annotations
 
+import shutil
 import tempfile
 
 from django.core.files.uploadedfile import SimpleUploadedFile
@@ -28,6 +29,7 @@ class VaultTestCase(APITestCase):
         self.data_root = tempfile.mkdtemp(prefix="vault-test-")
         override = override_settings(BASE_DATA=self.data_root)
         override.enable()
+        self.addCleanup(shutil.rmtree, self.data_root, ignore_errors=True)
         self.addCleanup(override.disable)
         self.user = create_test_user()
         self.other = create_test_user()

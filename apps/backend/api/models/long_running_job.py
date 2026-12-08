@@ -221,6 +221,7 @@ class LongRunningJob(models.Model):
     JOB_REPAIR_TURNED_FACES = 36
     JOB_MAKE_THUMBHASHES = 37
     JOB_REMOVE_SMALL_THUMBNAILS = 38
+    JOB_AI_RESTORE = 39
 
     JOB_TYPES = (
         (JOB_SCAN_PHOTOS, "Scan Photos"),
@@ -260,6 +261,7 @@ class LongRunningJob(models.Model):
         (JOB_REPAIR_TURNED_FACES, "Repair Turned Faces"),
         (JOB_MAKE_THUMBHASHES, "Make Photo Placeholders"),
         (JOB_REMOVE_SMALL_THUMBNAILS, "Remove Small Thumbnails"),
+        (JOB_AI_RESTORE, "AI Restore"),
     )
 
     # The jobs that read the paths of a user's files, and those that change

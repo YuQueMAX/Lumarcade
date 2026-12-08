@@ -1,4 +1,4 @@
-import { albumKeys, endpoints, photoKeys, statsKeys, vaultKeys } from "@librephotos/api-client";
+import { albumKeys, endpoints, photoKeys, statsKeys, vaultKeys, vaultRoamKeys } from "@librephotos/api-client";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { vaultUploadConcurrencyForTier } from "../../util/performanceTier";
 import { apiClient } from "../api";
@@ -46,6 +46,19 @@ export const useVaultTrashedItemsQuery = (grant: string) =>
     queryKey: vaultKeys.trashedItems(grant),
     queryFn: () => endpoints.fetchVaultTrashedItems(apiClient, grant),
     enabled: grant !== "",
+  });
+
+/**
+ * A random batch of the space, or of one album. A batch is a snapshot: opening the roam draws
+ * one, "a new batch" is a new key, and an invalidation elsewhere never redraws what is on screen.
+ */
+export const useVaultRoamQuery = (albumId: number | null, exclude: number[], grant: string) =>
+  useQuery({
+    queryKey: vaultRoamKeys.batch(grant, albumId, exclude),
+    queryFn: () => endpoints.fetchVaultRoam(apiClient, grant, { albumId, exclude }),
+    enabled: grant !== "",
+    refetchOnMount: "always",
+    refetchOnWindowFocus: false,
   });
 
 function useRefreshVault() {
