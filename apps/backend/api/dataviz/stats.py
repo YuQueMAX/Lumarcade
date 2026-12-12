@@ -356,7 +356,7 @@ def get_count_stats(user: User) -> dict[str, int]:
 
 def get_photo_month_counts(user: User) -> list[dict[str, str | int]]:
     counts = (
-        Photo.objects.owned_by(user)
+        Photo.visible.visible_to(user)
         .exclude(exif_timestamp=None)
         .annotate(month=TruncMonth("exif_timestamp"))
         .values("month")
@@ -476,9 +476,9 @@ def get_searchterms_wordcloud(user: User) -> dict[str, list[dict[str, str | floa
 
     # Things: OpenCLIP's tags from captions_json
     captions = _LabelTally()
+    visible = Photo.visible.visible_to(user)
     captions_iter = (
-        Photo.objects.owned_by(user)
-        .exclude(caption_instance__captions_json__isnull=True)
+        visible.exclude(caption_instance__captions_json__isnull=True)
         .values_list("caption_instance__captions_json", flat=True)
         .iterator(chunk_size=2000)
     )
@@ -489,7 +489,7 @@ def get_searchterms_wordcloud(user: User) -> dict[str, list[dict[str, str | floa
     # Locations: parse geolocation_json, ignore postcode and poi, one word per photo
     locations = _LabelTally()
     geo_iter = (
-        Photo.objects.owned_by(user)
+        Photo.visible.visible_to(user)
         .exclude(geolocation_json=None)
         .values_list("geolocation_json", flat=True)
         .iterator(chunk_size=2000)
@@ -501,8 +501,14 @@ def get_searchterms_wordcloud(user: User) -> dict[str, list[dict[str, str | floa
             )
 
     # People: aggregate with ORM to avoid per-row Python loops
+    face_scope = (
+        Q(photo__out_of_library=True)
+        if private_door_open()
+        else Q(photo__out_of_library=False)
+    )
     people_rows = (
         Face.objects.filter(photo__owner=user, person__name__isnull=False)
+        .filter(face_scope)
         .values("person__name")
         .annotate(c=Count("id"))
         .order_by("-c")[:100]
@@ -540,7 +546,7 @@ def get_location_sunburst(user: User) -> SunburstNode:
     counter: Counter[tuple[str, str, str]] = Counter()
     # Stream results to avoid caching entire queryset in memory
     photo_geo_iter = (
-        Photo.objects.owned_by(user)
+        Photo.visible.visible_to(user)
         .exclude(geolocation_json=None)
         .values_list("geolocation_json", flat=True)
         .iterator(chunk_size=2000)
@@ -606,7 +612,7 @@ def get_location_clusters(user: User) -> list[list[Any]]:
     results_by_location: dict[Any, list[Any]] = {}
     # Stream results to avoid large memory usage
     photo_geo_iter = (
-        Photo.objects.owned_by(user)
+        Photo.visible.visible_to(user)
         .exclude(geolocation_json=None)
         .values_list("geolocation_json", flat=True)
         .iterator(chunk_size=2000)
@@ -632,7 +638,7 @@ def get_location_timeline(user: User) -> list[dict[str, Any]]:
 
     # Stream through photos ordered by exif_timestamp
     qs = (
-        Photo.objects.owned_by(user)
+        Photo.visible.visible_to(user)
         .exclude(exif_timestamp=None)
         .order_by("exif_timestamp")
         .values_list("geolocation_json", "exif_timestamp")

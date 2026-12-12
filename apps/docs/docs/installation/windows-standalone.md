@@ -242,6 +242,7 @@ To open the data folder, choose **Open data folder** in the tray menu, or type
 ```
 librephotos.exe --help
 librephotos.exe run --port 8080 --no-browser
+librephotos.exe run --private-port 8081
 librephotos.exe --data-dir D:\LibrePhotos --photos D:\Pictures
 librephotos.exe --data-dir D:\LibrePhotos run --port 8080
 librephotos.exe manage createadmin -u admin admin@example.com
@@ -251,6 +252,11 @@ librephotos.exe manage <any manage.py command>
 `--data-dir` and `--photos` belong to `librephotos.exe` itself, so they come before `run` or
 `manage`: `librephotos.exe run --data-dir D:\LibrePhotos` is refused, and after `manage` they are
 handed to the command, which does not know them.
+
+<Since version="1.7.0.76" /> The [private album](../user-guide/private-space.md) listens on port
+8001 by default. `run --private-port 8081` moves that address to another port, and
+`run --private-port 0` turns the private album off. If the port is already used by another program,
+LibrePhotos does not start and the message box names that program, like it does for port 8000.
 
 Two background workers run the scan, thumbnail and machine learning jobs. That suits a single-user PC;
 set `WORKER_CONCURRENCY` before starting `librephotos.exe` to use more (each worker is a full copy of

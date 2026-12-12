@@ -1,50 +1,41 @@
 ---
-title: "Private space"
-description: "Passphrase-protected albums that stay out of the library, search and sharing"
+title: "Private album"
+description: "A separate address of the same app, for the photos you moved out of the library"
 sidebar_position: 12
 ---
 
-<Since version="1.7.0" />
+<Since version="1.7.0.76" />
 
-A private space is a second, separate collection of albums that only opens after you enter its own passphrase. Its items are not in your timeline, albums, search, people or places, and they are not shared with anyone.
+The private album is the same app opened on a second address: one program, one database, but its own port (8001 by default) and its own passphrase. It shows everything you moved out of the library, and none of it appears in the normal library.
 
 :::caution
-A private space keeps things out of the app, not off the disk. It is not encryption. Anyone who can read the LibrePhotos data folder, or who administers this computer, can read the files there.
+A private album keeps things out of the library and the app's lists, not off the disk. It is not encryption. Anyone who can read the LibrePhotos data folder, or who administers this computer, can read the files.
 :::
 
-## Setting it up
+## Opening it
 
-1. Open **Private space** in the sidebar.
-2. Choose a passphrase of at least 8 characters and save it.
-3. Unlock with it, then create an album and upload photos or videos.
+- In the library, open **Private space** from the sidebar, from the account menu (desktop) or from the account sheet (phone). It opens a new tab at the private address.
+- Enter the private passphrase. Unlocking lasts three minutes without activity and is renewed while you use it; the page then returns to its lock screen. Five wrong attempts pause unlocking for five minutes.
+- The address works on a phone or another computer on the same network: same host as the library, port 8001.
 
-The passphrase is stored hashed, and it is separate from your account password. Unlocking lasts three minutes without activity; **Lock** ends it immediately, and so does closing the browser session. Five wrong attempts pause unlocking for five minutes.
+## What is in it
 
-## What it does
-
-- **Albums and items** are kept in their own storage area, outside your scan folders, so a library scan never picks them up.
-- **Nothing leaks**: no vault item appears in the timeline, albums, favourites, search, faces, places, trash or a public link.
-- **Uploads** are copied into the private space; the original you uploaded from your computer is untouched.
-- **Video** plays with seeking, because the same byte-range support serves it.
-- **Deleting** an item or album deletes its copy in the private space. Deleting your account deletes the whole space.
-
-## Moving library photos in
-
-<Since version="1.7.0.37" /> Select photos or videos anywhere in the library, open **More**, and choose **Move to the private space**. They leave the timeline, albums, search and sharing, and appear in the private space without being copied.
-
-The album is optional: the dialog starts on your first private album, and if the space has no album yet it creates one named **Private space**. You can clear the picker to use that default.
-
-## Roam and continuous play
-
-<Since version="1.7.0.74" /> **Roam** draws a random batch from the album on screen, or from the whole space while **All** is selected. **New batch** draws again without the items the batch just showed, and **Leave roam** returns to the grid.
-
-**Play all** starts the batch, or the album, as one continuous run: a photo moves on after the slideshow interval from your account settings, a video when it ends, and after the last item the run starts over. The pause and play control sits beside the thumbnails in the viewer.
+- The photos and videos you moved out of the library, plus any photo already marked out of the library.
+- The whole app: the timeline by day, videos, albums (events, things, places, people, folders), roam, search, favourites, archive, trash, large files and statistics.
+- The private album has its own trash page; the library's trash never lists private items. **Empty trash** stays in the library, because it empties the whole trash.
+- Selection actions that would take content out of the private album are not offered there: share, make public, and move to the private space. Album sharing is not offered either.
 
 ## What it does not do
 
 - It does not encrypt files, and it does not protect them from someone with access to this computer or its backups.
-- It has no sharing, public links, search or mobile sync.
+- It does not show pages that would change the installation itself: settings, admin, jobs, backup and sharing.
+- It does not upload new files yet; uploads in the library stay in the library.
+
+## Moving photos in and out
+
+- **In:** select photos or videos in the library, open **More**, and choose **Move to the private space**. They leave the timeline, albums, search and sharing, and appear in the private album.
+- **Out:** open **Settings** in the library, find the out-of-library list, and put the items back; they return to the timeline and albums.
 
 ## If you forget the passphrase
 
-An administrator cannot recover it. You can replace it from **Private space** by confirming the old one; without the old passphrase, the items stay locked and unreachable. Keep a backup of the data folder if the contents matter.
+An administrator cannot recover it. You can replace it from the private album by confirming the old one; without the old passphrase, the items stay locked and unreachable. Keep a backup of the data folder if the contents matter.
