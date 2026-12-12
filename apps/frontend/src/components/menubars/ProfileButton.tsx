@@ -18,6 +18,7 @@ import { useLogoutMutation } from "../../api_client/auth";
 import { useOpenUpgradeTaskCount } from "../../api_client/jobs/hooks/useUpgradeTasks";
 import { useCurrentUserSelfDetailsQuery } from "../../api_client/user/hooks/useCurrentUserSelfDetailsQuery";
 import { useJobQueue } from "../../hooks/useJobQueue";
+import { isPrivateDoor } from "../../util/privateDoor";
 import { UserAvatar, userDisplayName } from "../common/UserAvatar";
 import { CancelJobModal } from "../job/CancelJobModal";
 import { ShortcutHint } from "../shortcuts/ShortcutHint";
@@ -58,6 +59,7 @@ export function ProfileButton(): React.ReactNode {
   const upgradeTasksLabel = upgradeTasksLeft ? t("topmenu.upgradetasks", { count: upgradeTasksLeft }) : null;
   const [menuOpened, menu] = useDisclosure(false);
   const [cancelOpened, cancelDialog] = useDisclosure(false);
+  const door = isPrivateDoor();
   // The job the user asked to cancel, kept as it was: if it ends and another starts while
   // the dialog is open, confirming must not cancel the new one.
   const [jobToCancel, setJobToCancel] = useState<JobDetail | null>(null);
@@ -132,35 +134,39 @@ export function ProfileButton(): React.ReactNode {
           )}
           <Menu.Divider />
 
-          <Menu.Item
-            leftSection={<Book size={18} stroke={1.75} />}
-            rightSection={<ShortcutHint to="/library" />}
-            onClick={() => navigate({ to: "/library" })}
-          >
-            {t("topmenu.library")}
-          </Menu.Item>
+          {!door && (
+            <>
+              <Menu.Item
+                leftSection={<Book size={18} stroke={1.75} />}
+                rightSection={<ShortcutHint to="/library" />}
+                onClick={() => navigate({ to: "/library" })}
+              >
+                {t("topmenu.library")}
+              </Menu.Item>
 
-          <Menu.Item leftSection={<User size={18} stroke={1.75} />} onClick={() => navigate({ to: "/profile" })}>
-            {t("topmenu.profile")}
-          </Menu.Item>
+              <Menu.Item leftSection={<User size={18} stroke={1.75} />} onClick={() => navigate({ to: "/profile" })}>
+                {t("topmenu.profile")}
+              </Menu.Item>
 
-          <Menu.Item
-            leftSection={<Settings size={18} stroke={1.75} />}
-            rightSection={<ShortcutHint to="/settings" />}
-            onClick={() => navigate({ to: "/settings" })}
-          >
-            {t("topmenu.settings")}
-          </Menu.Item>
+              <Menu.Item
+                leftSection={<Settings size={18} stroke={1.75} />}
+                rightSection={<ShortcutHint to="/settings" />}
+                onClick={() => navigate({ to: "/settings" })}
+              >
+                {t("topmenu.settings")}
+              </Menu.Item>
 
-          <Menu.Item
-            leftSection={<ListDetails size={18} stroke={1.75} />}
-            rightSection={<ShortcutHint to="/jobs" />}
-            onClick={() => navigate({ to: "/jobs" })}
-          >
-            {t("topmenu.jobs")}
-          </Menu.Item>
+              <Menu.Item
+                leftSection={<ListDetails size={18} stroke={1.75} />}
+                rightSection={<ShortcutHint to="/jobs" />}
+                onClick={() => navigate({ to: "/jobs" })}
+              >
+                {t("topmenu.jobs")}
+              </Menu.Item>
+            </>
+          )}
 
-          {rewindYear === null ? null : (
+          {rewindYear === null || door ? null : (
             <Menu.Item
               leftSection={<Confetti size={18} stroke={1.75} />}
               onClick={() => support.openRewind(rewindYear)}
@@ -174,9 +180,9 @@ export function ProfileButton(): React.ReactNode {
             {t("whatsnew.menu")}
           </Menu.Item>
 
-          {user && user.is_superuser && <Menu.Divider />}
+          {!door && user && user.is_superuser && <Menu.Divider />}
 
-          {user && user.is_superuser && (
+          {!door && user && user.is_superuser && (
             <Menu.Item
               leftSection={<Adjustments size={18} stroke={1.75} />}
               rightSection={

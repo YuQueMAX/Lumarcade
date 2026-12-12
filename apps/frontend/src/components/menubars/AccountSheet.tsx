@@ -19,6 +19,7 @@ import { useNavigate } from "@tanstack/react-router";
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { useFetchImageTagQuery } from "../../api_client/server";
+import { isPrivateDoor, privateAlbumUrl } from "../../util/privateDoor";
 import { BottomSheet } from "../common/BottomSheet";
 import { UserAvatar, userDisplayName } from "../common/UserAvatar";
 import classes from "./AccountSheet.module.css";
@@ -52,19 +53,39 @@ export function AccountSheet({ opened, onClose, user, imports, onLogout }: Props
     onClose();
     void navigate({ to });
   };
+  const door = isPrivateDoor();
+  const albumUrl = door ? null : privateAlbumUrl();
+  const openPrivateAlbum = () => {
+    onClose();
+    if (albumUrl) {
+      window.open(albumUrl, "_blank", "noopener");
+    } else {
+      void navigate({ to: "/vault" });
+    }
+  };
   const rows: Row[] = [
-    { icon: IconBook, label: t("topmenu.library"), onClick: go("/library") },
-    // 增量备份：从相册选照片，只传新的（1.6.0.55）。
-    { icon: IconCloudUpload, label: t("backup.title"), onClick: go("/upload/backup") },
-    { icon: IconUser, label: t("topmenu.profile"), onClick: go("/profile") },
-    { icon: IconSettings, label: t("topmenu.settings"), onClick: go("/settings") },
-    { icon: IconListDetails, label: t("topmenu.jobs"), onClick: go("/jobs") },
-    { icon: IconUsers, label: t("sidemenu.sharing"), onClick: go("/sharing") },
+    ...(door
+      ? []
+      : [
+          { icon: IconBook, label: t("topmenu.library"), onClick: go("/library") },
+          // 增量备份：从相册选照片，只传新的（1.6.0.55）。
+          { icon: IconCloudUpload, label: t("backup.title"), onClick: go("/upload/backup") },
+          { icon: IconUser, label: t("topmenu.profile"), onClick: go("/profile") },
+          { icon: IconSettings, label: t("topmenu.settings"), onClick: go("/settings") },
+          { icon: IconListDetails, label: t("topmenu.jobs"), onClick: go("/jobs") },
+          { icon: IconUsers, label: t("sidemenu.sharing"), onClick: go("/sharing") },
+        ]),
     // Rare destinations the phone's bottom bar leaves out (1.6.0.26).
     { icon: IconArrowsShuffle, label: t("sidemenu.roam"), onClick: go("/roam") },
-    { icon: IconLock, label: t("sidemenu.privatespace"), onClick: go("/vault") },
-    { icon: IconTrash, label: t("photos.deleted"), onClick: go(TRASH_LINK) },
-    ...(user?.is_superuser ? [{ icon: IconAdjustments, label: t("topmenu.adminarea"), onClick: go("/admin") }] : []),
+    ...(door
+      ? []
+      : [
+          { icon: IconLock, label: t("sidemenu.privatespace"), onClick: openPrivateAlbum },
+          { icon: IconTrash, label: t("photos.deleted"), onClick: go(TRASH_LINK) },
+        ]),
+    ...(user?.is_superuser && !door
+      ? [{ icon: IconAdjustments, label: t("topmenu.adminarea"), onClick: go("/admin") }]
+      : []),
   ];
 
   return (

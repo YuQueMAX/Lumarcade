@@ -7,6 +7,7 @@ import {
 } from "@librephotos/api-client";
 import { MutationCache, QueryCache, QueryClient } from "@tanstack/react-query";
 import { notification } from "../service/notifications";
+import { isPrivateDoor } from "../util/privateDoor";
 import { ApiError } from "./apiError";
 import { clearAuthCookies, getAuthCookie, setAuthCookie } from "./authCookies";
 import { reportMutationError, reportWriteError } from "./mutationErrors";
@@ -163,10 +164,28 @@ function toWebError(error: unknown, endpoint: string): unknown {
   return error;
 }
 
+let doorReloading = false;
+
+function lockTheDoor(): void {
+  if (doorReloading) {
+    return;
+  }
+  doorReloading = true;
+  window.location.reload();
+}
+
 async function call<T>(endpoint: string, run: () => Promise<T>): Promise<T> {
   try {
     return await run();
   } catch (error) {
+    if (
+      error instanceof SharedApiError &&
+      error.status === 403 &&
+      error.serverCode === "vault_locked" &&
+      isPrivateDoor()
+    ) {
+      lockTheDoor();
+    }
     const webError = toWebError(error, endpoint);
     // A server that is down or starting gets BackendStatusGate's screen (#2310).
     reportRequestFailure(webError);

@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import { z } from "zod";
 import { useFetchSharedAlbumsWithMeQuery, useFetchUserAlbumsQuery } from "../../api_client/albums/hooks";
 import { useFacesReviewCountQuery } from "../../api_client/faces/hooks";
+import { isExternalLink, isPrivateDoor, privateAlbumUrl } from "../../util/privateDoor";
 import { STORAGE_KEYS, useStoredState } from "../../util/storage";
 import { MediaThumbnail } from "../common/MediaThumbnail";
 import { TabCount } from "../common/TabCount";
@@ -104,7 +105,14 @@ export function SidebarExtras({
   const navigate = useNavigate();
   const [showRecent, setShowRecent] = useShowRecentAlbums();
   const recentAlbums = showRecent ? allRecentAlbums : [];
-  const go = (link: string) => void navigate({ to: link });
+  const go = (link: string) => {
+    if (isExternalLink(link)) {
+      window.open(link, "_blank", "noopener");
+      return;
+    }
+    void navigate({ to: link });
+  };
+  const privateUrl = isPrivateDoor() ? null : privateAlbumUrl();
   // Asked only while Faces is pinned: the default sidebar shows no count
   const { data: facesToReview } = useFacesReviewCountQuery({
     method: FACES_SEARCH_DEFAULTS.method,
@@ -114,17 +122,20 @@ export function SidebarExtras({
 
   return (
     <>
-      {pinned.map(destination => (
-        <NavRow
-          key={destination.id}
-          link={destination.link}
-          active={activePinned === destination.link}
-          icon={<destination.icon size={20} stroke={1.75} />}
-          label={t(destination.label)}
-          onNavigate={go}
-          count={destination.id === "faces" ? facesToReview : undefined}
-        />
-      ))}
+      {pinned.map(destination => {
+        const link = destination.id === "vault" && privateUrl !== null ? privateUrl : destination.link;
+        return (
+          <NavRow
+            key={destination.id}
+            link={link}
+            active={activePinned === link}
+            icon={<destination.icon size={20} stroke={1.75} />}
+            label={t(destination.label)}
+            onNavigate={go}
+            count={destination.id === "faces" ? facesToReview : undefined}
+          />
+        );
+      })}
       {afterPinned}
       {recentAlbums.length > 0 && (
         <div className={classes.group}>

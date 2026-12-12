@@ -16,6 +16,7 @@ import {
   IconVideo,
 } from "@tabler/icons-react";
 import { z } from "zod";
+import { isPrivateDoor } from "../../util/privateDoor";
 import { STORAGE_KEYS, useStoredState } from "../../util/storage";
 import { isNavItemActive } from "./navigation";
 
@@ -67,7 +68,7 @@ export function usePinnedDestinations(isAuthenticated: boolean = true) {
   );
   const available = PINNABLE_DESTINATIONS.filter(
     destination => !("requiresAuth" in destination && destination.requiresAuth) || isAuthenticated
-  );
+  ).filter(destination => !isPrivateDoor() || (destination.id !== "sharing" && destination.id !== "vault"));
   const pinned = available.filter(destination => pinnedIds.includes(destination.id));
   const toggle = (id: DestinationId) =>
     setPinnedIds(previous => (previous.includes(id) ? previous.filter(other => other !== id) : [...previous, id]));
