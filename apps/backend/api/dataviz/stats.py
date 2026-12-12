@@ -276,7 +276,9 @@ def get_count_stats(user: User) -> dict[str, int]:
     )
     num_missing_photos = (
         Photo.objects.owned_by(user)
-        .filter(Q(out_of_library=True) if private_door_open() else Q(out_of_library=False))
+        .filter(
+            Q(out_of_library=True) if private_door_open() else Q(out_of_library=False)
+        )
         .missing()
         .count()
     )
@@ -291,21 +293,25 @@ def get_count_stats(user: User) -> dict[str, int]:
         date_scope = Q(out_of_library=False)
     labelled = Q(person__isnull=False) & Q(photo__hidden=False) & photo_scope
     inferred = Q(person__isnull=True) & Q(photo__hidden=False) & photo_scope
-    faces = Face.objects.filter(photo__owner=user).filter(photo_scope).aggregate(
-        num_faces=Count("pk"),
-        num_unknown_faces=Count(
-            "pk",
-            filter=Q(person__name__in=["unknown", Person.UNKNOWN_PERSON_NAME]),
-        ),
-        num_labeled_faces=Count("pk", filter=labelled),
-        # The faces the user has not labelled -- the complement of
-        # num_labeled_faces, and what the face dashboard shows under its
-        # Inferred tab, where every branch pairs its cluster or classification
-        # guess with person=None. This read Q(person=True), which Django
-        # resolves as a primary key: it counted the faces of person number 1.
-        num_inferred_faces=Count("pk", filter=inferred),
-        # The people with a labelled face on a visible photo.
-        num_people=Count("person", distinct=True, filter=labelled),
+    faces = (
+        Face.objects.filter(photo__owner=user)
+        .filter(photo_scope)
+        .aggregate(
+            num_faces=Count("pk"),
+            num_unknown_faces=Count(
+                "pk",
+                filter=Q(person__name__in=["unknown", Person.UNKNOWN_PERSON_NAME]),
+            ),
+            num_labeled_faces=Count("pk", filter=labelled),
+            # The faces the user has not labelled -- the complement of
+            # num_labeled_faces, and what the face dashboard shows under its
+            # Inferred tab, where every branch pairs its cluster or classification
+            # guess with person=None. This read Q(person=True), which Django
+            # resolves as a primary key: it counted the faces of person number 1.
+            num_inferred_faces=Count("pk", filter=inferred),
+            # The people with a labelled face on a visible photo.
+            num_people=Count("person", distinct=True, filter=labelled),
+        )
     )
     num_albumauto = (
         AlbumAuto.objects.filter(owner=user)
