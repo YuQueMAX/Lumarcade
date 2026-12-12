@@ -26,6 +26,7 @@ from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from api.accounts.authentication import JWTCookieAuthentication
 from api.accounts.cookies import clear_vault_grant_cookie, set_vault_grant_cookie
 from api.accounts.throttling import VaultUnlockThrottle
 from api.drf.pagination import PAGE_PARAMETERS, PaginatedViewMixin
@@ -195,6 +196,7 @@ class VaultPassphraseView(APIView):
 
 
 class VaultUnlockView(APIView):
+    authentication_classes = (JWTCookieAuthentication,)
     permission_classes = (IsAuthenticated,)
     throttle_classes = (VaultUnlockThrottle,)
 

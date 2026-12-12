@@ -12,6 +12,7 @@ from rest_framework.views import APIView
 from api.drf.params import parse_query
 from api.drf.request_user import request_user, scope_user
 from api.models import Photo
+from api.models.scopes import private_door_open
 from api.search.filters import SemanticSearchFilter
 from api.search.metadata_filter import MetadataFilterQuery, metadata_values
 from api.search.ranked import MAX_RESULTS, RankedSearch, ranked_photo_ids
@@ -242,7 +243,8 @@ class SearchTermExamples(APIView):
         # it on the request instead, which says nothing about who a
         # header-authenticated client is.
         user = request_user(request)
-        cache_key = f"search_term_examples:{user.pk}"
+        scope = "private" if private_door_open() else "library"
+        cache_key = f"search_term_examples:{user.pk}:{scope}"
         search_term_examples = cache.get(cache_key)
         if search_term_examples is None:
             search_term_examples = get_search_term_examples(user)

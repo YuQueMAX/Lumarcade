@@ -59,6 +59,7 @@ from api.models.photo import (
     trash_photos,
 )
 from api.models.photo_caption import PhotoCaption
+from api.models.scopes import private_door_open
 from api.models.tag import refresh_tag_photo_counts, tag_ids_for_photos
 from api.photos import maintenance
 from api.photos.files import remove_photos
@@ -904,9 +905,12 @@ class PhotoViewSet(
         user = scope_user(self.request)
         # Others see only what the library lists; the owner also opens their
         # own hidden and trashed photos, from the Hidden and Trash pages.
-        own = Photo.objects.owned_by(user).filter(
-            removed=False, thumbnail__aspect_ratio__isnull=False
-        )
+        if private_door_open():
+            own = Photo.visible.visible_to(user)
+        else:
+            own = Photo.objects.owned_by(user).filter(
+                removed=False, thumbnail__aspect_ratio__isnull=False
+            )
         if self.action == "list":
             # Its search runs over file paths, tags, people's names, captions
             # and places: of the requester's own photos only, never of a

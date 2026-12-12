@@ -59,7 +59,7 @@ def _view_filters(user: User | AnonymousUser, params: Mapping[str, Any]) -> Q:
     if private_door_open():
         q &= Q(out_of_library=True)
     else:
-        q &= Q(hidden=params["hidden"])
+        q &= Q(hidden=params["hidden"], out_of_library=False)
     for condition in timeline_filter_q(user, params):
         q &= condition
     if params["in_trashcan"]:

@@ -47,7 +47,7 @@ def shuffle[T](items: list[T]) -> list[T]:
 def _sample_photos(user: User) -> list[Photo] | None:
     """Up to ``SAMPLE_SIZE`` of the user's captioned photos, None on a bad query."""
     captioned = (
-        Photo.objects.owned_by(user)
+        Photo.visible.visible_to(user)
         .exclude(caption_instance__captions_json={})
         .exclude(caption_instance__captions_json__isnull=True)
     )

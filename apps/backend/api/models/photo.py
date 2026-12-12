@@ -255,6 +255,7 @@ def visible_photo_q(prefix: str = "") -> Q:
         & Q(**{f"{prefix}thumbnail__aspect_ratio__isnull": False})
         & Q(**{f"{prefix}in_trashcan": False})
         & Q(**{f"{prefix}removed": False})
+        & Q(**{f"{prefix}out_of_library": False})
     )
 
 

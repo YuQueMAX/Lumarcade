@@ -6,6 +6,7 @@ from django.http import HttpResponse
 from django.test import override_settings
 from django.utils import timezone
 from rest_framework.test import APITestCase
+from rest_framework_simplejwt.tokens import RefreshToken
 
 from api.tests.utils import create_test_photo, create_test_user
 from api.vault.models import VaultSpace
@@ -134,7 +135,7 @@ class PrivateDoorTest(APITestCase):
         self.set_passphrase()
         response = self.private_get("/assets/missing.js")
         self.assertNotEqual(response.status_code, 403)
-        self.assertNotIn("绉佸瘑鐩稿唽", response.content.decode())
+        self.assertNotIn("私密相册", response.content.decode())
 
     def test_the_lock_page_is_served_on_a_second_path_too(self) -> None:
         self.set_passphrase()
@@ -147,3 +148,31 @@ class PrivateDoorTest(APITestCase):
         self.assertNotIn(
             str(self.other_private.pk), self.day_ids(self.private_get(self.day_url))
         )
+
+    def hidden_day_ids(self, port: int | None) -> list[str]:
+        if port is None:
+            response = self.client.get("/api/days/", {"hidden": "true"})
+        else:
+            response = self.private_get("/api/days/", {"hidden": "true"})
+        self.assertEqual(response.status_code, 200, response.content)
+        return [str(day["id"]) for day in response.json()["results"]]
+
+    def test_the_library_hidden_view_does_not_list_the_private_set(self) -> None:
+        self.assertEqual(self.hidden_day_ids(None), [])
+
+    def test_the_private_hidden_view_lists_the_private_set(self) -> None:
+        self.open_door()
+        self.assertEqual(self.hidden_day_ids(PORT), [str(DAY_ID)])
+
+    def test_the_unlock_accepts_the_jwt_cookie_of_the_lock_page(self) -> None:
+        self.set_passphrase()
+        self.client.force_authenticate(user=None)
+        self.client.cookies["jwt"] = str(RefreshToken.for_user(self.user).access_token)
+        response = self.client.post(
+            "/api/vault/unlock/",
+            {"passphrase": PASSPHRASE},
+            content_type="application/json",
+            SERVER_PORT=str(PORT),
+        )
+        self.assertEqual(response.status_code, 200, response.content)
+        self.assertEqual(response.json()["unlocked"], True)
