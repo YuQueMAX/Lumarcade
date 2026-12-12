@@ -33,6 +33,13 @@ def not_in_own_album_q(user: User | AnonymousUser | None) -> Q:
     return ~Q(Exists(in_own_album))
 
 
+def _visibility_filters(params: Mapping[str, Any]) -> list[Q]:
+    if private_door_open():
+        return [Q(out_of_library=True)]
+    hidden = Q(hidden=True) if params.get("hidden") else Q(hidden=False)
+    return [Q(out_of_library=False), hidden]
+
+
 def build_photo_queryset(
     user: User | AnonymousUser, params: Mapping[str, Any]
 ) -> QuerySet[Photo]:
@@ -91,14 +98,7 @@ def build_photo_queryset(
         filters.append(Q(public=True))
 
     # Hidden filter
-    if private_door_open():
-        filters.append(Q(out_of_library=True))
-    else:
-        filters.append(Q(out_of_library=False))
-        if params.get("hidden"):
-            filters.append(Q(hidden=True))
-        else:
-            filters.append(Q(hidden=False))
+    filters += _visibility_filters(params)
 
     # Trashcan filter
     if params.get("in_trashcan"):

@@ -52,17 +52,43 @@ const form = document.getElementById("unlock-form");
 const input = document.getElementById("passphrase");
 const button = document.getElementById("submit");
 const error = document.getElementById("error");
+
+async function refreshSession() {
+  const cookie = document.cookie.split("; ").find(part => part.startsWith("refresh="));
+  if (!cookie) {
+    return false;
+  }
+  try {
+    const response = await fetch("/api/auth/token/refresh/", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-CSRFToken": CSRF },
+      credentials: "include",
+      body: JSON.stringify({ refresh: decodeURIComponent(cookie.slice("refresh=".length)) }),
+    });
+    return response.ok;
+  } catch (ignored) {
+    return false;
+  }
+}
+
+async function unlock(passphrase) {
+  return fetch("/api/vault/unlock/", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-CSRFToken": CSRF },
+    credentials: "include",
+    body: JSON.stringify({ passphrase: passphrase }),
+  });
+}
+
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   error.textContent = "";
   button.disabled = true;
   try {
-    const response = await fetch("/api/vault/unlock/", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "X-CSRFToken": CSRF },
-      credentials: "include",
-      body: JSON.stringify({ passphrase: input.value }),
-    });
+    let response = await unlock(input.value);
+    if (response.status === 401 && (await refreshSession())) {
+      response = await unlock(input.value);
+    }
     if (response.ok) {
       window.location.replace(NEXT || "/");
       return;
@@ -75,7 +101,7 @@ form.addEventListener("submit", async (event) => {
       code = "";
     }
     if (response.status === 401) {
-      error.textContent = "还没有登录：先在主站登录，再回来解锁。";
+      error.textContent = "登录状态已过期：先在主站打开一次（或重新登录），再回来解锁。";
     } else if (code === "vault_passphrase_wrong") {
       error.textContent = "口令不对。";
     } else if (code === "vault_locked_out") {
