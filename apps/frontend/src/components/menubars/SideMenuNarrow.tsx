@@ -9,7 +9,6 @@ import { useFormatLocale } from "../../hooks/useFormatLocale";
 import { useIsDesktopLayout } from "../../hooks/useIsDesktopLayout";
 import { DOCUMENTATION_LINK, SUPPORT_LINK } from "../../uiConstants";
 import { formatFileSize } from "../../util/fileSize";
-import { isPrivateDoor } from "../../util/privateDoor";
 import { getNavigationItems, isNavItemActive, TRASH_LINK } from "./navigation";
 import { activePinnedLink, usePinnedDestinations } from "./pinnedDestinations";
 import { SidebarExtras, useRecentAlbums, useShowRecentAlbums } from "./SidebarExtras";
@@ -49,7 +48,7 @@ export function SideMenuNarrow(): React.JSX.Element {
   const onRecentAlbum = showRecent && recentAlbums.some(album => active === `/album/user/${album.id}`);
   const activePinned = activePinnedLink(pins.pinned, active);
   const coreItems = getNavigationItems(t, isAuthenticated).filter(
-    item => item.link === "/" || (item.link === TRASH_LINK && !isPrivateDoor())
+    item => item.link === "/" || item.link === TRASH_LINK
   );
   const links = coreItems.map(item => {
     if (item.display === false) {

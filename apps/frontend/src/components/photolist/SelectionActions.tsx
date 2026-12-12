@@ -20,6 +20,7 @@ import {
 } from "../../api_client/photos/hooks";
 import { useAuth } from "../../hooks/useAuth";
 import { ICON_SIZE, TOOLBAR_ACTION_SIZE } from "../../uiConstants";
+import { isPrivateDoor } from "../../util/privateDoor";
 import { copyToClipboard } from "../../util/util";
 import { PersonRemovePhotosModal } from "../album/PersonRemovePhotosModal";
 import { DisabledReason } from "../common/DisabledReason";
@@ -85,6 +86,7 @@ export function SelectionActions(props: Readonly<Props>) {
 
   // The menus' headings say what they act on, in the selection bar's words
   const selection = selectionLabel(t, selected);
+  const door = isPrivateDoor();
 
   // Why the photo actions are off (#2608): they say so, and stay in the menu's arrow-key order.
   const noSelection = !hasSelection(selected) && t("selectionactions.selectphotosfirst");
@@ -160,6 +162,7 @@ export function SelectionActions(props: Readonly<Props>) {
         onShare={onSharePhotos}
         onDownload={openDownloadModal}
         onDone={resetSelection}
+        showShare={!door}
       />
       <AddToMenu reason={noSelection} selection={selection} onAddToAlbum={onAddToAlbum} onAddTags={onAddTags} />
 
@@ -215,12 +218,16 @@ export function SelectionActions(props: Readonly<Props>) {
               {t("selectionactions.download")}
             </Menu.Item>
           </DisabledReason>
-          <DisabledReason reason={noSelection} position="left">
-            <Menu.Item leftSection={<Share size={ICON_SIZE.menu} />} onClick={onSharePhotos}>
-              {t("selectionactions.sharing")}
-            </Menu.Item>
-          </DisabledReason>
-          <SelectionPublicItems disabledReason={noSelection} onSetPublic={setPublic} />
+          {!door && (
+            <>
+              <DisabledReason reason={noSelection} position="left">
+                <Menu.Item leftSection={<Share size={ICON_SIZE.menu} />} onClick={onSharePhotos}>
+                  {t("selectionactions.sharing")}
+                </Menu.Item>
+              </DisabledReason>
+              <SelectionPublicItems disabledReason={noSelection} onSetPublic={setPublic} />
+            </>
+          )}
 
           <StackSelectionActions
             selectedItems={selectedItems}
@@ -243,13 +250,16 @@ export function SelectionActions(props: Readonly<Props>) {
             />
           )}
 
-          <Menu.Divider />
-
-          <DisabledReason reason={noSelection} position="left">
-            <Menu.Item leftSection={<Lock size={ICON_SIZE.menu} />} onClick={openMoveToVault}>
-              {t("vault.moveAction")}
-            </Menu.Item>
-          </DisabledReason>
+          {!door && (
+            <>
+              <Menu.Divider />
+              <DisabledReason reason={noSelection} position="left">
+                <Menu.Item leftSection={<Lock size={ICON_SIZE.menu} />} onClick={openMoveToVault}>
+                  {t("vault.moveAction")}
+                </Menu.Item>
+              </DisabledReason>
+            </>
+          )}
 
           <SelectionFileItems
             selectedItems={selectedItems}

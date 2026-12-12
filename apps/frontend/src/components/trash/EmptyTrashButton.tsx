@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import { useFetchDateAlbumsQuery } from "../../api_client/albums/hooks";
 import { useEmptyTrashMutation, useFollowEmptyTrashJob } from "../../api_client/photos/hooks";
 import { ICON_SIZE, TOOLBAR_ACTION_SIZE, TOOLBAR_CONTROL_HEIGHT } from "../../uiConstants";
+import { isPrivateDoor } from "../../util/privateDoor";
 import { DisabledReason } from "../common/DisabledReason";
 import { useCompactToolbar } from "../common/useCompactToolbar";
 import { ConfirmModal } from "../modals/ConfirmModal";
@@ -31,7 +32,7 @@ export function EmptyTrashButton({ total, shownCount }: Props): React.JSX.Elemen
   const emptyTrash = useEmptyTrashMutation();
   const jobId = useFollowEmptyTrashJob();
 
-  if (!total) {
+  if (!total || isPrivateDoor()) {
     return null;
   }
   const running = jobId !== null || emptyTrash.isPending;

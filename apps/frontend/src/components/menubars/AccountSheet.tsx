@@ -77,12 +77,8 @@ export function AccountSheet({ opened, onClose, user, imports, onLogout }: Props
         ]),
     // Rare destinations the phone's bottom bar leaves out (1.6.0.26).
     { icon: IconArrowsShuffle, label: t("sidemenu.roam"), onClick: go("/roam") },
-    ...(door
-      ? []
-      : [
-          { icon: IconLock, label: t("sidemenu.privatespace"), onClick: openPrivateAlbum },
-          { icon: IconTrash, label: t("photos.deleted"), onClick: go(TRASH_LINK) },
-        ]),
+    ...(door ? [] : [{ icon: IconLock, label: t("sidemenu.privatespace"), onClick: openPrivateAlbum }]),
+    { icon: IconTrash, label: t("photos.deleted"), onClick: go(TRASH_LINK) },
     ...(user?.is_superuser && !door
       ? [{ icon: IconAdjustments, label: t("topmenu.adminarea"), onClick: go("/admin") }]
       : []),

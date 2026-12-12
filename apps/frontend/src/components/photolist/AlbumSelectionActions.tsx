@@ -3,6 +3,7 @@ import { IconPhoto, IconShare, IconUserMinus } from "@tabler/icons-react";
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { ICON_SIZE } from "../../uiConstants";
+import { isPrivateDoor } from "../../util/privateDoor";
 import { DisabledReason } from "../common/DisabledReason";
 
 /** The album pages whose own actions the selection menu offers. */
@@ -53,7 +54,7 @@ export function AlbumSelectionActions(props: Props) {
         </Menu.Item>
       </DisabledReason>
 
-      {kind === "useralbum" && (
+      {kind === "useralbum" && !isPrivateDoor() && (
         <Menu.Item leftSection={<IconShare size={ICON_SIZE.menu} />} onClick={props.onShareAlbum}>
           {t("selectionactions.sharing")}
         </Menu.Item>

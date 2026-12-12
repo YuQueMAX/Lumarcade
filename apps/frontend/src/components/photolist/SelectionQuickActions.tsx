@@ -16,6 +16,7 @@ type Props = Readonly<{
   onShare: () => void;
   /** Called after a request was sent, to end the selection. */
   onDone: () => void;
+  showShare?: boolean;
 }>;
 
 type QuickActionProps = Readonly<{
@@ -40,7 +41,14 @@ function QuickAction({ label, disabledReason, onClick, children }: QuickActionPr
  * The selection bar's direct actions, as Google Photos and Immich show them: favourite, share,
  * download and move to trash, each one click away. The ⋮ beside them holds these and the rest.
  */
-export function SelectionQuickActions({ disabledReason, selection, onDownload, onShare, onDone }: Props) {
+export function SelectionQuickActions({
+  disabledReason,
+  selection,
+  onDownload,
+  onShare,
+  onDone,
+  showShare = true,
+}: Props) {
   const { t } = useTranslation();
   const setFavoritePhotos = useSetFavoritePhotosMutation();
   const setPhotosDeleted = useMarkPhotosDeletedMutation();
@@ -58,9 +66,11 @@ export function SelectionQuickActions({ disabledReason, selection, onDownload, o
       >
         <IconStar {...icon} />
       </QuickAction>
-      <QuickAction label={t("selectionactions.sharing")} disabledReason={disabledReason} onClick={onShare}>
-        <IconShare {...icon} />
-      </QuickAction>
+      {showShare && (
+        <QuickAction label={t("selectionactions.sharing")} disabledReason={disabledReason} onClick={onShare}>
+          <IconShare {...icon} />
+        </QuickAction>
+      )}
       <QuickAction label={t("selectionactions.download")} disabledReason={disabledReason} onClick={onDownload}>
         <IconDownload {...icon} />
       </QuickAction>

@@ -6,6 +6,7 @@ import {
   IconBook as Book,
   IconConfetti as Confetti,
   IconListDetails as ListDetails,
+  IconLock as Lock,
   IconLogout as Logout,
   IconSettings as Settings,
   IconSparkles as Sparkles,
@@ -18,7 +19,7 @@ import { useLogoutMutation } from "../../api_client/auth";
 import { useOpenUpgradeTaskCount } from "../../api_client/jobs/hooks/useUpgradeTasks";
 import { useCurrentUserSelfDetailsQuery } from "../../api_client/user/hooks/useCurrentUserSelfDetailsQuery";
 import { useJobQueue } from "../../hooks/useJobQueue";
-import { isPrivateDoor } from "../../util/privateDoor";
+import { isPrivateDoor, privateAlbumUrl } from "../../util/privateDoor";
 import { UserAvatar, userDisplayName } from "../common/UserAvatar";
 import { CancelJobModal } from "../job/CancelJobModal";
 import { ShortcutHint } from "../shortcuts/ShortcutHint";
@@ -60,6 +61,15 @@ export function ProfileButton(): React.ReactNode {
   const [menuOpened, menu] = useDisclosure(false);
   const [cancelOpened, cancelDialog] = useDisclosure(false);
   const door = isPrivateDoor();
+  const privateUrl = door ? null : privateAlbumUrl();
+  const openPrivateAlbum = () => {
+    menu.close();
+    if (privateUrl) {
+      window.open(privateUrl, "_blank", "noopener");
+    } else {
+      void navigate({ to: "/vault" });
+    }
+  };
   // The job the user asked to cancel, kept as it was: if it ends and another starts while
   // the dialog is open, confirming must not cancel the new one.
   const [jobToCancel, setJobToCancel] = useState<JobDetail | null>(null);
@@ -164,6 +174,12 @@ export function ProfileButton(): React.ReactNode {
                 {t("topmenu.jobs")}
               </Menu.Item>
             </>
+          )}
+
+          {!door && (
+            <Menu.Item leftSection={<Lock size={18} stroke={1.75} />} onClick={openPrivateAlbum}>
+              {t("sidemenu.privatespace")}
+            </Menu.Item>
           )}
 
           {rewindYear === null || door ? null : (
