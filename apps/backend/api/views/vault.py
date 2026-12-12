@@ -26,6 +26,7 @@ from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from api.accounts.cookies import clear_vault_grant_cookie, set_vault_grant_cookie
 from api.accounts.throttling import VaultUnlockThrottle
 from api.drf.pagination import PAGE_PARAMETERS, PaginatedViewMixin
 from api.drf.params import parse_body, parse_query
@@ -185,10 +186,12 @@ class VaultPassphraseView(APIView):
             )
         space.set_passphrase(data["passphrase"])
         space.clear_grant()
-        return Response(
+        response = Response(
             {"has_passphrase": True, "unlocked": False, "expires_at": None},
             status=status.HTTP_200_OK,
         )
+        clear_vault_grant_cookie(response, request)
+        return response
 
 
 class VaultUnlockView(APIView):
@@ -211,13 +214,15 @@ class VaultUnlockView(APIView):
                 "The passphrase is wrong.", code="vault_passphrase_wrong"
             )
         token = unlock.issue_grant(space)
-        return Response(
+        response = Response(
             {
                 "token": token,
                 "expires_at": space.grant_expires_at,
                 "unlocked": True,
             }
         )
+        set_vault_grant_cookie(response, request, token)
+        return response
 
 
 class VaultLockView(APIView):
@@ -227,7 +232,9 @@ class VaultLockView(APIView):
     def post(self, request: Request) -> Response:
         space = unlock.space_for(request_user(request))
         space.clear_grant()
-        return Response(status=status.HTTP_204_NO_CONTENT)
+        response = Response(status=status.HTTP_204_NO_CONTENT)
+        clear_vault_grant_cookie(response, request)
+        return response
 
 
 class VaultRoamView(APIView):

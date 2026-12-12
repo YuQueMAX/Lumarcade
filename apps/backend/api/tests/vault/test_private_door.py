@@ -1,0 +1,149 @@
+from __future__ import annotations
+
+import datetime
+
+from django.http import HttpResponse
+from django.test import override_settings
+from django.utils import timezone
+from rest_framework.test import APITestCase
+
+from api.tests.utils import create_test_photo, create_test_user
+from api.vault.models import VaultSpace
+
+PORT = 8001
+PASSPHRASE = "correct horse battery"
+DAY_ID = 20240501
+AT = datetime.datetime(2024, 5, 1, 12, 0, tzinfo=datetime.UTC)
+
+
+@override_settings(PRIVATE_DOOR_PORT=PORT)
+class PrivateDoorTest(APITestCase):
+    def setUp(self) -> None:
+        self.user = create_test_user()
+        self.other = create_test_user()
+        self.client.force_authenticate(user=self.user)
+        self.library = create_test_photo(owner=self.user, exif_timestamp=AT)
+        self.private = create_test_photo(
+            owner=self.user,
+            exif_timestamp=AT,
+            out_of_library=True,
+            hidden=True,
+        )
+        self.other_private = create_test_photo(
+            owner=self.other,
+            exif_timestamp=AT,
+            out_of_library=True,
+            hidden=True,
+        )
+        self.day_url = f"/api/days/{DAY_ID}/photos/"
+
+    def private_get(
+        self,
+        url: str,
+        data: dict[str, str] | None = None,
+        content_type: str | None = None,
+    ) -> HttpResponse:
+        extra: dict[str, str] = {"SERVER_PORT": str(PORT)}
+        if content_type is not None:
+            extra["content_type"] = content_type
+        return self.client.get(url, data, **extra)
+
+    def private_post(
+        self, url: str, data: dict[str, str], content_type: str
+    ) -> HttpResponse:
+        return self.client.post(
+            url, data, content_type=content_type, SERVER_PORT=str(PORT)
+        )
+
+    def day_ids(self, response: HttpResponse) -> list[str]:
+        self.assertEqual(response.status_code, 200, response.content)
+        return [str(item["id"]) for item in response.json()["items"]]
+
+    def set_passphrase(self) -> None:
+        response = self.client.post(
+            "/api/vault/passphrase/",
+            {"passphrase": PASSPHRASE},
+            content_type="application/json",
+        )
+        self.assertEqual(response.status_code, 200, response.content)
+
+    def unlock(self) -> str:
+        response = self.private_post(
+            "/api/vault/unlock/",
+            {"passphrase": PASSPHRASE},
+            "application/json",
+        )
+        self.assertEqual(response.status_code, 200, response.content)
+        return str(response.json()["token"])
+
+    def open_door(self) -> str:
+        self.set_passphrase()
+        token = self.unlock()
+        self.client.cookies["vault_grant"] = token
+        return token
+
+    def test_the_library_port_still_hides_the_private_set(self) -> None:
+        self.assertEqual(
+            self.day_ids(self.client.get(self.day_url)), [str(self.library.pk)]
+        )
+
+    def test_the_private_port_needs_the_grant(self) -> None:
+        self.set_passphrase()
+        response = self.private_get("/api/days/")
+        self.assertEqual(response.status_code, 403, response.content)
+        self.assertEqual(response.json()["errors"][0]["code"], "vault_locked")
+
+    def test_the_private_port_shows_only_the_owners_private_set(self) -> None:
+        self.open_door()
+        self.assertEqual(
+            self.day_ids(self.private_get(self.day_url)), [str(self.private.pk)]
+        )
+
+    def test_a_document_is_the_lock_page_without_the_grant(self) -> None:
+        self.set_passphrase()
+        response = self.private_get("/")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("私密相册", response.content.decode())
+
+    def test_an_expired_grant_locks_the_door_again(self) -> None:
+        self.open_door()
+        space = VaultSpace.objects.get(user=self.user)
+        space.grant_expires_at = timezone.now() - datetime.timedelta(minutes=1)
+        space.save(update_fields=["grant_expires_at"])
+        response = self.private_get("/api/days/")
+        self.assertEqual(response.status_code, 403, response.content)
+
+    def test_locking_clears_the_cookie(self) -> None:
+        token = self.open_door()
+        response = self.client.post("/api/vault/lock/", HTTP_X_VAULT_TOKEN=token)
+        self.assertEqual(response.status_code, 204)
+        morsel = self.client.cookies.get("vault_grant")
+        self.assertTrue(morsel is None or morsel.value == "")
+        response = self.private_get("/api/days/")
+        self.assertEqual(response.status_code, 403, response.content)
+
+    def test_the_unlock_response_sets_the_cookie(self) -> None:
+        token = self.open_door()
+        morsel = self.client.cookies.get("vault_grant")
+        self.assertIsNotNone(morsel)
+        assert morsel is not None
+        self.assertEqual(morsel.value, token)
+        self.assertTrue(morsel["httponly"])
+
+    def test_assets_pass_without_the_grant(self) -> None:
+        self.set_passphrase()
+        response = self.private_get("/assets/missing.js")
+        self.assertNotEqual(response.status_code, 403)
+        self.assertNotIn("绉佸瘑鐩稿唽", response.content.decode())
+
+    def test_the_lock_page_is_served_on_a_second_path_too(self) -> None:
+        self.set_passphrase()
+        response = self.private_get("/albums")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("私密相册", response.content.decode())
+
+    def test_another_users_private_photo_stays_out(self) -> None:
+        self.open_door()
+        self.assertNotIn(
+            str(self.other_private.pk), self.day_ids(self.private_get(self.day_url))
+        )

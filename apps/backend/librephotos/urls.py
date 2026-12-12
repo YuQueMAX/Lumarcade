@@ -265,7 +265,9 @@ class FrontendView(TemplateView):
         try:
             frontend_path = os.path.join(build_dir, "index.html")
             with open(frontend_path) as f:
-                response = HttpResponse(f.read(), content_type="text/html")
+                response = HttpResponse(
+                    _door_meta(f.read(), request), content_type="text/html"
+                )
         except FileNotFoundError:
             return HttpResponse(
                 "Frontend build not found. Please build the frontend first.", status=500
@@ -275,6 +277,17 @@ class FrontendView(TemplateView):
         if request.path in GALLERY_PAGES and not gallery_indexable():
             response["X-Robots-Tag"] = "noindex, nofollow"
         return response
+
+
+def _door_meta(html: str, request: HttpRequest) -> str:
+    port = getattr(settings, "PRIVATE_DOOR_PORT", None)
+    if not port:
+        return html
+    if str(port) == request.META.get("SERVER_PORT"):
+        tag = '<meta name="lumarcade-private-door" content="1">'
+    else:
+        tag = f'<meta name="lumarcade-private-port" content="{port}">'
+    return html.replace("</head>", tag + "</head>", 1)
 
 
 def _built_file(build_dir: str, path: str) -> str | None:

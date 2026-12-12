@@ -15,7 +15,7 @@ from api.models.file import File
 from api.models.library_share import LibraryShare
 from api.models.photo_stack import PhotoStack
 from api.models.place_names import town_name
-from api.models.scopes import SharedOwnedQuerySet
+from api.models.scopes import SharedOwnedQuerySet, private_door_open
 from api.models.synced import SyncedModel
 from api.models.user import User, get_deleted_user
 
@@ -44,6 +44,10 @@ class PhotoQuerySet(SharedOwnedQuerySet["Photo"]):
         ``api.sharing.grants``' call.
         """
         q = Q(public=True)
+        if private_door_open():
+            if isinstance(user, User) and user.is_authenticated:
+                return self.filter(self.owner_q(user) & visible_photo_q())
+            return self.none()
         if isinstance(user, User) and user.is_authenticated:
             q |= Q(shared_to=user) | shared_library_q(user)
             return self.filter((q & shown_photo_q()) | self.owner_q(user))
@@ -72,6 +76,8 @@ class PhotoQuerySet(SharedOwnedQuerySet["Photo"]):
         Never a hidden, trashed or removed photo, whoever asks: the share is
         the owner's library as their own timeline lists it.
         """
+        if private_door_open():
+            return self.none()
         if not (isinstance(user, User) and user.is_authenticated):
             return self.none()
         return self.filter(shared_library_q(user))
@@ -153,6 +159,14 @@ def shown_photo_q(prefix: str = "") -> Q:
     that is still being processed stays the recipient's as it is the owner's.
     ``prefix`` reaches the photos through a relation (``"photo__"``).
     """
+    if private_door_open():
+        return Q(
+            **{
+                f"{prefix}out_of_library": True,
+                f"{prefix}in_trashcan": False,
+                f"{prefix}removed": False,
+            }
+        )
     return Q(
         **{
             f"{prefix}hidden": False,
@@ -229,6 +243,13 @@ def visible_photo_q(prefix: str = "") -> Q:
     ``prefix`` reaches them through a relation, e.g. ``"photos__"`` for an
     album's photo count, so a count agrees with the photos the album shows.
     """
+    if private_door_open():
+        return (
+            Q(**{f"{prefix}out_of_library": True})
+            & Q(**{f"{prefix}thumbnail__aspect_ratio__isnull": False})
+            & Q(**{f"{prefix}in_trashcan": False})
+            & Q(**{f"{prefix}removed": False})
+        )
     return (
         Q(**{f"{prefix}hidden": False})
         & Q(**{f"{prefix}thumbnail__aspect_ratio__isnull": False})

@@ -82,6 +82,7 @@ INTERNAL_ENV_VARS = {
     "GITHUB_SHA": "Read by scripts/build_standalone.py in CI to name the build, not by the server.",
     "IMAGE_TAG": "Build argument of the images, reported as the running version (api/views/server_info.py).",
     "LIBREPHOTOS_CONSOLE_LOG": "Set by the Windows standalone launcher to point its console log at a file.",
+    "PRIVATE_DOOR_PORT": "Set by the standalone launcher from --private-port: the port the private album answers on.",
     "LIBREPHOTOS_TRAY_LANGUAGE": "Settles the tray menu's language by hand (librephotos/tray_text.py); the Windows display language decides it otherwise.",
     "LOCALAPPDATA": "Windows only: the standalone launcher's default data folder comes from it.",
     "NO_COVERAGE": "Test runs only: manage.py skips coverage when it is set.",

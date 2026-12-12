@@ -117,3 +117,34 @@ def clear_auth_cookies(
             secure=cookie_secure(request),
             httponly=httponly,
         )
+
+
+VAULT_GRANT_COOKIE_NAME = "vault_grant"
+
+
+def set_vault_grant_cookie(
+    response: HttpResponseBase, request: HttpRequest | Request, token: str
+) -> None:
+    response.set_cookie(
+        VAULT_GRANT_COOKIE_NAME,
+        token,
+        path=COOKIE_PATH,
+        samesite=COOKIE_SAMESITE,
+        secure=cookie_secure(request),
+        httponly=True,
+    )
+
+
+def clear_vault_grant_cookie(
+    response: HttpResponseBase, request: HttpRequest | Request
+) -> None:
+    response.set_cookie(
+        VAULT_GRANT_COOKIE_NAME,
+        "",
+        max_age=0,
+        expires=_EXPIRED,
+        path=COOKIE_PATH,
+        samesite=COOKIE_SAMESITE,
+        secure=cookie_secure(request),
+        httponly=True,
+    )

@@ -62,6 +62,7 @@ logger = logging.getLogger(__name__)
 APP_DIR_NAME = "Lumarcade"
 LEGACY_APP_DIR_NAME = "LibrePhotos"
 DEFAULT_PORT = 8000
+DEFAULT_PRIVATE_PORT = 8001
 # The port the message about a taken one suggests instead (#2323).
 ALTERNATIVE_PORT = 8080
 # Set by the root process when it runs without a console: where its own output
@@ -1146,6 +1147,7 @@ def run_server(
     startup: Startup | None = None,
     *,
     tls: tuple[str, str] | None = None,
+    private_port: int = 0,
 ) -> None:
     """migrate, start the sidecars, the job cluster and the API server.
 
@@ -1188,6 +1190,8 @@ def run_server(
     # Something else answers on the port, or nothing does but the port is
     # still not ours to take (#2323): say so before doing any work.
     check_port(host, port)
+    if private_port and private_port != port:
+        check_port(host, private_port)
     if tray:
         startup.show_tray(url, lan_urls=lan_urls)
     startup.show_page(host, port)
@@ -1229,9 +1233,25 @@ def run_server(
             "manage", "run_workers", "--stop-file", workers_stop_file(), role="jobs"
         )
     )
+    private_server = None
+    if private_port and private_port != port:
+        private_server = uvicorn.Server(
+            uvicorn.Config(
+                "librephotos.asgi:application",
+                host=host,
+                port=private_port,
+                log_level="info",
+                workers=1,
+                ssl_certfile=None if tls is None else tls[0],
+                ssl_keyfile=None if tls is None else tls[1],
+            )
+        )
+        threading.Thread(
+            target=private_server.run, name="private-door", daemon=True
+        ).start()
     startup.server = server
     enable_updater(startup, url)
-    _serve(server, cluster, url, startup)
+    _serve(server, cluster, url, startup, private_server)
 
 
 def _wait_for_other_instance(
@@ -1346,6 +1366,7 @@ def _serve(
     cluster: subprocess.Popen[bytes],
     url: str,
     startup: Startup,
+    private_server: uvicorn.Server | None = None,
 ) -> None:
     """Run the API server until it stops; then stop the rest.
 
@@ -1373,6 +1394,8 @@ def _serve(
             raise _server_start_failure(server.config.host, server.config.port)
     finally:
         stopped.set()
+        if private_server is not None:
+            private_server.should_exit = True
         _shutdown(cluster)
         if startup.release_job_on_exit:
             _release_job()
@@ -1523,6 +1546,12 @@ def build_parser() -> argparse.ArgumentParser:
     run = sub.add_parser("run", help="start everything (the default)")
     run.add_argument("--host", default="127.0.0.1")
     run.add_argument("--port", type=int, default=DEFAULT_PORT)
+    run.add_argument(
+        "--private-port",
+        type=int,
+        default=DEFAULT_PRIVATE_PORT,
+        help="the port of the private album, 0 for none (default: 8001)",
+    )
     run.add_argument("--no-browser", action="store_true")
     run.add_argument(
         "--tls-cert",
@@ -1632,6 +1661,9 @@ def main(argv: list[str] | None = None) -> None:
 
             tls = _tls_files(args.tls_cert, args.tls_key)
             lan.configure(args.host, args.port, "https" if tls else "http")
+            os.environ["PRIVATE_DOOR_PORT"] = (
+                str(args.private_port) if getattr(args, "private_port", 0) else ""
+            )
             run_app(args, startup, tls=tls)
         except StartupCancelledError:
             print("Lumarcade was quit while it was starting", flush=True)
@@ -1661,6 +1693,7 @@ def run_app(
             not args.no_tray,
             startup,
             tls=tls,
+            private_port=getattr(args, "private_port", 0),
         )
     except StartupCancelledError:
         print("Lumarcade was quit while it was starting", flush=True)

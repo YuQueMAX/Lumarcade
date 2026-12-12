@@ -13,6 +13,7 @@ fails on a new inline owner filter.
 from __future__ import annotations
 
 from collections.abc import Iterable
+from threading import local
 from typing import TYPE_CHECKING, Any, ClassVar, TypeVar
 
 from django.contrib.auth.models import AnonymousUser
@@ -26,6 +27,16 @@ if TYPE_CHECKING:
     from typing import Self
 
 _M = TypeVar("_M", bound=models.Model)
+
+_private_door = local()
+
+
+def private_door_open() -> bool:
+    return bool(getattr(_private_door, "open", False))
+
+
+def set_private_door(value: bool) -> None:
+    _private_door.open = value
 
 
 def _account(user: User | AnonymousUser | None) -> User | None:
