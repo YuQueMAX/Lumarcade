@@ -4,7 +4,7 @@ description: "A separate address of the same app, for the photos you moved out o
 sidebar_position: 12
 ---
 
-<Since version="1.7.0.78" />
+<Since version="1.7.0.79" />
 
 The private album is the same app opened on a second address: one program, one database, but its own port (8001 by default) and its own passphrase. It shows everything you moved out of the library, and none of it appears in the normal library.
 
@@ -15,6 +15,7 @@ A private album keeps things out of the library and the app's lists, not off the
 ## Opening it
 
 - In the library, open **Private space** from the sidebar, from the account menu (desktop) or from the account sheet (phone). It opens a new tab at the private address.
+- **Back to the library** is in the private album's top bar, its account menu and its account sheet; it returns to the library's address.
 - Enter the private passphrase. Unlocking lasts three minutes without activity and is renewed while you use it; the page then returns to its lock screen. Five wrong attempts pause unlocking for five minutes.
 - The address works on a phone or another computer on the same network: same host as the library, port 8001.
 
