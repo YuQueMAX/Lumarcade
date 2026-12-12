@@ -176,3 +176,37 @@ class PrivateDoorTest(APITestCase):
         )
         self.assertEqual(response.status_code, 200, response.content)
         self.assertEqual(response.json()["unlocked"], True)
+
+    def select_all_deleted(self, server_port: str | None) -> None:
+        payload = {
+            "select_all": True,
+            "query": {},
+            "image_hashes": [],
+            "excluded_hashes": [],
+            "deleted": True,
+        }
+        extra: dict[str, str] = {}
+        if server_port is not None:
+            extra["SERVER_PORT"] = server_port
+        response = self.client.post(
+            "/api/photosedit/setdeleted/",
+            payload,
+            content_type="application/json",
+            **extra,
+        )
+        self.assertEqual(response.status_code, 200, response.content)
+
+    def test_select_all_on_the_private_door_touches_only_the_private_set(self) -> None:
+        self.open_door()
+        self.select_all_deleted(str(PORT))
+        self.private.refresh_from_db()
+        self.library.refresh_from_db()
+        self.assertTrue(self.private.in_trashcan)
+        self.assertFalse(self.library.in_trashcan)
+
+    def test_select_all_on_the_library_port_touches_only_the_library(self) -> None:
+        self.select_all_deleted(None)
+        self.private.refresh_from_db()
+        self.library.refresh_from_db()
+        self.assertFalse(self.private.in_trashcan)
+        self.assertTrue(self.library.in_trashcan)

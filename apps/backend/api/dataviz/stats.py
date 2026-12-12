@@ -28,6 +28,7 @@ from api.models import (
     User,
 )
 from api.models.place_names import place_name
+from api.models.scopes import private_door_open
 from api.models.user import get_deleted_user
 from api.runtime import binaries, capacity
 from api.search.semantic import OPENCLIP
@@ -273,10 +274,24 @@ def get_count_stats(user: User) -> dict[str, int]:
         .distinct()
         .count()
     )
-    num_missing_photos = Photo.objects.owned_by(user).missing().count()
+    num_missing_photos = (
+        Photo.objects.owned_by(user)
+        .filter(Q(out_of_library=True) if private_door_open() else Q(out_of_library=False))
+        .missing()
+        .count()
+    )
     # Every face counter in one pass over the user's faces.
-    labelled = Q(person__isnull=False) & Q(photo__hidden=False)
-    faces = Face.objects.filter(photo__owner=user).aggregate(
+    if private_door_open():
+        photo_scope = Q(photo__out_of_library=True)
+        album_scope = Q(photos__out_of_library=True)
+        date_scope = Q(out_of_library=True)
+    else:
+        photo_scope = Q(photo__out_of_library=False)
+        album_scope = Q(photos__out_of_library=False)
+        date_scope = Q(out_of_library=False)
+    labelled = Q(person__isnull=False) & Q(photo__hidden=False) & photo_scope
+    inferred = Q(person__isnull=True) & Q(photo__hidden=False) & photo_scope
+    faces = Face.objects.filter(photo__owner=user).filter(photo_scope).aggregate(
         num_faces=Count("pk"),
         num_unknown_faces=Count(
             "pk",
@@ -288,22 +303,20 @@ def get_count_stats(user: User) -> dict[str, int]:
         # Inferred tab, where every branch pairs its cluster or classification
         # guess with person=None. This read Q(person=True), which Django
         # resolves as a primary key: it counted the faces of person number 1.
-        num_inferred_faces=Count(
-            "pk", filter=Q(person__isnull=True) & Q(photo__hidden=False)
-        ),
+        num_inferred_faces=Count("pk", filter=inferred),
         # The people with a labelled face on a visible photo.
         num_people=Count("person", distinct=True, filter=labelled),
     )
     num_albumauto = (
         AlbumAuto.objects.filter(owner=user)
-        .annotate(photo_count=Count("photos"))
+        .annotate(photo_count=Count("photos", filter=album_scope))
         .filter(Q(photo_count__gt=0))
         .count()
     )
     # The days of the timeline: every day one of the user's photos was taken on.
     num_albumdate = (
         Photo.objects.owned_by(user)
-        .filter(exif_timestamp__isnull=False)
+        .filter(date_scope, exif_timestamp__isnull=False)
         .annotate(day=taken_day())
         .values("day")
         .distinct()
@@ -311,7 +324,7 @@ def get_count_stats(user: User) -> dict[str, int]:
     )
     num_albumuser = (
         AlbumUser.objects.filter(owner=user)
-        .annotate(photo_count=Count("photos"))
+        .annotate(photo_count=Count("photos", filter=album_scope))
         .filter(Q(photo_count__gt=0))
         .count()
     )

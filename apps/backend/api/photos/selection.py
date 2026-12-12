@@ -13,6 +13,7 @@ from django.db.models import Exists, OuterRef, Q, QuerySet
 
 from api.albums.timeline_filter import parse_tristate, timeline_filter_q
 from api.models import AlbumUser, Photo
+from api.models.scopes import private_door_open
 from api.models.user import User
 from api.photos.paths import folder_path_q
 from api.search.metadata_filter import (
@@ -90,10 +91,14 @@ def build_photo_queryset(
         filters.append(Q(public=True))
 
     # Hidden filter
-    if params.get("hidden"):
-        filters.append(Q(hidden=True))
+    if private_door_open():
+        filters.append(Q(out_of_library=True))
     else:
-        filters.append(Q(hidden=False))
+        filters.append(Q(out_of_library=False))
+        if params.get("hidden"):
+            filters.append(Q(hidden=True))
+        else:
+            filters.append(Q(hidden=False))
 
     # Trashcan filter
     if params.get("in_trashcan"):
