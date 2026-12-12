@@ -174,6 +174,8 @@ ALLOWED_HOSTS = ["localhost", BACKEND_HOST]
 
 PRIVATE_DOOR_PORT = env_int("PRIVATE_DOOR_PORT", None)
 
+LIBRARY_PORT = env_int("LIBRARY_PORT", None)
+
 # The build this process runs, as the images report it (deploy/docker sets both
 # at build time; librephotos/standalone.py from the release's build info). Blank
 # from a source checkout, where api/views/server_info.py asks git instead.

@@ -66,7 +66,7 @@ export const overlayPart1 = {
     downloadQrCode: "下载 SVG",
     rotateLinkFailed: "链接没能替换，上面的旧链接仍然有效。",
   },
-  sidemenu: { name: "Lumarcade", privatespace: "私密空间", roam: "漫游" },
+  sidemenu: { name: "Lumarcade", privatespace: "私密空间", roam: "漫游", backtolibrary: "返回图库" },
   photodisplay: {
     // 1.6.0.34：日期的两种排法。旧词条（order/newestFirst 等）在 legacy 里，方向行复用它们。
     dayLayout: "日期布局",

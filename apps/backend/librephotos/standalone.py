@@ -1664,6 +1664,7 @@ def main(argv: list[str] | None = None) -> None:
             os.environ["PRIVATE_DOOR_PORT"] = (
                 str(args.private_port) if getattr(args, "private_port", 0) else ""
             )
+            os.environ["LIBRARY_PORT"] = str(args.port)
             run_app(args, startup, tls=tls)
         except StartupCancelledError:
             print("Lumarcade was quit while it was starting", flush=True)

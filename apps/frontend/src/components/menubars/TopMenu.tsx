@@ -1,6 +1,9 @@
-import { Box, Flex, Group } from "@mantine/core";
+import { ActionIcon, Box, Flex, Group, Tooltip } from "@mantine/core";
+import { IconArrowLeft as ArrowLeft } from "@tabler/icons-react";
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { LEFT_MENU_WIDTH, PAGE_GUTTER } from "../../uiConstants";
+import { isPrivateDoor, libraryUrl } from "../../util/privateDoor";
 import { ChunkedUploadButton } from "../ChunkedUploadButton";
 import { DemoBadge } from "../demo/DemoBadge";
 import { SpotlightTrigger } from "../spotlight";
@@ -11,6 +14,8 @@ import classes from "./TopMenu.module.css";
 import { TopMenuLogo } from "./TopMenuLogo";
 
 export function TopMenu(): React.ReactNode {
+  const { t } = useTranslation();
+  const library = isPrivateDoor() ? libraryUrl() : null;
   // Centre both groups in the header instead of nudging them with margins, so
   // the search field and the 30px tiles share one midline.
   return (
@@ -28,6 +33,19 @@ export function TopMenu(): React.ReactNode {
         pr="xs"
         className={classes.topMenuGroup}
       >
+        {library !== null && (
+          <Tooltip label={t("sidemenu.backtolibrary")} position="bottom" withArrow>
+            <ActionIcon
+              variant="subtle"
+              color="gray"
+              size="lg"
+              aria-label={t("sidemenu.backtolibrary")}
+              onClick={() => window.location.assign(library)}
+            >
+              <ArrowLeft size={20} stroke={1.75} />
+            </ActionIcon>
+          </Tooltip>
+        )}
         <MobileBackButton />
         <SpotlightTrigger />
         {/* display: flex on the wrappers, so each tile is centred itself rather

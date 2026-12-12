@@ -816,6 +816,7 @@
   },
   "sidemenu": {
     "name": "Lumarcade",
+    "backtolibrary": "Back to the library",
     "withtimestamp": "With timestamp",
     "withouttimestamp": "Without timestamp",
     "withoutlocation": "Without location",

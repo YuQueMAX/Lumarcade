@@ -1,5 +1,12 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { isExternalLink, isPrivateDoor, privateAlbumPort, privateAlbumUrl } from "./privateDoor";
+import {
+  isExternalLink,
+  isPrivateDoor,
+  libraryPort,
+  libraryUrl,
+  privateAlbumPort,
+  privateAlbumUrl,
+} from "./privateDoor";
 
 function setMeta(name: string, content: string): void {
   const element = document.createElement("meta");
@@ -17,6 +24,8 @@ describe("private door", () => {
     expect(isPrivateDoor()).toBe(false);
     expect(privateAlbumPort()).toBeNull();
     expect(privateAlbumUrl()).toBeNull();
+    expect(libraryPort()).toBeNull();
+    expect(libraryUrl()).toBeNull();
   });
 
   it("recognises the private door's own page", () => {
@@ -30,6 +39,13 @@ describe("private door", () => {
     expect(isPrivateDoor()).toBe(false);
     expect(privateAlbumPort()).toBe(8001);
     expect(privateAlbumUrl()).toBe(`${window.location.protocol}//${window.location.hostname}:8001/`);
+  });
+
+  it("reads the library's port on the private album's page", () => {
+    setMeta("lumarcade-private-door", "1");
+    setMeta("lumarcade-library-port", "8000");
+    expect(libraryPort()).toBe(8000);
+    expect(libraryUrl()).toBe(`${window.location.protocol}//${window.location.hostname}:8000/`);
   });
 
   it("ignores a port that is not a port", () => {

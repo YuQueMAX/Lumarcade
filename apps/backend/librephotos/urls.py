@@ -284,10 +284,13 @@ def _door_meta(html: str, request: HttpRequest) -> str:
     if not port:
         return html
     if str(port) == request.META.get("SERVER_PORT"):
-        tag = '<meta name="lumarcade-private-door" content="1">'
+        tags = '<meta name="lumarcade-private-door" content="1">'
+        library_port = getattr(settings, "LIBRARY_PORT", None)
+        if library_port:
+            tags += f'<meta name="lumarcade-library-port" content="{library_port}">'
     else:
-        tag = f'<meta name="lumarcade-private-port" content="{port}">'
-    return html.replace("</head>", tag + "</head>", 1)
+        tags = f'<meta name="lumarcade-private-port" content="{port}">'
+    return html.replace("</head>", tags + "</head>", 1)
 
 
 def _built_file(build_dir: str, path: str) -> str | None:

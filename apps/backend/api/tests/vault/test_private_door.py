@@ -149,6 +149,18 @@ class PrivateDoorTest(APITestCase):
             str(self.other_private.pk), self.day_ids(self.private_get(self.day_url))
         )
 
+    def test_the_private_index_carries_the_library_port(self) -> None:
+        from django.http import HttpRequest
+
+        from librephotos.urls import _door_meta
+
+        request = HttpRequest()
+        request.META["SERVER_PORT"] = str(PORT)
+        with override_settings(PRIVATE_DOOR_PORT=PORT, LIBRARY_PORT=8000):
+            html = _door_meta("<html><head></head><body></body></html>", request)
+        self.assertIn('"lumarcade-private-door"', html)
+        self.assertIn('"lumarcade-library-port" content="8000"', html)
+
     def hidden_day_ids(self, port: int | None) -> list[str]:
         if port is None:
             response = self.client.get("/api/days/", {"hidden": "true"})

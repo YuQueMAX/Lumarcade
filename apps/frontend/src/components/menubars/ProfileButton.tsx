@@ -3,6 +3,7 @@ import { ActionIcon, Badge, Box, Group, Indicator, Menu, Stack, Text, VisuallyHi
 import { useDisclosure } from "@mantine/hooks";
 import {
   IconAdjustments as Adjustments,
+  IconArrowLeft as ArrowLeft,
   IconBook as Book,
   IconConfetti as Confetti,
   IconListDetails as ListDetails,
@@ -19,7 +20,7 @@ import { useLogoutMutation } from "../../api_client/auth";
 import { useOpenUpgradeTaskCount } from "../../api_client/jobs/hooks/useUpgradeTasks";
 import { useCurrentUserSelfDetailsQuery } from "../../api_client/user/hooks/useCurrentUserSelfDetailsQuery";
 import { useJobQueue } from "../../hooks/useJobQueue";
-import { isPrivateDoor, privateAlbumUrl } from "../../util/privateDoor";
+import { isPrivateDoor, libraryUrl, privateAlbumUrl } from "../../util/privateDoor";
 import { UserAvatar, userDisplayName } from "../common/UserAvatar";
 import { CancelJobModal } from "../job/CancelJobModal";
 import { ShortcutHint } from "../shortcuts/ShortcutHint";
@@ -62,6 +63,7 @@ export function ProfileButton(): React.ReactNode {
   const [cancelOpened, cancelDialog] = useDisclosure(false);
   const door = isPrivateDoor();
   const privateUrl = door ? null : privateAlbumUrl();
+  const library = door ? libraryUrl() : null;
   const openPrivateAlbum = () => {
     menu.close();
     if (privateUrl) {
@@ -179,6 +181,15 @@ export function ProfileButton(): React.ReactNode {
           {!door && (
             <Menu.Item leftSection={<Lock size={18} stroke={1.75} />} onClick={openPrivateAlbum}>
               {t("sidemenu.privatespace")}
+            </Menu.Item>
+          )}
+
+          {library !== null && (
+            <Menu.Item
+              leftSection={<ArrowLeft size={18} stroke={1.75} />}
+              onClick={() => window.location.assign(library)}
+            >
+              {t("sidemenu.backtolibrary")}
             </Menu.Item>
           )}
 

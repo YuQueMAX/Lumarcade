@@ -4,6 +4,7 @@ import { Divider, Group, SegmentedControl, Stack, Text, UnstyledButton, useManti
 import type { Icon } from "@tabler/icons-react";
 import {
   IconAdjustments,
+  IconArrowLeft,
   IconArrowsShuffle,
   IconBook,
   IconCloudUpload,
@@ -19,7 +20,7 @@ import { useNavigate } from "@tanstack/react-router";
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { useFetchImageTagQuery } from "../../api_client/server";
-import { isPrivateDoor, privateAlbumUrl } from "../../util/privateDoor";
+import { isPrivateDoor, libraryUrl, privateAlbumUrl } from "../../util/privateDoor";
 import { BottomSheet } from "../common/BottomSheet";
 import { UserAvatar, userDisplayName } from "../common/UserAvatar";
 import classes from "./AccountSheet.module.css";
@@ -55,6 +56,7 @@ export function AccountSheet({ opened, onClose, user, imports, onLogout }: Props
   };
   const door = isPrivateDoor();
   const albumUrl = door ? null : privateAlbumUrl();
+  const library = door ? libraryUrl() : null;
   const openPrivateAlbum = () => {
     onClose();
     if (albumUrl) {
@@ -76,6 +78,18 @@ export function AccountSheet({ opened, onClose, user, imports, onLogout }: Props
           { icon: IconUsers, label: t("sidemenu.sharing"), onClick: go("/sharing") },
         ]),
     // Rare destinations the phone's bottom bar leaves out (1.6.0.26).
+    ...(library
+      ? [
+          {
+            icon: IconArrowLeft,
+            label: t("sidemenu.backtolibrary"),
+            onClick: () => {
+              onClose();
+              window.location.assign(library);
+            },
+          },
+        ]
+      : []),
     { icon: IconArrowsShuffle, label: t("sidemenu.roam"), onClick: go("/roam") },
     ...(door ? [] : [{ icon: IconLock, label: t("sidemenu.privatespace"), onClick: openPrivateAlbum }]),
     { icon: IconTrash, label: t("photos.deleted"), onClick: go(TRASH_LINK) },
