@@ -17,6 +17,7 @@ import {
 } from "../../api_client/photos/hooks";
 import type { PhotoSelection } from "../../api_client/photos/photoSelection";
 import { ICON_SIZE } from "../../uiConstants";
+import { isPrivateDoor } from "../../util/privateDoor";
 import { DisabledReason } from "../common/DisabledReason";
 
 /**
@@ -84,6 +85,7 @@ export function SelectionVisibilityItems({ disabledReason, selection, hide, arch
   const setPhotosHidden = useSetPhotosHiddenMutation();
   const setPhotosArchived = useSetPhotosArchivedMutation();
   const setOutOfLibrary = useSetOutOfLibraryMutation();
+  const door = isPrivateDoor();
   const setHidden = (hidden: boolean) => {
     setPhotosHidden.mutate({ ...selection(), hidden });
     onDone();
@@ -94,6 +96,10 @@ export function SelectionVisibilityItems({ disabledReason, selection, hide, arch
   };
   const setOutOfLibraryNow = () => {
     setOutOfLibrary.mutate({ ...selection(), out: true });
+    onDone();
+  };
+  const putBackInLibrary = () => {
+    setOutOfLibrary.mutate({ ...selection(), out: false });
     onDone();
   };
   return (
@@ -132,13 +138,22 @@ export function SelectionVisibilityItems({ disabledReason, selection, hide, arch
           onClick={() => setArchived(false)}
         />
       )}
-      <VisibilityItem
-        disabledReason={disabledReason}
-        icon={<BoxOff size={ICON_SIZE.menu} />}
-        label={t("selectionactions.outoflibrary")}
-        note={t("selectionactions.outoflibrarynote")}
-        onClick={setOutOfLibraryNow}
-      />
+      {door ? (
+        <VisibilityItem
+          disabledReason={disabledReason}
+          icon={<BoxOff size={ICON_SIZE.menu} />}
+          label={t("outOfLibrary.putBack")}
+          onClick={putBackInLibrary}
+        />
+      ) : (
+        <VisibilityItem
+          disabledReason={disabledReason}
+          icon={<BoxOff size={ICON_SIZE.menu} />}
+          label={t("selectionactions.outoflibrary")}
+          note={t("selectionactions.outoflibrarynote")}
+          onClick={setOutOfLibraryNow}
+        />
+      )}
     </>
   );
 }

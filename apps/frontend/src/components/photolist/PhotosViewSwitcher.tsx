@@ -21,6 +21,7 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 import { useDuplicateStatsQuery } from "../../api_client/duplicates";
 import { ICON_SIZE } from "../../uiConstants";
+import { isPrivateDoor } from "../../util/privateDoor";
 import classes from "./PhotosViewSwitcher.module.css";
 
 // The pages whose title is the Photos view switcher.
@@ -78,6 +79,7 @@ export function PhotosViewSwitcher({
   const navigate = useNavigate();
   const { pathname } = useRouter().state.location;
   const currentView = (to: string) => (pathname === to ? <Check size={ICON_SIZE.inline} /> : null);
+  const door = isPrivateDoor();
 
   return (
     <Menu position="bottom-start" offset={4}>
@@ -135,13 +137,15 @@ export function PhotosViewSwitcher({
 
         <Menu.Divider />
 
-        <Menu.Item
-          leftSection={<EyeOff size={ICON_SIZE.menu} />}
-          rightSection={currentView("/hidden")}
-          onClick={() => void navigate({ to: "/hidden" })}
-        >
-          {t("sidemenu.hidden")}
-        </Menu.Item>
+        {!door && (
+          <Menu.Item
+            leftSection={<EyeOff size={ICON_SIZE.menu} />}
+            rightSection={currentView("/hidden")}
+            onClick={() => void navigate({ to: "/hidden" })}
+          >
+            {t("sidemenu.hidden")}
+          </Menu.Item>
+        )}
 
         <Menu.Item
           leftSection={<Archive size={ICON_SIZE.menu} />}
@@ -179,24 +183,30 @@ export function PhotosViewSwitcher({
           {t("sidemenu.documents")}
         </Menu.Item>
 
-        <Menu.Item
-          leftSection={<Globe size={ICON_SIZE.menu} />}
-          onClick={() => void navigate({ to: "/public/$users", params: { users: publicName } })}
-        >
-          {t("sidemenu.mypublicphotos")}
-        </Menu.Item>
+        {!door && (
+          <>
+            <Menu.Item
+              leftSection={<Globe size={ICON_SIZE.menu} />}
+              onClick={() => void navigate({ to: "/public/$users", params: { users: publicName } })}
+            >
+              {t("sidemenu.mypublicphotos")}
+            </Menu.Item>
 
-        <Menu.Divider />
-        <Menu.Label>{t("sidemenu.organizing")}</Menu.Label>
+            <Menu.Divider />
+            <Menu.Label>{t("sidemenu.organizing")}</Menu.Label>
 
-        <DuplicatesMenuItem onClick={() => void navigate({ to: "/organizing/$tab", params: { tab: "duplicates" } })} />
+            <DuplicatesMenuItem
+              onClick={() => void navigate({ to: "/organizing/$tab", params: { tab: "duplicates" } })}
+            />
 
-        <Menu.Item
-          leftSection={<Stacks size={ICON_SIZE.menu} />}
-          onClick={() => void navigate({ to: "/organizing/$tab", params: { tab: "stacks" } })}
-        >
-          {t("sidemenu.stacks")}
-        </Menu.Item>
+            <Menu.Item
+              leftSection={<Stacks size={ICON_SIZE.menu} />}
+              onClick={() => void navigate({ to: "/organizing/$tab", params: { tab: "stacks" } })}
+            >
+              {t("sidemenu.stacks")}
+            </Menu.Item>
+          </>
+        )}
       </Menu.Dropdown>
     </Menu>
   );
