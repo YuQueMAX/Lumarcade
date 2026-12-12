@@ -15,6 +15,7 @@ from django.db.models import QuerySet
 from django.db.models.fields.files import FieldFile
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404
+from django.utils import timezone
 from django.utils.decorators import method_decorator
 from django.utils.text import get_valid_filename
 from django.views.decorators.csrf import csrf_exempt
@@ -45,10 +46,10 @@ from api.jobs.upload_status import upload_status
 from api.metadata.datetime_rules import CaptureTime
 from api.models import LongRunningJob, Photo
 from api.models.album_user import AlbumUser
+from api.models.scopes import private_door_open
 from api.models.user import User
 from api.photos.media_files import calculate_hash
 from api.photos.paths import is_valid_path, library_roots
-from api.serving.directory_tree import resolves_inside
 from api.serializers.job import with_job_relations
 from api.serializers.upload import (
     UploadCompleteRequest,
@@ -58,6 +59,7 @@ from api.serializers.upload import (
     UploadStatusQuery,
     UploadStatusSerializer,
 )
+from api.serving.directory_tree import resolves_inside
 from chunked_upload.constants import http_status
 from chunked_upload.exceptions import ChunkedUploadError
 from chunked_upload.models import ChunkedUpload
@@ -454,6 +456,12 @@ class UploadPhotosChunkedComplete(UploaderScopedMixin, ChunkedUploadCompleteView
             photo = create_new_image(user, photo_path)
             if photo is None:
                 return
+            if private_door_open():
+                Photo.objects.filter(pk=photo.pk).update(
+                    out_of_library=True,
+                    out_of_library_at=timezone.now(),
+                    hidden=True,
+                )
             job = attach_upload(user)
             enqueue_task(
                 import_uploaded_photo,

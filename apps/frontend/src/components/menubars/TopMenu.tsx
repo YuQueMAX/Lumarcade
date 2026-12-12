@@ -1,7 +1,6 @@
 import { Box, Flex, Group } from "@mantine/core";
 import React from "react";
 import { LEFT_MENU_WIDTH, PAGE_GUTTER } from "../../uiConstants";
-import { isPrivateDoor } from "../../util/privateDoor";
 import { ChunkedUploadButton } from "../ChunkedUploadButton";
 import { DemoBadge } from "../demo/DemoBadge";
 import { SpotlightTrigger } from "../spotlight";
@@ -38,7 +37,7 @@ export function TopMenu(): React.ReactNode {
           <Box visibleFrom="sm" display="flex">
             <ColorModeSwitch />
           </Box>
-          {!isPrivateDoor() && <ChunkedUploadButton />}
+          <ChunkedUploadButton />
           <Box visibleFrom="sm" display="flex">
             <ProfileButton />
           </Box>

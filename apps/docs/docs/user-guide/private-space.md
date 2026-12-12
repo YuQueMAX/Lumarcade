@@ -4,7 +4,7 @@ description: "A separate address of the same app, for the photos you moved out o
 sidebar_position: 12
 ---
 
-<Since version="1.7.0.76" />
+<Since version="1.7.0.78" />
 
 The private album is the same app opened on a second address: one program, one database, but its own port (8001 by default) and its own passphrase. It shows everything you moved out of the library, and none of it appears in the normal library.
 
@@ -21,6 +21,7 @@ A private album keeps things out of the library and the app's lists, not off the
 ## What is in it
 
 - The photos and videos you moved out of the library, plus any photo already marked out of the library.
+- Uploads made from the private album: they join the private set, and the library never lists them.
 - The whole app: the timeline by day, videos, albums (events, things, places, people, folders), roam, search, favourites, archive, trash, large files and statistics.
 - The private album has its own trash page; the library's trash never lists private items. **Empty trash** stays in the library, because it empties the whole trash.
 - Selection actions that would take content out of the private album are not offered there: share, make public, and move to the private space. Album sharing is not offered either.
@@ -29,7 +30,6 @@ A private album keeps things out of the library and the app's lists, not off the
 
 - It does not encrypt files, and it does not protect them from someone with access to this computer or its backups.
 - It does not show pages that would change the installation itself: settings, admin, jobs, backup and sharing.
-- It does not upload new files yet; uploads in the library stay in the library.
 
 ## Moving photos in and out
 
